@@ -12,13 +12,13 @@ const en = lang === 'en';
 const pre = en ? '/en' : '';
 
 const L = en
-  ? { eyebrow: 'Open position', house: 'The house', role: 'The role', profile: 'What you bring', notes: 'Good to know',
+  ? { eyebrow: 'Open position', house: 'The house', role: 'The role', tasks: 'Your tasks', profile: 'What you bring', notes: 'Good to know',
       start: 'Start', place: 'Location', type: 'Terms', apply: 'Apply', back: 'All open positions',
-      onHold: 'On hold', ref: 'Ref.', cta: 'Interested?', ctaText: 'Send us your CV and a few lines about yourself. We read every application ourselves and get back to you.',
+      onHold: 'On hold', conf: 'Confidential mandate', ref: 'Ref.', cta: 'Interested?', ctaText: 'Send us your CV and a few lines about yourself. We read every application ourselves and get back to you.',
       direct: 'Direct:', subj: 'Application', body: 'Name:\nCurrent position:\nAvailable from:\n\n(Please attach your CV)', nav: '← Open positions', title: 'Open position' }
-  : { eyebrow: 'Offene Stelle', house: 'Das Haus', role: 'Die Aufgabe', profile: 'Was Sie mitbringen', notes: 'Gut zu wissen',
+  : { eyebrow: 'Offene Stelle', house: 'Das Haus', role: 'Die Aufgabe', tasks: 'Ihre Aufgaben', profile: 'Was Sie mitbringen', notes: 'Gut zu wissen',
       start: 'Start', place: 'Ort', type: 'Konditionen', apply: 'Bewerben', back: 'Alle offenen Stellen',
-      onHold: 'Pausiert', ref: 'Ref.', cta: 'Interessiert?', ctaText: 'Schicken Sie uns Ihren Lebenslauf und ein paar Zeilen zu Ihnen. Wir lesen jede Bewerbung selbst und melden uns.',
+      onHold: 'Pausiert', conf: 'Vertrauliches Mandat', ref: 'Ref.', cta: 'Interessiert?', ctaText: 'Schicken Sie uns Ihren Lebenslauf und ein paar Zeilen zu Ihnen. Wir lesen jede Bewerbung selbst und melden uns.',
       direct: 'Direkt:', subj: 'Bewerbung', body: 'Name:\nAktuelle Position:\nVerfügbar ab:\n\n(Lebenslauf bitte anhängen)', nav: '← Offene Stellen', title: 'Offene Stelle' };
 
 const refText = job.ref ? ` (${L.ref} ${job.ref})` : '';
@@ -41,6 +41,7 @@ const path = `/recruiting/stellen/${job.slug}`;
         <h1 class="d-h1">{t.title}<span class="stop">.</span></h1>
       </div>
       <div>
+        {job.confidential && <p class="job-hold">{L.conf}</p>}
         {job.onHold && <p class="job-hold">{L.onHold}</p>}
         <p class="hero-intro">{t.summary}</p>
         <dl class="facts">
@@ -72,6 +73,19 @@ const path = `/recruiting/stellen/${job.slug}`;
         {t.role.map((p) => <p class="body">{p}</p>)}
       </div>
     </section>
+
+    {t.tasks && t.tasks.length > 0 && (
+      <section class="split reveal">
+        <div>
+          <p class="section-kicker">{L.tasks}</p>
+        </div>
+        <div>
+          <ul class="doc-list">
+            {t.tasks.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <section class="split reveal">
       <div>

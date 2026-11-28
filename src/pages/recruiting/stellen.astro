@@ -51,7 +51,7 @@ const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%
           {jobs.map((j) => (
             <li class="job">
               <a class="job-link" href={`/recruiting/stellen/${j.slug}`}>
-                <h3>{j.t.title}{j.onHold && <span class="job-hold">Pausiert</span>}</h3>
+                <h3>{j.t.title}{j.confidential && <span class="job-hold">Vertraulich</span>}{j.onHold && <span class="job-hold">Pausiert</span>}</h3>
                 <p class="job-meta">{j.t.place} · {j.t.type} · {j.t.start}</p>
                 <p class="job-text">{j.t.summary}</p>
               </a>
