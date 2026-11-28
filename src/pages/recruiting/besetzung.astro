@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mark from '../../components/Mark.astro';
+import '../../styles/detail.css';
+const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
+const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20%E2%80%93%20dringend&body=Betrieb%3A%0AAusgefallene%20Position%3A%0AAb%20wann%20und%20wie%20lange%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%20Anfrage&body=Haushalt%20%2F%20Residenz%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
+---
+<Base
+  title="Recruiting — feste Besetzung | Triarc"
+  description="Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik —, geprüft von Leuten, die diese Posten selbst geführt haben."
+  lang="de"
+  crumb="Recruiting"
+  altHref="/en/recruiting/besetzung"
+  hreflang={{ de: '/recruiting/besetzung', en: '/en/recruiting/besetzung' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow"><span class="roman">A</span>Recruiting · Feste Besetzung</p>
+        <h1 class="d-h1">Recruiting<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">Die richtige Person, nicht die schnellste.</p>
+        <p class="hero-intro">Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik —, geprüft von jemandem, der diese Posten selbst besetzt und geführt hat. Wenige Kandidaten statt eines Stapels Lebensläufe — mit einer ehrlichen Einschätzung zu jedem. Wir nehmen uns die Zeit, die eine Festanstellung verdient.</p>
+        <div class="btn-row">
+          <a class="btn" href={mailto}>Stelle besprechen <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/recruiting">Alle drei Wege</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span class="who">Von den Gründern <strong>Manuel &amp; Lalaine Bänziger</strong></span>
+      <span class="items"><span>Küche &amp; F&amp;B</span><span>Front Office &amp; Reception</span><span>je 20+ Jahre international</span><span>Weltweites Netz aktiver Profis</span><span>Teams von der Brigade bis zur Leitung geführt</span></span>
+    </section>
+
+    <section class="split reveal">
+      <div>
+        <p class="section-kicker">Warum wir</p>
+        <p class="pull">Ein Lebenslauf sagt nicht, ob jemand den Freitagabend hält.</p>
+      </div>
+      <div>
+        <p class="founder-line">Eine Stelle nicht zu besetzen kostet. Eine Stelle falsch zu besetzen kostet dreifach: bei der Einstellung, beim Wissen, das wieder aus dem Haus geht, und beim Offboarding — samt der Suche, die dann noch einmal von vorn beginnt.</p>
+        <p class="body">Die meisten Vermittler in der Gastronomie haben nie in einer Küche gestanden. Sie prüfen Stationen im Lebenslauf und hoffen, dass es passt — Sie merken erst im ersten Service, ob es das tut.</p>
+        <p class="body">Wir haben diese Posten selbst besetzt und geführt. <strong>Wir wissen, welche Frage im Gespräch trennt</strong>, wer den Druck aushält und wer nur davon erzählt — und wir kennen den Unterschied zwischen einem Haus mit 40 Plätzen und einem Bankett für 400 — oder für 4000.</p>
+        <p class="body">Und weil wir Betriebe auch beraten und für sie bauen, kennen wir das Haus, in das jemand kommt. Vermittlung ist dann keine Adresse, sondern eine Passung.</p>
+      </div>
+    </section>
+
+    <section class="block reveal">
+      <div class="block-head">
+        <h2 class="section-kicker">Was wir besetzen</h2>
+        <p class="pull">Vom Commis bis zur Betriebsleitung.</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap"><span class="num">01</span><h3>Kaderstellen</h3><p>Küchenchef, Sous-Chef, Betriebsleitung, F&amp;B-Leitung. Die Besetzungen, bei denen ein Fehlgriff ein Jahr kostet — entsprechend gründlich geprüft.</p></div>
+        <div class="cap"><span class="num">02</span><h3>Küche &amp; Service</h3><p>Jede Position in Brigade und Service, vom Commis über die Patisserie bis zur Restaurationsfachkraft und zur Bar.</p></div>
+        <div class="cap"><span class="num">03</span><h3>Front &amp; Back Office</h3><p>Reception, Reservation und Administration — die Posten, an denen der Aufenthalt beginnt und die Abrechnung endet.</p></div>
+        <div class="cap"><span class="num">04</span><h3>Housekeeping &amp; Technik</h3><p>Etage, Wäscherei, Haustechnik und Unterhalt — die Abteilungen, die ein Haus tragen, auch wenn sie kein Gast auf der Rechnung sieht.</p></div>
+        <div class="cap"><span class="num">05</span><h3>Temporär &amp; Saison</h3><p>Aushilfen und Saisonkräfte für Spitzen, Bankette und die Monate, in denen ein Haus doppelt so viel leistet.</p></div>
+        <div class="cap"><span class="num">06</span><h3>Geprüft, nicht gescreent</h3><p>Kandidaten werden von jemandem beurteilt, der den Posten selbst gemacht hat — im Gespräch über die Arbeit, nicht anhand einer Stichwortliste im Lebenslauf.</p></div>
+      </div>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="section-kicker">Ablauf</h2>
+      <p class="pull">Wie eine Besetzung läuft.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Das Haus verstehen</h3><p>Wir klären, wie Ihr Betrieb wirklich arbeitet — Team, Küche, Erwartung an die Position.</p></div>
+        <div class="step"><span class="n">2</span><h3>Vorstellen</h3><p>Sie bekommen wenige, geprüfte Kandidaten statt eines Stapels Lebensläufe — mit unserer ehrlichen Einschätzung.</p></div>
+        <div class="step"><span class="n">3</span><h3>Entscheid &amp; Übergabe</h3><p>Sie entscheiden, danach übernimmt Ihr Team. Und passt es am Ende doch nicht, finden wir gemeinsam die Lösung — oder neue Kandidaten.</p></div>
+      </div>
+      <div class="assurance">
+        <span>Wenige geprüfte Kandidaten statt Masse</span>
+        <span>Ehrliche Einschätzung — auch wenn sie gegen eine Vermittlung spricht</span>
+        <span>Vertraulich gegenüber Betrieb und Kandidat</span>
+        <span>Passt es nicht, suchen wir gemeinsam weiter</span>
+        <span>Kaderstellen innert 48 Stunden — garantiert, weltweit abrufbar</span>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Welche Position ist offen?</h2>
+      <p>Sagen Sie uns, wen Sie suchen und ab wann.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Stelle besprechen <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">Direkt: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — drei Wege">
+      <a href="/recruiting">← Recruiting</a>
+      <div class="links"><a href="/recruiting/besetzung" aria-current="page">A · Recruiting</a><a href="/recruiting/vertretung">B · Kurzfristige Vertretung</a><a href="/recruiting/privat">C · Privatpersonal</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  /* the service names are longer words than the product names,
+     so the display size steps down to keep them inside the column */
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+</style>

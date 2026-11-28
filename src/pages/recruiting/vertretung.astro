@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mark from '../../components/Mark.astro';
+import '../../styles/detail.css';
+const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
+const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20%E2%80%93%20dringend&body=Betrieb%3A%0AAusgefallene%20Position%3A%0AAb%20wann%20und%20wie%20lange%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%20Anfrage&body=Haushalt%20%2F%20Residenz%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
+---
+<Base
+  title="Kurzfristige Vertretung für Kaderstellen | Triarc"
+  description="Fällt eine Kaderstelle aus — Küchenchef, Front Office Manager, Chef Patissier, Betriebsleitung: Anfrage heute, innert 48 Stunden übernimmt ein aktiver Profi aus unserem weltweiten Netz. Garantiert."
+  lang="de"
+  crumb="Recruiting"
+  altHref="/en/recruiting/vertretung"
+  hreflang={{ de: '/recruiting/vertretung', en: '/en/recruiting/vertretung' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow"><span class="roman">B</span>Recruiting · Notfall · Kaderstellen</p>
+        <h1 class="d-h1">Kurzfristige Vertretung<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">In 48 Stunden steht jemand da. Garantiert.</p>
+        <p class="hero-intro">Fällt eine Kaderstelle aus, übernimmt innert 48 Stunden ein aktiver Profi aus unserem weltweiten Netz und bleibt, bis Ihr Team wieder steht.</p>
+        <div class="btn-row">
+          <a class="btn" href={urgentMail}>Vertretung anfragen <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/recruiting">Alle drei Wege</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nachweis reveal">
+      <div>
+        <h2>Heute anfragen.<br />Übermorgen steht jemand da.</h2>
+        <p>Der Küchenchef, der Front Office Manager, der Chef Patissier, die Betriebsleitung — fällt eine Kaderstelle aus, steht der ganze Bereich still. Die Saison läuft, der nächste Hire kann erst in drei Monaten anfangen, und der Betrieb kann nicht drei Monate warten. Wir halten Ihnen die Stange — <strong>innert 48 Stunden, garantiert</strong>: ein erfahrener Profi aus unserem internationalen Netz, weiterhin selbst aktiv im Fach, übernimmt die Position und stützt Ihr Team so lange, bis es wieder steht. Keine Notlösung — jemand, der den Posten wirklich ausfüllt.</p>
+        <p>Und es muss gar kein Notfall sein: Oft braucht ein Haus schlicht mehr Zeit, um richtig zu besetzen. <strong>Diese Zeit verschaffen wir Ihnen</strong> — die Vertretung hält den Betrieb, bis Sie die richtige Person gefunden haben, statt dass Sie unter Druck die erstbeste nehmen.</p>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">Kaderstellen, die wir überbrücken</p>
+          <li>Küchenchef &amp; Sous-Chef</li>
+          <li>Front Office Manager &amp; Reservationsleitung</li>
+          <li>Chef Patissier &amp; Bäckereileitung</li>
+          <li>F&amp;B-Leitung &amp; Restaurantleitung</li>
+          <li>Housekeeping-Leitung</li>
+          <li>Betriebsleitung &amp; Direktion</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Wer ist ausgefallen?</h2>
+      <p>Sagen Sie uns, welche Position fehlt und ab wann. Am besten heute — dann steht übermorgen jemand in Ihrem Betrieb.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={urgentMail}>Vertretung anfragen <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">Direkt: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — drei Wege">
+      <a href="/recruiting">← Recruiting</a>
+      <div class="links"><a href="/recruiting/besetzung">A · Recruiting</a><a href="/recruiting/vertretung" aria-current="page">B · Kurzfristige Vertretung</a><a href="/recruiting/privat">C · Privatpersonal</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  /* the service names are longer words than the product names,
+     so the display size steps down to keep them inside the column */
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+</style>

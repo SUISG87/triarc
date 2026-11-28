@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Mark from '../../../components/Mark.astro';
+import '../../../styles/detail.css';
+const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20enquiry&body=Business%3A%0APosition%3A%0AStart%20date%3A%0A";
+const urgentMail = "mailto:manuel@triarc.ch?subject=Cover%20at%20short%20notice%20%E2%80%93%20urgent&body=Business%3A%0APosition%20lost%3A%0AFrom%20when%20and%20how%20long%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93%20enquiry&body=Household%20%2F%20residence%3A%0APosition%3A%0AStart%20date%3A%0A";
+---
+<Base
+  title="Private staff for households &amp; residences | Triarc"
+  description="Private staff for households and residences — private chef, butler and house manager, housekeeper, nanny, chauffeur, estate manager. Absolutely discreet."
+  lang="en"
+  crumb="Recruiting"
+  altHref="/recruiting/privat"
+  hreflang={{ de: '/recruiting/privat', en: '/en/recruiting/privat' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow"><span class="roman">C</span>Recruiting · Private households</p>
+        <h1 class="d-h1">Private staff hire<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">Staff for your home, vetted as if for a hotel.</p>
+        <p class="hero-intro">Private chef, butler, housekeeper, nanny, chauffeur — for households, residences, chalets, villas and yachts. Absolutely discreet.</p>
+        <div class="btn-row">
+          <a class="btn" href={privateMail}>Enquire about private staff <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/en/recruiting">All three ways</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nachweis reveal">
+      <div>
+        <h2>A household deserves<br />the same standard as a hotel.</h2>
+        <p>Whoever looks for private staff is usually looking for someone who knows how service works without having it explained: the table, the guest, the laundry, a family's schedule. Exactly these people work in our network — in the kitchens, at the front desks and in the housekeeping of fine houses. <strong>We bring them to your home</strong>, for a permanent position or for the season at the chalet.</p>
+        <p>Discretion is not an extra here, it is the premise: who employs whom stays between you, the person and us.</p>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">Whom we place privately</p>
+          <li>Private chef</li>
+          <li>Butler &amp; house manager</li>
+          <li>Housekeeper</li>
+          <li>Nanny &amp; childcare</li>
+          <li>Chauffeur</li>
+          <li>Estate manager for residences, chalets, villas &amp; yachts</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Whom are you looking for at home?</h2>
+      <p>Tell us which position and from when. Everything else we discuss in person and in confidence.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={privateMail}>Enquire about private staff <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">Direct: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — three ways">
+      <a href="/en/recruiting">← Recruiting</a>
+      <div class="links"><a href="/en/recruiting/besetzung">A · Recruiting</a><a href="/en/recruiting/vertretung">B · Short-term replacement</a><a href="/en/recruiting/privat" aria-current="page">C · Private staff hire</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  /* the service names are longer words than the product names,
+     so the display size steps down to keep them inside the column */
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+</style>

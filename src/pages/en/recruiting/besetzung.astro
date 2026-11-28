@@ -1,0 +1,102 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Mark from '../../../components/Mark.astro';
+import '../../../styles/detail.css';
+const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20enquiry&body=Business%3A%0APosition%3A%0AStart%20date%3A%0A";
+const urgentMail = "mailto:manuel@triarc.ch?subject=Cover%20at%20short%20notice%20%E2%80%93%20urgent&body=Business%3A%0APosition%20lost%3A%0AFrom%20when%20and%20how%20long%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93%20enquiry&body=Household%20%2F%20residence%3A%0APosition%3A%0AStart%20date%3A%0A";
+---
+<Base
+  title="Recruiting — permanent placement | Triarc"
+  description="Head-of roles and every position in the house — kitchen, service, front and back office, housekeeping, patisserie, maintenance — vetted by people who have led those posts themselves."
+  lang="en"
+  crumb="Recruiting"
+  altHref="/recruiting/besetzung"
+  hreflang={{ de: '/recruiting/besetzung', en: '/en/recruiting/besetzung' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow"><span class="roman">A</span>Recruiting · Permanent placement</p>
+        <h1 class="d-h1">Recruiting<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">The right person, not the quickest one.</p>
+        <p class="hero-intro">Head-of roles and every position in the house — kitchen, service, front and back office, housekeeping, patisserie, maintenance — vetted by someone who has filled and led those posts himself. A few candidates instead of a stack of CVs — with an honest read on each. We take the time a permanent hire deserves.</p>
+        <div class="btn-row">
+          <a class="btn" href={mailto}>Discuss a position <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/en/recruiting">All three ways</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span class="who">By the founders <strong>Manuel &amp; Lalaine Bänziger</strong></span>
+      <span class="items"><span>Kitchen &amp; F&amp;B</span><span>Front office &amp; reception</span><span>20+ years each, international</span><span>Worldwide network of working professionals</span><span>Led teams from brigade to management</span></span>
+    </section>
+
+    <section class="split reveal">
+      <div>
+        <p class="section-kicker">Why us</p>
+        <p class="pull">A CV doesn’t tell you who holds a Friday night.</p>
+      </div>
+      <div>
+        <p class="founder-line">Leaving a post open costs you. Filling it wrong costs three times over: in the hire, in the knowledge that walks back out of the house, and in the offboarding — plus the search that starts again from scratch.</p>
+        <p class="body">Most hospitality recruiters have never stood in a kitchen. They check the stations on a CV and hope it fits — you find out in the first service whether it does.</p>
+        <p class="body">We have held and staffed those posts ourselves. <strong>We know which question separates people in an interview</strong>, who carries the pressure and who only talks about it — and we know the difference between a forty-cover room and a banquet for four hundred — or four thousand.</p>
+        <p class="body">And because we also advise operations and build for them, we know the house someone is walking into. Placement then isn’t an address; it’s a fit.</p>
+      </div>
+    </section>
+
+    <section class="block reveal">
+      <div class="block-head">
+        <h2 class="section-kicker">What we place</h2>
+        <p class="pull">From commis to general management.</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap"><span class="num">01</span><h3>Head-of roles</h3><p>Head chef, sous chef, general management, F&amp;B management. The appointments where a wrong call costs a year — checked accordingly.</p></div>
+        <div class="cap"><span class="num">02</span><h3>Kitchen &amp; service</h3><p>Every position in brigade and service, from commis through patisserie to waiting staff and bar.</p></div>
+        <div class="cap"><span class="num">03</span><h3>Front &amp; back office</h3><p>Reception, reservations and administration — the posts where the stay begins and the accounting ends.</p></div>
+        <div class="cap"><span class="num">04</span><h3>Housekeeping &amp; maintenance</h3><p>Floors, laundry, engineering and upkeep — the departments that carry a house even though no guest ever sees them on the bill.</p></div>
+        <div class="cap"><span class="num">05</span><h3>Temporary &amp; seasonal</h3><p>Extra hands and seasonal staff for peaks, banquets and the months when a house does twice the work.</p></div>
+        <div class="cap"><span class="num">06</span><h3>Judged, not screened</h3><p>Candidates are assessed by someone who has done the post themselves — in a conversation about the work, not against a keyword list on a CV.</p></div>
+      </div>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="section-kicker">How it runs</h2>
+      <p class="pull">The shape of a placement.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Understand the house</h3><p>We work out how your operation actually runs — team, kitchen, what the post really demands.</p></div>
+        <div class="step"><span class="n">2</span><h3>Introduce</h3><p>You get a few vetted candidates instead of a stack of CVs — with our honest read on each.</p></div>
+        <div class="step"><span class="n">3</span><h3>Decision &amp; handover</h3><p>You decide, and from there your team takes over. And if it turns out not to fit after all, we work out the solution together — or find new candidates.</p></div>
+      </div>
+      <div class="assurance">
+        <span>A few vetted candidates instead of volume</span>
+        <span>An honest read — even when it argues against a placement</span>
+        <span>Confidential towards operation and candidate alike</span>
+        <span>If it doesn’t fit, we keep looking with you</span>
+        <span>Head-of roles within 48 hours — guaranteed, available worldwide</span>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Which position is open?</h2>
+      <p>Tell us who you are looking for and from when.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Discuss a position <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">Direct: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — three ways">
+      <a href="/en/recruiting">← Recruiting</a>
+      <div class="links"><a href="/en/recruiting/besetzung" aria-current="page">A · Recruiting</a><a href="/en/recruiting/vertretung">B · Short-term replacement</a><a href="/en/recruiting/privat">C · Private staff hire</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  /* the service names are longer words than the product names,
+     so the display size steps down to keep them inside the column */
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+</style>
