@@ -6,7 +6,15 @@ import '../../styles/detail.css';
 // Open positions. Add real listings here; while the list is empty the page
 // says so honestly and points to the open application.
 // { title: '…', place: '…', type: '…', start: '…', text: '…' }
-const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [];
+const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [
+  { title: 'Executive Chef', place: 'Südostasien', type: 'Expats · Pre-Opening', start: 'Eröffnung 2027', text: 'Fünf-Sterne-Resort mit rund 100 Zimmern, noch in der Pre-Opening-Phase. Führt mehrere Küchen, berichtet an den General Manager. Kochausbildung und Erfahrung im Leisure-Resort der Luxusklasse.' },
+  { title: 'Executive Chef / Head Chef', place: 'Ubud, Bali', type: 'Expats & Einheimische', start: 'nach Vereinbarung', text: 'Gefragtes gehobenes Restaurant mit hohem Volumen — die erste Küchenposition im Haus, berichtet an den Group Executive Chef.' },
+  { title: 'Executive Pastry Chef', place: 'Bali, Indonesien', type: 'Nur indonesische Staatsangehörige', start: 'nach Vereinbarung', text: 'Internationales Fünf-Sterne-Hotel mit mehreren ausgezeichneten Fine-Dining-Restaurants. Berichtet an den Executive Chef.' },
+  { title: 'Executive Chef', place: 'Malediven', type: 'Expats', start: 'Dezember 2026', text: 'Kleines Luxus-Boutique-Resort. Start diesen Dezember, idealerweise vor der Festtagssaison. Berichtet an den General Manager.' },
+  { title: 'Director of Food & Beverage', place: 'Malediven', type: 'Expats', start: 'Dezember 2026', text: 'Kleines Luxus-Boutique-Resort. Start diesen Dezember, idealerweise vor der Festtagssaison. Berichtet an den General Manager.' },
+  { title: 'Executive Chef', place: 'Malediven', type: 'Expats', start: 'nach Vereinbarung', text: 'Fünf-Sterne-Resort mit weniger als 100 Einheiten, Teil einer Gruppe von rund zehn Luxusresorts im Indischen Ozean. Berichtet an den General Manager.' },
+  { title: 'Director of Food & Beverage', place: 'Malediven', type: 'Expats', start: 'nach Vereinbarung', text: 'Fünf-Sterne-Resort mit weniger als 100 Einheiten, Teil einer Gruppe von rund zehn Luxusresorts im Indischen Ozean. Berichtet an den General Manager.' },
+];
 
 const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)";
 const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Bewerbung – ' + title)}&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)`;
