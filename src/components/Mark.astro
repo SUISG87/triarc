@@ -1,5 +1,5 @@
 ---
-const { size = 76, draw = false } = Astro.props;
+const { size = 76, draw = true } = Astro.props;
 ---
 <div class:list={['mark', { draw }]} style={`width:${size}px;height:${size}px`} aria-label="Triarc three-arc mark">
   <!-- two stacked layers: the ring can turn in 3D while the centre holds still -->
@@ -19,8 +19,8 @@ const { size = 76, draw = false } = Astro.props;
   .mark { position: relative; perspective: 420px; }
   .mark svg { position: absolute; inset: 0; }
 
-  /* The three arcs draw themselves on first paint — opt-in via `draw`, so the
-     product pages keep the mark static. */
+  /* The three arcs draw themselves on first paint, wherever the mark appears —
+     a small marketing moment on every page. Pass draw={false} for a static mark. */
   .mark.draw path { stroke-dasharray: 92; stroke-dashoffset: 92; animation: arc-draw 1400ms var(--ease) forwards; }
   .mark.draw path:nth-child(2) { animation-delay: 230ms; }
   .mark.draw path:nth-child(3) { animation-delay: 460ms; }
