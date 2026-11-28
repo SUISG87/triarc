@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mark from '../../components/Mark.astro';
+import '../../styles/detail.css';
+
+// Open positions. Add real listings here; while the list is empty the page
+// says so honestly and points to the open application.
+// { title: '…', place: '…', type: '…', start: '…', text: '…' }
+const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [];
+
+const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)";
+const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Bewerbung – ' + title)}&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)`;
+---
+<Base
+  title="Offene Stellen in Gastronomie &amp; Hotellerie | Triarc"
+  description="Offene Stellen über Triarc — Küche, Service, Front Office, Housekeeping, Patisserie, Kaderstellen und Privathaushalte. Keine passende Ausschreibung? Schicken Sie uns Ihr Profil."
+  lang="de"
+  crumb="Recruiting"
+  altHref="/en/recruiting/stellen"
+  hreflang={{ de: '/recruiting/stellen', en: '/en/recruiting/stellen' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow">Recruiting · Für Kandidaten</p>
+        <h1 class="d-h1">Offene Stellen<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">Für Leute, die ihr Handwerk können.</p>
+        <p class="hero-intro">Wir besetzen für Hotels, Restaurants und private Haushalte — in der Schweiz und international. Hier stehen die Stellen, die wir gerade ausschreiben. Viele Besetzungen laufen ohnehin diskret, ohne Inserat: Ein Profil bei uns lohnt sich auch dann.</p>
+        <div class="btn-row">
+          <a class="btn" href={applyMail}>Profil schicken <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/recruiting">Alle drei Wege</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span class="who">Wo wir besetzen</span>
+      <span class="items"><span>Küche &amp; Patisserie</span><span>Service, Bar &amp; F&amp;B</span><span>Front &amp; Back Office</span><span>Housekeeping &amp; Technik</span><span>Kaderstellen</span><span>Privathaushalte &amp; Residenzen</span></span>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="section-kicker">Aktuell ausgeschrieben</h2>
+      {jobs.length === 0 ? (
+        <div class="jobs-empty">
+          <p class="pull">Gerade ist keine Stelle öffentlich ausgeschrieben.</p>
+          <p class="body">Das heisst nicht, dass wir niemanden suchen — die meisten Stellen besetzen wir vertraulich, bevor sie je inseriert werden. Schicken Sie uns Ihr Profil, dann melden wir uns, wenn etwas passt.</p>
+        </div>
+      ) : (
+        <ul class="jobs">
+          {jobs.map((j) => (
+            <li class="job">
+              <div>
+                <h3>{j.title}</h3>
+                <p class="job-meta">{j.place} · {j.type} · {j.start}</p>
+                <p class="job-text">{j.text}</p>
+              </div>
+              <a class="opt-link" href={jobMail(j.title)}>Bewerben</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section class="nachweis reveal">
+      <div>
+        <h2>Keine passende Stelle?<br />Schicken Sie uns Ihr Profil.</h2>
+        <p>Wir lesen jedes Profil selbst — Leute, die diese Posten geführt haben. Sie hören von uns, wenn es eine Stelle gibt, die zu Ihnen passt, und nicht nur dann, wenn sie zu einem Lebenslauf passt.</p>
+        <p style="margin-top:14px"><strong>Vertraulich:</strong> Ihr Profil geht nur mit Ihrem Einverständnis an einen Betrieb.</p>
+        <div class="btn-row" style="margin-top:26px"><a class="btn" href={applyMail}>Profil schicken <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">Was Sie schicken</p>
+          <li>Lebenslauf</li>
+          <li>Aktuelle Position &amp; Haus</li>
+          <li>Gesuchte Position</li>
+          <li>Region oder Mobilität</li>
+          <li>Ab wann Sie verfügbar sind</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — drei Wege">
+      <a href="/recruiting">← Recruiting</a>
+      <div class="links"><a href="/recruiting/besetzung">A · Recruiting</a><a href="/recruiting/vertretung">B · Kurzfristige Vertretung</a><a href="/recruiting/privat">C · Privatpersonal</a><a href="/recruiting/stellen" aria-current="page">Offene Stellen</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+  .jobs-empty { max-width: 44rem; }
+  .jobs-empty .pull { margin-bottom: 14px; }
+  .jobs-empty .body { font-size: 16px; line-height: 1.72; color: var(--ink-soft); margin: 0; }
+  .jobs { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .job { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .job h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0 0 6px; }
+  .job-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+  .job-text { font-size: 15px; line-height: 1.65; margin: 0; max-width: 46rem; }
+  .job .opt-link { flex: none; padding: 0 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); }
+  .job .opt-link:hover { color: var(--gold); }
+  @media (max-width: 640px) { .job { flex-direction: column; align-items: flex-start; } }
+</style>
