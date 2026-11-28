@@ -3,21 +3,10 @@ import Base from '../../../layouts/Base.astro';
 import Mark from '../../../components/Mark.astro';
 import '../../../styles/detail.css';
 
-// Open positions. Add real listings here; while the list is empty the page
-// says so honestly and points to the open application.
-// { title: '…', place: '…', type: '…', start: '…', text: '…' }
-const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [
-  { title: 'Executive Chef', place: 'South-East Asia', type: 'Expats · pre-opening', start: 'opening 2027', text: 'Five-star resort with around 100 rooms, still in pre-opening. Runs several kitchens, reports to the General Manager. Culinary school background and luxury leisure-resort experience.' },
-  { title: 'Executive Chef / Head Chef', place: 'Ubud, Bali', type: 'Expats & locals', start: 'by arrangement', text: 'Popular upscale high-volume restaurant — the number-one culinary role in the house, reporting to the Group Executive Chef.' },
-  { title: 'Executive Pastry Chef', place: 'Bali, Indonesia', type: 'Indonesian nationals only', start: 'by arrangement', text: 'International five-star hotel with several award-winning fine-dining restaurants. Reports to the Executive Chef.' },
-  { title: 'Executive Chef', place: 'Maldives', type: 'Expats', start: 'December 2026', text: 'Small luxury boutique resort. Start this December, ideally ahead of the festive season. Reports to the General Manager.' },
-  { title: 'Director of Food & Beverage', place: 'Maldives', type: 'Expats', start: 'December 2026', text: 'Small luxury boutique resort. Start this December, ideally ahead of the festive season. Reports to the General Manager.' },
-  { title: 'Executive Chef', place: 'Maldives', type: 'Expats', start: 'by arrangement', text: 'Five-star resort with fewer than 100 units, part of a group of about ten luxury resorts in the Indian Ocean. Reports to the General Manager.' },
-  { title: 'Director of Food & Beverage', place: 'Maldives', type: 'Expats', start: 'by arrangement', text: 'Five-star resort with fewer than 100 units, part of a group of about ten luxury resorts in the Indian Ocean. Reports to the General Manager.' },
-];
+import { jobs as allJobs } from '../../../data/jobs';
+const jobs = allJobs.map((j) => ({ ...j, t: j.en }));
 
 const applyMail = "mailto:manuel@triarc.ch?subject=Open%20application&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)";
-const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Application – ' + title)}&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)`;
 ---
 <Base
   title="Open positions in hospitality &amp; hotels | Triarc"
@@ -60,12 +49,12 @@ const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIC
         <ul class="jobs">
           {jobs.map((j) => (
             <li class="job">
-              <div>
-                <h3>{j.title}</h3>
-                <p class="job-meta">{j.place} · {j.type} · {j.start}</p>
-                <p class="job-text">{j.text}</p>
-              </div>
-              <a class="opt-link" href={jobMail(j.title)}>Apply</a>
+              <a class="job-link" href={`/en/recruiting/stellen/${j.slug}`}>
+                <h3>{j.t.title}{j.onHold && <span class="job-hold">On hold</span>}</h3>
+                <p class="job-meta">{j.t.place} · {j.t.type} · {j.t.start}</p>
+                <p class="job-text">{j.t.summary}</p>
+              </a>
+              <a class="opt-link" href={`/en/recruiting/stellen/${j.slug}`} aria-hidden="true" tabindex="-1">View position</a>
             </li>
           ))}
         </ul>
@@ -105,7 +94,11 @@ const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIC
   .jobs-empty .body { font-size: 16px; line-height: 1.72; color: var(--ink-soft); margin: 0; }
   .jobs { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
   .job { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .job h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0 0 6px; }
+  .job-link { color: inherit; text-decoration: none; display: block; }
+  .job-link:hover h3 { color: var(--gold); }
+  .job-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+  .job-hold { margin-left: 12px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--rule); padding: 3px 7px; vertical-align: middle; }
+  .job h3 { transition: color 180ms ease; font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0 0 6px; }
   .job-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
   .job-text { font-size: 15px; line-height: 1.65; margin: 0; max-width: 46rem; }
   .job .opt-link { flex: none; padding: 0 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); }

@@ -1,0 +1,120 @@
+---
+// One open position, full description. Used by
+// src/pages/recruiting/stellen/[slug].astro and its EN twin.
+import Base from '../layouts/Base.astro';
+import Mark from './Mark.astro';
+import '../styles/detail.css';
+import type { Job } from '../data/jobs';
+
+const { job, lang } = Astro.props as { job: Job; lang: 'de' | 'en' };
+const t = job[lang];
+const en = lang === 'en';
+const pre = en ? '/en' : '';
+
+const L = en
+  ? { eyebrow: 'Open position', house: 'The house', role: 'The role', profile: 'What you bring', notes: 'Good to know',
+      start: 'Start', place: 'Location', type: 'Terms', apply: 'Apply', back: 'All open positions',
+      onHold: 'On hold', ref: 'Ref.', cta: 'Interested?', ctaText: 'Send us your CV and a few lines about yourself. We read every application ourselves and get back to you.',
+      direct: 'Direct:', subj: 'Application', body: 'Name:\nCurrent position:\nAvailable from:\n\n(Please attach your CV)', nav: '← Open positions', title: 'Open position' }
+  : { eyebrow: 'Offene Stelle', house: 'Das Haus', role: 'Die Aufgabe', profile: 'Was Sie mitbringen', notes: 'Gut zu wissen',
+      start: 'Start', place: 'Ort', type: 'Konditionen', apply: 'Bewerben', back: 'Alle offenen Stellen',
+      onHold: 'Pausiert', ref: 'Ref.', cta: 'Interessiert?', ctaText: 'Schicken Sie uns Ihren Lebenslauf und ein paar Zeilen zu Ihnen. Wir lesen jede Bewerbung selbst und melden uns.',
+      direct: 'Direkt:', subj: 'Bewerbung', body: 'Name:\nAktuelle Position:\nVerfügbar ab:\n\n(Lebenslauf bitte anhängen)', nav: '← Offene Stellen', title: 'Offene Stelle' };
+
+const refText = job.ref ? ` (${L.ref} ${job.ref})` : '';
+const applyMail = `mailto:manuel@triarc.ch?subject=${encodeURIComponent(`${L.subj} – ${t.title}, ${t.place}${refText}`)}&body=${encodeURIComponent(L.body)}`;
+const path = `/recruiting/stellen/${job.slug}`;
+---
+<Base
+  title={`${t.title}, ${t.place} | ${L.title} | Triarc`}
+  description={`${t.title}, ${t.place}. ${t.summary}`}
+  lang={lang}
+  crumb="Recruiting"
+  altHref={en ? path : `/en${path}`}
+  hreflang={{ de: path, en: `/en${path}` }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow">{L.eyebrow} · {t.place}</p>
+        <h1 class="d-h1">{t.title}<span class="stop">.</span></h1>
+      </div>
+      <div>
+        {job.onHold && <p class="job-hold">{L.onHold}</p>}
+        <p class="hero-intro">{t.summary}</p>
+        <dl class="facts">
+          <div><dt>{L.place}</dt><dd>{t.place}</dd></div>
+          <div><dt>{L.start}</dt><dd>{t.start}</dd></div>
+          <div><dt>{L.type}</dt><dd>{t.type}</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn" href={applyMail}>{L.apply} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href={`${pre}/recruiting/stellen`}>{L.back}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="split reveal">
+      <div>
+        <p class="section-kicker">{L.house}</p>
+      </div>
+      <div>
+        {t.house.map((p) => <p class="body">{p}</p>)}
+      </div>
+    </section>
+
+    <section class="split reveal">
+      <div>
+        <p class="section-kicker">{L.role}</p>
+      </div>
+      <div>
+        {t.role.map((p) => <p class="body">{p}</p>)}
+      </div>
+    </section>
+
+    <section class="split reveal">
+      <div>
+        <p class="section-kicker">{L.profile}</p>
+      </div>
+      <div>
+        <ul class="doc-list">
+          {t.profile.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    {t.notes && t.notes.length > 0 && (
+      <section class="split reveal">
+        <div>
+          <p class="section-kicker">{L.notes}</p>
+        </div>
+        <div>
+          {t.notes.map((p) => <p class="body">{p}</p>)}
+        </div>
+      </section>
+    )}
+
+    <section class="cta-band reveal">
+      <h2>{L.cta}</h2>
+      <p>{L.ctaText}</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={applyMail}>{L.apply} <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">{L.direct} <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label={L.title}>
+      <a href={`${pre}/recruiting/stellen`}>{L.nav}</a>
+      <div class="links"><a href={`${pre}/recruiting`}>Recruiting</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .d-h1 { font-size: clamp(38px, 5vw, 64px); text-wrap: balance; }
+  .job-hold { display: inline-block; margin: 0 0 16px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--rule); padding: 4px 8px; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 36px; margin: 0 0 28px; }
+  .facts dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+  .facts dd { margin: 0; font-size: 15px; color: var(--ink); }
+  .split .doc-list li { font-size: 15.5px; }
+  @media (max-width: 640px) { .facts { grid-template-columns: 1fr 1fr; } }
+</style>
