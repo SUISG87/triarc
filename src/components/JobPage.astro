@@ -33,6 +33,7 @@ const path = `/recruiting/stellen/${job.slug}`;
   altHref={en ? path : `/en${path}`}
   hreflang={{ de: path, en: `/en${path}` }}
 >
+  {job.sample && <p class="sample-banner">{en ? 'Preview · sample position, made up — do not publish' : 'Vorschau · Beispielstelle, frei erfunden — nicht live schalten'}</p>}
   <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
     <section class="instrument-hero">
       <div>
@@ -110,6 +111,7 @@ const path = `/recruiting/stellen/${job.slug}`;
 </Base>
 
 <style>
+  .sample-banner { background: #8a2a1e; color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; padding: 10px 16px; margin: 0; }
   .d-h1 { font-size: clamp(38px, 5vw, 64px); text-wrap: balance; }
   .job-hold { display: inline-block; margin: 0 0 16px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--rule); padding: 4px 8px; }
   .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 36px; margin: 0 0 28px; }

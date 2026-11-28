@@ -426,4 +426,673 @@ export const jobs: Job[] = [
       ],
     },
   },
+  // ---- PREVIEW ONLY: made-up samples below, never merge ----
+  {
+    slug: 'sample-executive-sous-chef-kreuzfahrt',
+    sample: true,
+    de: {
+      "title": "Executive Sous-Chef, Kreuzfahrt",
+      "place": "Mittelmeer & Karibik",
+      "type": "Vertrag 6 Monate",
+      "start": "ab März 2027",
+      "summary": "Luxus-Kreuzfahrtschiff mit rund 600 Gästen. Führt die Hauptküche mit, Brigade von 40.",
+      "house": [
+        "Eine Luxus-Reederei mit kleinen Schiffen und rund 600 Gästen an Bord, unterwegs im Mittelmeer und in der Karibik."
+      ],
+      "role": [
+        "Sie führen die Hauptküche zusammen mit dem Executive Chef: Produktion für Restaurants und Bankett, Hygiene an Bord, Einsatzplanung und Ausbildung einer Brigade von 40."
+      ],
+      "profile": [
+        "Kaderstufe in einer Hotel- oder Schiffsküche der gehobenen Klasse",
+        "Erfahrung mit grossen Brigaden und hohem Volumen",
+        "Kennt HACCP und die Hygienestandards auf See (USPH von Vorteil)",
+        "Belastbar bei langen Einsätzen und wechselnden Häfen",
+        "Englisch fliessend"
+      ],
+      "notes": [
+        "Kost und Logis an Bord sind inbegriffen, Flüge zum Einschiffungshafen werden bezahlt."
+      ]
+    },
+    en: {
+      "title": "Executive sous chef, cruise",
+      "place": "Mediterranean & Caribbean",
+      "type": "6-month contract",
+      "start": "from March 2027",
+      "summary": "Luxury cruise ship with around 600 guests. Co-leads the main galley, brigade of 40.",
+      "house": [
+        "A luxury cruise line with small ships and around 600 guests on board, sailing the Mediterranean and the Caribbean."
+      ],
+      "role": [
+        "You run the main galley together with the Executive Chef: production for restaurants and banquets, hygiene on board, rostering and training a brigade of 40."
+      ],
+      "profile": [
+        "Head-of experience in an upscale hotel or ship kitchen",
+        "Experience with large brigades and high volume",
+        "Knows HACCP and hygiene standards at sea (USPH an advantage)",
+        "Resilient through long contracts and changing ports",
+        "Fluent English"
+      ],
+      "notes": [
+        "Board and lodging on board are included; flights to the embarkation port are paid."
+      ]
+    },
+  },
+  {
+    slug: 'sample-restaurant-manager-kreuzfahrt',
+    sample: true,
+    de: {
+      "title": "Restaurant Manager, Kreuzfahrt",
+      "place": "Nordeuropa",
+      "type": "Vertrag 6 Monate",
+      "start": "ab April 2027",
+      "summary": "Spezialitätenrestaurant an Bord, Team von 25, Weinbegleitung.",
+      "house": [
+        "Ein Expeditions-Kreuzfahrtschiff in Nordeuropa mit Fokus auf Küche und Wein."
+      ],
+      "role": [
+        "Sie leiten das Spezialitätenrestaurant an Bord: Service, Weinbegleitung, Reservationen und ein Team von 25."
+      ],
+      "profile": [
+        "Restaurantleitung in einem gehobenen Haus",
+        "Gute Weinkenntnisse, Sommelier-Ausbildung von Vorteil",
+        "Führt internationale Teams",
+        "Englisch fliessend, weitere Sprache von Vorteil"
+      ],
+      "notes": [
+        "Kost und Logis an Bord sind inbegriffen."
+      ]
+    },
+    en: {
+      "title": "Restaurant manager, cruise",
+      "place": "Northern Europe",
+      "type": "6-month contract",
+      "start": "from April 2027",
+      "summary": "Specialty restaurant on board, team of 25, wine pairing.",
+      "house": [
+        "An expedition cruise ship in Northern Europe with a focus on food and wine."
+      ],
+      "role": [
+        "You run the specialty restaurant on board: service, wine pairing, reservations and a team of 25."
+      ],
+      "profile": [
+        "Restaurant management in an upscale house",
+        "Good wine knowledge, sommelier training an advantage",
+        "Leads international teams",
+        "Fluent English, another language an advantage"
+      ],
+      "notes": [
+        "Board and lodging on board are included."
+      ]
+    },
+  },
+  {
+    slug: 'sample-guest-services-manager-kreuzfahrt',
+    sample: true,
+    de: {
+      "title": "Guest Services Manager, Kreuzfahrt",
+      "place": "Weltreise",
+      "type": "Vertrag 8 Monate",
+      "start": "ab Januar 2027",
+      "summary": "Rezeption an Bord: Check-in in den Häfen, Beschwerden, Concierge.",
+      "house": [
+        "Ein Luxusschiff auf Weltreise, rund 700 Gäste, viele davon für mehrere Monate an Bord."
+      ],
+      "role": [
+        "Sie führen die Rezeption an Bord: Check-in in den Häfen, Anliegen und Beschwerden, Concierge und Ausflüge, ein Team von zwölf."
+      ],
+      "profile": [
+        "Front-Office-Leitung in einem Hotel der gehobenen Klasse",
+        "Ruhig und souverän mit anspruchsvollen Gästen",
+        "Erfahrung mit Opera oder vergleichbarem System",
+        "Englisch fliessend, Deutsch oder Französisch von Vorteil"
+      ],
+      "notes": [
+        "Kost und Logis an Bord sind inbegriffen."
+      ]
+    },
+    en: {
+      "title": "Guest services manager, cruise",
+      "place": "World cruise",
+      "type": "8-month contract",
+      "start": "from January 2027",
+      "summary": "Reception on board: port check-ins, complaints, concierge.",
+      "house": [
+        "A luxury ship on a world cruise, around 700 guests, many of them on board for several months."
+      ],
+      "role": [
+        "You run reception on board: port check-ins, requests and complaints, concierge and excursions, a team of twelve."
+      ],
+      "profile": [
+        "Front office management in an upscale hotel",
+        "Calm and assured with demanding guests",
+        "Experience with Opera or a similar system",
+        "Fluent English, German or French an advantage"
+      ],
+      "notes": [
+        "Board and lodging on board are included."
+      ]
+    },
+  },
+  {
+    slug: 'sample-chef-de-partie-patisserie-kreuzfahrt',
+    sample: true,
+    de: {
+      "title": "Chef de Partie Patisserie, Kreuzfahrt",
+      "place": "Mittelmeer",
+      "type": "Vertrag 6 Monate",
+      "start": "ab Mai 2027",
+      "summary": "Desserts und Viennoiserie für Restaurant und Bankett.",
+      "house": [
+        "Ein Luxus-Kreuzfahrtschiff im Mittelmeer mit drei Restaurants."
+      ],
+      "role": [
+        "Sie verantworten einen Posten in der Patisserie: Desserts für Restaurant und Bankett, Viennoiserie für das Frühstück."
+      ],
+      "profile": [
+        "Gelernte Konditorin oder gelernter Konditor",
+        "Erfahrung in einem gehobenen Haus",
+        "Sauber, schnell und präzise",
+        "Englisch gut"
+      ],
+      "notes": [
+        "Kost und Logis an Bord sind inbegriffen."
+      ]
+    },
+    en: {
+      "title": "Chef de partie pastry, cruise",
+      "place": "Mediterranean",
+      "type": "6-month contract",
+      "start": "from May 2027",
+      "summary": "Desserts and viennoiserie for restaurant and banquets.",
+      "house": [
+        "A luxury cruise ship in the Mediterranean with three restaurants."
+      ],
+      "role": [
+        "You run a pastry section: desserts for restaurant and banquets, viennoiserie for breakfast."
+      ],
+      "profile": [
+        "Trained pastry chef",
+        "Experience in an upscale house",
+        "Clean, fast and precise",
+        "Good English"
+      ],
+      "notes": [
+        "Board and lodging on board are included."
+      ]
+    },
+  },
+  {
+    slug: 'sample-chief-stewardess-privatyacht',
+    sample: true,
+    de: {
+      "title": "Chief Stewardess, Privatyacht",
+      "place": "Côte d'Azur & Karibik",
+      "type": "Festanstellung, Rotation",
+      "start": "ab Februar 2027",
+      "summary": "Interior-Team einer 60-Meter-Privatyacht: Service, Housekeeping, Gästebetreuung.",
+      "house": [
+        "Eine 60-Meter-Privatyacht mit wechselnden Gästen, im Sommer an der Côte d'Azur, im Winter in der Karibik."
+      ],
+      "role": [
+        "Sie führen das Interior-Team von fünf: Service bei Tisch, Housekeeping, Wäsche, Blumen und die Betreuung von Eigner und Gästen."
+      ],
+      "profile": [
+        "Erfahrung auf Yachten über 50 Meter",
+        "STCW-Zertifikat",
+        "Service auf höchstem Niveau, Weinkenntnisse",
+        "Diskret und souverän",
+        "Englisch fliessend"
+      ],
+      "notes": [
+        "Rotation nach Absprache. Absolute Diskretion ist Voraussetzung."
+      ]
+    },
+    en: {
+      "title": "Chief stewardess, private yacht",
+      "place": "Côte d'Azur & Caribbean",
+      "type": "Permanent, rotation",
+      "start": "from February 2027",
+      "summary": "Interior team of a 60-metre private yacht: service, housekeeping, guest care.",
+      "house": [
+        "A 60-metre private yacht with changing guests, the Côte d'Azur in summer and the Caribbean in winter."
+      ],
+      "role": [
+        "You lead an interior team of five: table service, housekeeping, laundry, flowers and care for owner and guests."
+      ],
+      "profile": [
+        "Experience on yachts over 50 metres",
+        "STCW certificate",
+        "Service at the highest level, wine knowledge",
+        "Discreet and assured",
+        "Fluent English"
+      ],
+      "notes": [
+        "Rotation by arrangement. Absolute discretion is a must."
+      ]
+    },
+  },
+  {
+    slug: 'sample-yacht-chef',
+    sample: true,
+    de: {
+      "title": "Yacht Chef",
+      "place": "Mittelmeer",
+      "type": "Saison",
+      "start": "ab April 2027",
+      "summary": "Kocht für Eigner und Gäste an Bord, oft mehrere Gänge täglich.",
+      "house": [
+        "Eine Privatyacht mit bis zu zwölf Gästen, die Saison über im Mittelmeer."
+      ],
+      "role": [
+        "Sie kochen allein für Eigner, Gäste und Crew: Frühstück bis Degustationsmenü, Einkauf in den Häfen, Rücksicht auf Allergien und Vorlieben."
+      ],
+      "profile": [
+        "Erfahrung in der gehobenen Küche",
+        "Arbeitet selbständig und planvoll auf engem Raum",
+        "STCW erwünscht",
+        "Englisch gut"
+      ],
+      "notes": [
+        "Saisonvertrag von April bis Oktober."
+      ]
+    },
+    en: {
+      "title": "Yacht chef",
+      "place": "Mediterranean",
+      "type": "Seasonal",
+      "start": "from April 2027",
+      "summary": "Cooks for owner and guests on board, often several courses a day.",
+      "house": [
+        "A private yacht with up to twelve guests, in the Mediterranean for the season."
+      ],
+      "role": [
+        "You cook alone for owner, guests and crew: breakfast to tasting menu, shopping in port, around allergies and preferences."
+      ],
+      "profile": [
+        "Fine-dining experience",
+        "Works independently and methodically in a small space",
+        "STCW preferred",
+        "Good English"
+      ],
+      "notes": [
+        "Seasonal contract from April to October."
+      ]
+    },
+  },
+  {
+    slug: 'sample-privatkoch-zuerichsee',
+    sample: true,
+    de: {
+      "title": "Privatkoch / Privatköchin",
+      "place": "Zürichsee",
+      "type": "Festanstellung",
+      "start": "nach Vereinbarung",
+      "summary": "Für eine Familie mit Residenz am Zürichsee: tägliche Küche, Gästeessen, Einkauf.",
+      "house": [
+        "Eine Familie mit Residenz am Zürichsee und regelmässigen Gästen."
+      ],
+      "role": [
+        "Sie kochen täglich für die Familie, planen und richten Gästeessen aus und kaufen selbst ein. Gelegentlich begleiten Sie die Familie ins Feriendomizil."
+      ],
+      "profile": [
+        "Kochausbildung und Erfahrung in der gehobenen Küche",
+        "Vielseitig, von Familienküche bis Gästemenü",
+        "Absolute Diskretion",
+        "Fahrausweis"
+      ],
+      "notes": [
+        "Die Familie wird erst im Gespräch genannt."
+      ]
+    },
+    en: {
+      "title": "Private chef",
+      "place": "Lake Zurich",
+      "type": "Permanent",
+      "start": "by arrangement",
+      "summary": "For a family with a residence on Lake Zurich: daily cooking, guest dinners, shopping.",
+      "house": [
+        "A family with a residence on Lake Zurich and regular guests."
+      ],
+      "role": [
+        "You cook daily for the family, plan and host guest dinners and do the shopping yourself. Occasionally you travel with the family to their holiday home."
+      ],
+      "profile": [
+        "Culinary training and fine-dining experience",
+        "Versatile, from family cooking to guest menus",
+        "Absolute discretion",
+        "Driving licence"
+      ],
+      "notes": [
+        "The family is named only in conversation."
+      ]
+    },
+  },
+  {
+    slug: 'sample-house-manager-gstaad',
+    sample: true,
+    de: {
+      "title": "House Manager",
+      "place": "Gstaad",
+      "type": "Festanstellung",
+      "start": "ab Dezember 2026",
+      "summary": "Privater Haushalt mit Chalet und Personal von fünf.",
+      "house": [
+        "Ein privater Haushalt mit Chalet in Gstaad, im Winter und Sommer bewohnt."
+      ],
+      "role": [
+        "Sie führen den Haushalt und das Personal von fünf: Organisation, Lieferanten, Gäste, Technik und Unterhalt des Chalets."
+      ],
+      "profile": [
+        "Erfahrung im Hotel-Management oder in einem Privathaushalt",
+        "Organisiert, ruhig und diskret",
+        "Deutsch und Englisch fliessend, Französisch von Vorteil",
+        "Fahrausweis"
+      ],
+      "notes": [
+        "Unterkunft vor Ort möglich."
+      ]
+    },
+    en: {
+      "title": "House manager",
+      "place": "Gstaad",
+      "type": "Permanent",
+      "start": "from December 2026",
+      "summary": "Private household with a chalet and a staff of five.",
+      "house": [
+        "A private household with a chalet in Gstaad, lived in winter and summer."
+      ],
+      "role": [
+        "You run the household and a staff of five: organisation, suppliers, guests, maintenance and upkeep of the chalet."
+      ],
+      "profile": [
+        "Hotel management or private household experience",
+        "Organised, calm and discreet",
+        "Fluent German and English, French an advantage",
+        "Driving licence"
+      ],
+      "notes": [
+        "Accommodation on site possible."
+      ]
+    },
+  },
+  {
+    slug: 'sample-chef-de-cuisine-zermatt',
+    sample: true,
+    de: {
+      "title": "Chef de Cuisine",
+      "place": "Zermatt",
+      "type": "Wintersaison",
+      "start": "ab Dezember 2026",
+      "summary": "Gourmetrestaurant mit 40 Plätzen und einem Michelin-Stern in einem Fünf-Sterne-Berghotel.",
+      "house": [
+        "Ein Fünf-Sterne-Berghotel in Zermatt mit einem Gourmetrestaurant, 40 Plätze, ein Michelin-Stern."
+      ],
+      "role": [
+        "Sie führen das Gourmetrestaurant und eine Brigade von zwölf, entwickeln das Menü mit dem Executive Chef und halten den Stern."
+      ],
+      "profile": [
+        "Erfahrung in der Sterneküche auf Kaderstufe",
+        "Saisonerfahrung in der Bergsaison",
+        "Führt und bildet aus",
+        "Deutsch oder Englisch fliessend"
+      ],
+      "notes": [
+        "Unterkunft im Personalhaus, Saison Dezember bis April."
+      ]
+    },
+    en: {
+      "title": "Chef de cuisine",
+      "place": "Zermatt",
+      "type": "Winter season",
+      "start": "from December 2026",
+      "summary": "Gourmet restaurant with 40 covers and one Michelin star in a five-star mountain hotel.",
+      "house": [
+        "A five-star mountain hotel in Zermatt with a gourmet restaurant, 40 covers, one Michelin star."
+      ],
+      "role": [
+        "You run the gourmet restaurant and a brigade of twelve, develop the menu with the Executive Chef and keep the star."
+      ],
+      "profile": [
+        "Head-of experience in Michelin-starred cooking",
+        "Mountain season experience",
+        "Leads and trains",
+        "Fluent German or English"
+      ],
+      "notes": [
+        "Staff accommodation, season December to April."
+      ]
+    },
+  },
+  {
+    slug: 'sample-front-office-manager-st-moritz',
+    sample: true,
+    de: {
+      "title": "Front Office Manager",
+      "place": "St. Moritz",
+      "type": "Festanstellung",
+      "start": "ab Februar 2027",
+      "summary": "Traditionsreiches Grandhotel mit 150 Zimmern.",
+      "house": [
+        "Ein traditionsreiches Grandhotel in St. Moritz mit 150 Zimmern und Suiten."
+      ],
+      "role": [
+        "Sie führen Rezeption, Concierge und Reservation, ein Team von 18, und sind die erste Ansprechperson für Stammgäste."
+      ],
+      "profile": [
+        "Front-Office-Leitung in einem Fünf-Sterne-Haus",
+        "Erfahrung mit Opera",
+        "Deutsch und Englisch fliessend, Italienisch von Vorteil",
+        "Gastgeber mit Gedächtnis für Namen"
+      ],
+      "notes": [
+        "Ganzjahresstelle."
+      ]
+    },
+    en: {
+      "title": "Front office manager",
+      "place": "St. Moritz",
+      "type": "Permanent",
+      "start": "from February 2027",
+      "summary": "Historic grand hotel with 150 rooms.",
+      "house": [
+        "A historic grand hotel in St. Moritz with 150 rooms and suites."
+      ],
+      "role": [
+        "You lead reception, concierge and reservations, a team of 18, and are the first contact for regular guests."
+      ],
+      "profile": [
+        "Front office management in a five-star house",
+        "Experience with Opera",
+        "Fluent German and English, Italian an advantage",
+        "A host who remembers names"
+      ],
+      "notes": [
+        "Year-round position."
+      ]
+    },
+  },
+  {
+    slug: 'sample-sous-chef-zuerich',
+    sample: true,
+    de: {
+      "title": "Sous-Chef",
+      "place": "Zürich",
+      "type": "Festanstellung",
+      "start": "nach Vereinbarung",
+      "summary": "Gehobenes Stadtrestaurant mit Bar, rund 120 Gedecke am Abend.",
+      "house": [
+        "Ein gehobenes Stadtrestaurant mit Bar in Zürich, rund 120 Gedecke am Abend."
+      ],
+      "role": [
+        "Sie sind die rechte Hand des Küchenchefs: Service führen, Produktion planen, Lernende betreuen."
+      ],
+      "profile": [
+        "Erfahrung als Sous-Chef oder starker Chef de Partie",
+        "Sicher im À-la-carte-Service mit hohem Volumen",
+        "Bildet gerne aus",
+        "Deutsch gut"
+      ],
+      "notes": [
+        "Fünf-Tage-Woche, Sonntag und Montag geschlossen."
+      ]
+    },
+    en: {
+      "title": "Sous chef",
+      "place": "Zurich",
+      "type": "Permanent",
+      "start": "by arrangement",
+      "summary": "Upscale city restaurant with a bar, around 120 covers a night.",
+      "house": [
+        "An upscale city restaurant with a bar in Zurich, around 120 covers a night."
+      ],
+      "role": [
+        "You are the head chef's right hand: running service, planning production, supervising apprentices."
+      ],
+      "profile": [
+        "Experience as sous chef or a strong chef de partie",
+        "Confident in high-volume à la carte service",
+        "Enjoys training",
+        "Good German"
+      ],
+      "notes": [
+        "Five-day week, closed Sunday and Monday."
+      ]
+    },
+  },
+  {
+    slug: 'sample-director-food-beverage-wien',
+    sample: true,
+    de: {
+      "title": "Director of Food & Beverage",
+      "place": "Wien, Österreich",
+      "type": "Festanstellung",
+      "start": "ab März 2027",
+      "summary": "Luxushotel mit drei Restaurants, Bar und Bankett für bis zu 300 Gäste.",
+      "house": [
+        "Ein Luxushotel in der Wiener Innenstadt mit drei Restaurants, einer Bar und Bankett für bis zu 300 Gäste."
+      ],
+      "role": [
+        "Sie verantworten Food & Beverage im ganzen Haus: Konzepte, Umsatz, Kosten und ein Team von rund 90. Sie berichten an den General Manager."
+      ],
+      "profile": [
+        "Erfahrung als Director of F&B in einem Fünf-Sterne-Haus",
+        "Stark in Kalkulation und Budget",
+        "Führt grosse Teams",
+        "Deutsch und Englisch fliessend"
+      ]
+    },
+    en: {
+      "title": "Director of Food & Beverage",
+      "place": "Vienna, Austria",
+      "type": "Permanent",
+      "start": "from March 2027",
+      "summary": "Luxury hotel with three restaurants, a bar and banquets for up to 300 guests.",
+      "house": [
+        "A luxury hotel in central Vienna with three restaurants, a bar and banquets for up to 300 guests."
+      ],
+      "role": [
+        "You are responsible for food and beverage across the house: concepts, revenue, cost and a team of around 90. You report to the General Manager."
+      ],
+      "profile": [
+        "Experience as Director of F&B in a five-star house",
+        "Strong in costing and budgeting",
+        "Leads large teams",
+        "Fluent German and English"
+      ]
+    },
+  },
+  {
+    slug: 'sample-executive-housekeeper-london',
+    sample: true,
+    de: {
+      "title": "Executive Housekeeper",
+      "place": "London, UK",
+      "type": "Festanstellung",
+      "start": "ab Januar 2027",
+      "summary": "Fünf-Sterne-Haus mit 200 Zimmern und Suiten, Team von 60.",
+      "house": [
+        "Ein Fünf-Sterne-Hotel in Mayfair mit 200 Zimmern und Suiten."
+      ],
+      "role": [
+        "Sie führen das Housekeeping mit einem Team von 60: Zimmer, öffentliche Bereiche, Wäsche und Lieferanten."
+      ],
+      "profile": [
+        "Erfahrung als Executive oder Assistant Executive Housekeeper in der Luxushotellerie",
+        "Stark in Planung, Standards und Kontrolle",
+        "Führt grosse Teams",
+        "Englisch fliessend"
+      ],
+      "notes": [
+        "Arbeitsbewilligung für das Vereinigte Königreich erforderlich."
+      ]
+    },
+    en: {
+      "title": "Executive housekeeper",
+      "place": "London, UK",
+      "type": "Permanent",
+      "start": "from January 2027",
+      "summary": "Five-star house with 200 rooms and suites, team of 60.",
+      "house": [
+        "A five-star hotel in Mayfair with 200 rooms and suites."
+      ],
+      "role": [
+        "You lead housekeeping with a team of 60: rooms, public areas, laundry and suppliers."
+      ],
+      "profile": [
+        "Experience as Executive or Assistant Executive Housekeeper in luxury hotels",
+        "Strong in planning, standards and checks",
+        "Leads large teams",
+        "Fluent English"
+      ],
+      "notes": [
+        "UK right to work required."
+      ]
+    },
+  },
+  {
+    slug: 'sample-restaurant-manager-mallorca',
+    sample: true,
+    de: {
+      "title": "Restaurant Manager",
+      "place": "Mallorca, Spanien",
+      "type": "Sommersaison",
+      "start": "ab April 2027",
+      "summary": "Beach-Club-Restaurant eines Boutique-Resorts, 180 Plätze.",
+      "house": [
+        "Ein Boutique-Resort an der Nordküste Mallorcas mit Beach Club und Restaurant für 180 Gäste."
+      ],
+      "role": [
+        "Sie leiten das Restaurant im Beach Club: Service von Mittag bis Sonnenuntergang, Reservationen, ein Team von 30."
+      ],
+      "profile": [
+        "Restaurantleitung mit hohem Volumen",
+        "Gastgeber mit Gespür für Stimmung",
+        "Englisch und Spanisch, Deutsch von Vorteil"
+      ],
+      "notes": [
+        "Saison April bis Oktober, Unterkunft möglich."
+      ]
+    },
+    en: {
+      "title": "Restaurant manager",
+      "place": "Mallorca, Spain",
+      "type": "Summer season",
+      "start": "from April 2027",
+      "summary": "Beach-club restaurant of a boutique resort, 180 covers.",
+      "house": [
+        "A boutique resort on the north coast of Mallorca with a beach club and a restaurant for 180 guests."
+      ],
+      "role": [
+        "You run the beach-club restaurant: service from lunch to sunset, reservations, a team of 30."
+      ],
+      "profile": [
+        "High-volume restaurant management",
+        "A host with a feel for atmosphere",
+        "English and Spanish, German an advantage"
+      ],
+      "notes": [
+        "Season April to October, accommodation possible."
+      ]
+    },
+  },
 ];

@@ -16,7 +16,7 @@ const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%
   altHref="/en/recruiting/stellen"
   hreflang={{ de: '/recruiting/stellen', en: '/en/recruiting/stellen' }}
 >
-  <p class="sample-banner">Vorschau · Beispielstellen, frei erfunden — nicht live schalten</p>
+  {jobs.some((j) => j.sample) && <p class="sample-banner">Vorschau · enthält frei erfundene Beispielstellen — nicht live schalten</p>}
   <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
     <section class="instrument-hero">
       <div>
@@ -51,7 +51,7 @@ const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%
           {jobs.map((j) => (
             <li class="job">
               <a class="job-link" href={`/recruiting/stellen/${j.slug}`}>
-                <h3>{j.t.title}{j.onHold && <span class="job-hold">Pausiert</span>}</h3>
+                <h3>{j.t.title}{j.sample && <span class="job-hold job-sample">Beispiel</span>}{j.onHold && <span class="job-hold">Pausiert</span>}</h3>
                 <p class="job-meta">{j.t.place} · {j.t.type} · {j.t.start}</p>
                 <p class="job-text">{j.t.summary}</p>
               </a>
@@ -89,7 +89,8 @@ const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%
 </Base>
 
 <style>
-  .sample-banner { margin: 0; padding: 10px 16px; text-align: center; background: #8a2a1e; color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .sample-banner { background: #8a2a1e; color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; padding: 10px 16px; margin: 0; }
+  .job-sample { color: #e8a090; border-color: #8a2a1e; }
   .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
   .jobs-empty { max-width: 44rem; }
   .jobs-empty .pull { margin-bottom: 14px; }
