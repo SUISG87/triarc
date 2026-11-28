@@ -40,3 +40,25 @@ const { size = 76, draw = true } = Astro.props;
     .mark.draw .ring { animation: none; }
   }
 </style>
+
+<script>
+  // The mark replays its draw-in and globe turn each time it comes back into
+  // view — but only after it has fully left the screen, so scrolling a little
+  // never retriggers it. Still under reduced motion.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const left = new WeakSet<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) { left.add(e.target); continue; }
+        if (!left.has(e.target)) continue;
+        left.delete(e.target);
+        e.target.classList.remove('draw');
+        void (e.target as HTMLElement).offsetWidth; // restart the CSS animations
+        e.target.classList.add('draw');
+      }
+    // the root is grown 120px upward: the mark must be well past the top edge
+    // to count as gone, so the header settling on scroll can't flicker it
+    }, { threshold: 0, rootMargin: '120px 0px 0px 0px' });
+    document.querySelectorAll('.mark.draw').forEach((m) => io.observe(m));
+  }
+</script>
