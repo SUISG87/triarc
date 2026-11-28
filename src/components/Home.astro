@@ -13,6 +13,7 @@ const C = {
     servicesLedeAccent: 'Sie wählen, wo es klemmt.',
     open: 'Ansehen',
     peekOpen: 'Leistungen ansehen',
+    peekClose: 'Schliessen',
   },
   en: {
     tagline: ['Everything a house needs to run.', 'From professionals who still work the floor.'],
@@ -22,6 +23,7 @@ const C = {
     servicesLedeAccent: 'You choose where it hurts.',
     open: 'Open',
     peekOpen: 'See the services',
+    peekClose: 'Close',
   },
 };
 
@@ -86,13 +88,16 @@ const pre = lang === 'en' ? '/en' : '';
 
       <div class="peek-trigger-row">
         <span class="rule" aria-hidden="true"></span>
-        <a class="peek-trigger" href="#leistungen">{t.peekOpen}</a>
+        <button class="peek-trigger" type="button" aria-expanded="false" aria-controls="peek-panel">
+          <span class="label-open">{t.peekOpen}</span>
+          <span class="label-close">{t.peekClose}</span>
+        </button>
         <span class="rule" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 
-  <section id="leistungen" class="peek-panel" aria-label={t.servicesLabel}>
+  <section id="peek-panel" class="peek-panel" tabindex="-1">
     <div class="peek-header">
       <span class="rule" aria-hidden="true"></span>
       <h2 class="label">{t.servicesLabel}</h2>
@@ -115,6 +120,27 @@ const pre = lang === 'en' ? '/en' : '';
   </section>
 </main>
 
+<script>
+  // The three services open and close under the lockup. The panel only
+  // collapses once this script runs, so without JS the services are simply
+  // open rather than unreachable.
+  const trigger = document.querySelector('.peek-trigger');
+  const panel = document.getElementById('peek-panel');
+  if (trigger && panel) {
+    panel.setAttribute('aria-hidden', 'true');
+    trigger.addEventListener('click', () => {
+      const open = panel.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.setAttribute('aria-hidden', String(!open));
+      if (open) {
+        window.setTimeout(() => {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          panel.focus({ preventScroll: true });
+        }, 220);
+      }
+    });
+  }
+</script>
 
 <style>
   /* the hero runs full-bleed, so respect the notch on landscape iPhones */
@@ -179,10 +205,17 @@ const pre = lang === 'en' ? '/en' : '';
   .peek-trigger::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 46px; height: 1px; background: var(--gold); transform: translateX(-50%); opacity: 0.8; transition: width 320ms var(--ease), opacity 240ms ease; }
   .peek-trigger:hover { color: var(--gold); }
   .peek-trigger:hover::after { width: calc(100% - 4px); opacity: 0.9; }
+  .peek-trigger[aria-expanded="true"]::after { width: calc(100% - 4px); opacity: 0.8; }
+  .peek-trigger[aria-expanded="true"] .label-open { display: none; }
+  .peek-trigger[aria-expanded="false"] .label-close { display: none; }
 
-  /* the three services are always shown under the lockup; the link above
-     glides down to them, clearing the sticky header */
-  .peek-panel { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 44px auto 0; padding-bottom: clamp(40px, 7vh, 88px); scroll-margin-top: 96px; }
+  /* the collapsible instrument case — only collapsed once the script runs, so
+     without JS it stays open rather than unreachable */
+  .peek-panel { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding-bottom: clamp(40px, 7vh, 88px); scroll-margin-top: 24px; }
+  .peek-panel:focus { outline: none; }
+  .peek-panel:focus-visible { outline: 1px solid var(--gold); outline-offset: 12px; }
+  :global(.js) .peek-panel { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 520ms var(--ease), opacity 380ms ease, margin-top 420ms ease; }
+  :global(.js) .peek-panel.open { max-height: 2600px; opacity: 1; margin-top: 44px; }
 
 
   /* staggered reveal for the three cards */
@@ -206,5 +239,6 @@ const pre = lang === 'en' ? '/en' : '';
   @media (prefers-reduced-motion: reduce) {
     .service, .service .accent-rule { transition: none; }
     .service:hover { transform: none; }
+    :global(.js) .peek-panel { transition: none; }
   }
 </style>
