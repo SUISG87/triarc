@@ -22,7 +22,7 @@ const L = en
       direct: 'Direkt:', subj: 'Bewerbung', body: 'Name:\nAktuelle Position:\nVerfügbar ab:\n\n(Lebenslauf bitte anhängen)', nav: '← Offene Stellen', title: 'Offene Stelle' };
 
 const refText = job.ref ? ` (${L.ref} ${job.ref})` : '';
-const applyMail = `mailto:manuel@triarc.ch?subject=${encodeURIComponent(`${L.subj} – ${t.title}, ${t.place}${refText}`)}&body=${encodeURIComponent(L.body)}`;
+const applyMail = `mailto:kontakt@triarc.ch?subject=${encodeURIComponent(`${L.subj} – ${t.title}, ${t.place}${refText}`)}&body=${encodeURIComponent(L.body)}`;
 const path = `/recruiting/stellen/${job.slug}`;
 ---
 <Base
@@ -113,7 +113,7 @@ const path = `/recruiting/stellen/${job.slug}`;
       <h2>{L.cta}</h2>
       <p>{L.ctaText}</p>
       <div class="btn-row" style="justify-content:center"><a class="btn" href={applyMail}>{L.apply} <span class="arr" aria-hidden="true">→</span></a></div>
-      <p class="contact-line">{L.direct} <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+      <p class="contact-line">{L.direct} <a href="mailto:kontakt@triarc.ch">kontakt@triarc.ch</a></p>
     </section>
 
     <nav class="instrument-nav" aria-label={L.title}>

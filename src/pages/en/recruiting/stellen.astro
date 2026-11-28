@@ -6,8 +6,8 @@ import '../../../styles/detail.css';
 import { jobs as allJobs } from '../../../data/jobs';
 const jobs = allJobs.map((j) => ({ ...j, t: j.en }));
 
-const areaMail = (area: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Open application – ' + area)}&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)`;
-const applyMail = "mailto:manuel@triarc.ch?subject=Open%20application&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)";
+const areaMail = (area: string) => `mailto:kontakt@triarc.ch?subject=${encodeURIComponent('Open application – ' + area)}&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)`;
+const applyMail = "mailto:kontakt@triarc.ch?subject=Open%20application&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)";
 ---
 <Base
   title="Open positions in hospitality &amp; hotels | Triarc"
