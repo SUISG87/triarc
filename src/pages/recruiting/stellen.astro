@@ -3,35 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Mark from '../../components/Mark.astro';
 import '../../styles/detail.css';
 
-// Open positions. Add real listings here; while the list is empty the page
-// says so honestly and points to the open application.
-// { title: '…', place: '…', type: '…', start: '…', text: '…' }
-const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [
-  { title: 'Executive Chef', place: 'Südostasien', type: 'Expats · Pre-Opening', start: 'Eröffnung 2027', text: 'Fünf-Sterne-Resort mit rund 100 Zimmern, noch in der Pre-Opening-Phase. Führt mehrere Küchen, berichtet an den General Manager. Kochausbildung und Erfahrung im Leisure-Resort der Luxusklasse.' },
-  { title: 'Executive Chef / Head Chef', place: 'Ubud, Bali', type: 'Expats & Einheimische', start: 'nach Vereinbarung', text: 'Gefragtes gehobenes Restaurant mit hohem Volumen — die erste Küchenposition im Haus, berichtet an den Group Executive Chef.' },
-  { title: 'Executive Pastry Chef', place: 'Bali, Indonesien', type: 'Nur indonesische Staatsangehörige', start: 'nach Vereinbarung', text: 'Internationales Fünf-Sterne-Hotel mit mehreren ausgezeichneten Fine-Dining-Restaurants. Berichtet an den Executive Chef.' },
-  { title: 'Executive Chef', place: 'Malediven', type: 'Expats', start: 'Dezember 2026', text: 'Kleines Luxus-Boutique-Resort. Start diesen Dezember, idealerweise vor der Festtagssaison. Berichtet an den General Manager.' },
-  { title: 'Director of Food & Beverage', place: 'Malediven', type: 'Expats', start: 'Dezember 2026', text: 'Kleines Luxus-Boutique-Resort. Start diesen Dezember, idealerweise vor der Festtagssaison. Berichtet an den General Manager.' },
-  { title: 'Executive Chef', place: 'Malediven', type: 'Expats', start: 'nach Vereinbarung', text: 'Fünf-Sterne-Resort mit weniger als 100 Einheiten, Teil einer Gruppe von rund zehn Luxusresorts im Indischen Ozean. Berichtet an den General Manager.' },
-  { title: 'Director of Food & Beverage', place: 'Malediven', type: 'Expats', start: 'nach Vereinbarung', text: 'Fünf-Sterne-Resort mit weniger als 100 Einheiten, Teil einer Gruppe von rund zehn Luxusresorts im Indischen Ozean. Berichtet an den General Manager.' },
-  { title: 'Chef de Cuisine', place: 'Zermatt', type: 'Wintersaison', start: 'ab Dezember 2026', text: 'Fünf-Sterne-Berghotel, Gourmetrestaurant mit 40 Plätzen und einem Michelin-Stern. Führt eine Brigade von zwölf.' },
-  { title: 'Front Office Manager', place: 'St. Moritz', type: 'Festanstellung', start: 'ab Februar 2027', text: 'Traditionsreiches Grandhotel mit 150 Zimmern. Führt Rezeption, Concierge und Reservation — Deutsch und Englisch fliessend, Italienisch von Vorteil.' },
-  { title: 'Sous-Chef', place: 'Zürich', type: 'Festanstellung', start: 'nach Vereinbarung', text: 'Gehobenes Stadtrestaurant mit Bar, rund 120 Gedecke am Abend. Rechte Hand des Küchenchefs, Lehrlingsbetreuung inklusive.' },
-  { title: 'Director of Food & Beverage', place: 'Wien, Österreich', type: 'Festanstellung', start: 'ab März 2027', text: 'Luxushotel mit drei Restaurants, Bar und Bankett für bis zu 300 Gäste. Berichtet an den General Manager.' },
-  { title: 'Executive Housekeeper', place: 'London, UK', type: 'Festanstellung', start: 'ab Januar 2027', text: 'Fünf-Sterne-Haus mit 200 Zimmern und Suiten. Team von 60, Erfahrung in der Luxushotellerie vorausgesetzt.' },
-  { title: 'Restaurant Manager', place: 'Mallorca, Spanien', type: 'Sommersaison', start: 'ab April 2027', text: 'Beach-Club-Restaurant eines Boutique-Resorts, 180 Plätze. Englisch und Spanisch, Deutsch von Vorteil.' },
-  { title: 'Executive Sous-Chef, Kreuzfahrt', place: 'Mittelmeer & Karibik', type: 'Vertrag 6 Monate', start: 'ab März 2027', text: 'Führt die Hauptküche eines Luxus-Kreuzfahrtschiffs mit rund 600 Gästen mit — Produktion, Hygiene, Brigade von 40. Erfahrung in Hotel- oder Schiffsküche auf Kaderstufe.' },
-  { title: 'Restaurant Manager, Kreuzfahrt', place: 'Nordeuropa', type: 'Vertrag 6 Monate', start: 'ab April 2027', text: 'Leitet das Spezialitätenrestaurant an Bord: Service, Weinbegleitung, Team von 25. Englisch fliessend, weitere Sprache von Vorteil.' },
-  { title: 'Guest Services Manager, Kreuzfahrt', place: 'Weltreise', type: 'Vertrag 8 Monate', start: 'ab Januar 2027', text: 'Verantwortet die Rezeption an Bord — Check-in in den Häfen, Beschwerden, Concierge. Front-Office-Leitung in einem Hotel der gehobenen Klasse vorausgesetzt.' },
-  { title: 'Chef de Partie Patisserie, Kreuzfahrt', place: 'Mittelmeer', type: 'Vertrag 6 Monate', start: 'ab Mai 2027', text: 'Desserts und Viennoiserie für Restaurant und Bankett. Gelernte Konditorin oder Konditor mit Erfahrung im gehobenen Haus.' },
-  { title: 'Chief Stewardess, Privatyacht', place: 'Côte d\'Azur & Karibik', type: 'Festanstellung, Rotation', start: 'ab Februar 2027', text: 'Führt das Interior-Team einer 60-Meter-Privatyacht: Service, Housekeeping, Gästebetreuung auf höchstem Niveau. STCW und Erfahrung auf Yachten über 50 Meter.' },
-  { title: 'Yacht Chef', place: 'Mittelmeer', type: 'Saison', start: 'ab April 2027', text: 'Kocht für Eigner und Gäste an Bord, oft mehrere Gänge täglich, mit Rücksicht auf Allergien und Vorlieben. Erfahrung in der gehobenen Küche, STCW erwünscht.' },
-  { title: 'Privatkoch / Privatköchin', place: 'Zürichsee', type: 'Festanstellung', start: 'nach Vereinbarung', text: 'Für eine Familie mit Residenz am Zürichsee: tägliche Küche, Gästeessen, Einkauf. Absolute Diskretion, Fahrausweis.' },
-  { title: 'House Manager', place: 'Gstaad', type: 'Festanstellung', start: 'ab Dezember 2026', text: 'Führt einen privaten Haushalt mit Chalet und Personal von fünf: Organisation, Lieferanten, Gäste, Technik. Erfahrung in Hotel-Management oder Privathaushalt.' },
-];
+import { jobs as allJobs } from '../../data/jobs';
+const jobs = allJobs.map((j) => ({ ...j, t: j.de }));
 
 const applyMail = "mailto:manuel@triarc.ch?subject=Initiativbewerbung&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)";
-const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Bewerbung – ' + title)}&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)`;
 ---
 <Base
   title="Offene Stellen in Gastronomie &amp; Hotellerie | Triarc"
@@ -75,12 +50,12 @@ const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIC
         <ul class="jobs">
           {jobs.map((j) => (
             <li class="job">
-              <div>
-                <h3>{j.title}</h3>
-                <p class="job-meta">{j.place} · {j.type} · {j.start}</p>
-                <p class="job-text">{j.text}</p>
-              </div>
-              <a class="opt-link" href={jobMail(j.title)}>Bewerben</a>
+              <a class="job-link" href={`/recruiting/stellen/${j.slug}`}>
+                <h3>{j.t.title}{j.onHold && <span class="job-hold">Pausiert</span>}</h3>
+                <p class="job-meta">{j.t.place} · {j.t.type} · {j.t.start}</p>
+                <p class="job-text">{j.t.summary}</p>
+              </a>
+              <a class="opt-link" href={`/recruiting/stellen/${j.slug}`} aria-hidden="true" tabindex="-1">Stelle ansehen</a>
             </li>
           ))}
         </ul>
@@ -121,7 +96,11 @@ const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIC
   .jobs-empty .body { font-size: 16px; line-height: 1.72; color: var(--ink-soft); margin: 0; }
   .jobs { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
   .job { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .job h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0 0 6px; }
+  .job-link { color: inherit; text-decoration: none; display: block; }
+  .job-link:hover h3 { color: var(--gold); }
+  .job-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+  .job-hold { margin-left: 12px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--rule); padding: 3px 7px; vertical-align: middle; }
+  .job h3 { transition: color 180ms ease; font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0 0 6px; }
   .job-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
   .job-text { font-size: 15px; line-height: 1.65; margin: 0; max-width: 46rem; }
   .job .opt-link { flex: none; padding: 0 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); }
