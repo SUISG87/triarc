@@ -3,14 +3,35 @@
 // Props: crumb (right-of-Triarc label), lang ('de'|'en'), altHref (other-language URL for this page or null)
 const { crumb = 'CH', lang = 'de', altHref = null } = Astro.props;
 const home = lang === 'en' ? '/en/' : '/';
+const pre = lang === 'en' ? '/en' : '';
+
+// main navigation: the three services plus open positions.
+// The section a page belongs to is marked as current.
+const path = Astro.url.pathname.replace(/\/+$/, '').replace(/^\/en(?=\/|$)/, '') || '/';
+const section =
+  path.startsWith('/recruiting/stellen') ? 'stellen' :
+  path.startsWith('/recruiting') ? 'recruiting' :
+  path.startsWith('/beratung') ? 'beratung' :
+  /^\/(software|aurora|nova|zenith|ceres)(\/|$)/.test(path) ? 'software' : null;
+const nav = [
+  { key: 'software', href: `${pre}/software`, label: 'Software' },
+  { key: 'beratung', href: `${pre}/beratung`, label: lang === 'en' ? 'Consulting' : 'Beratung' },
+  { key: 'recruiting', href: `${pre}/recruiting`, label: 'Recruiting' },
+  { key: 'stellen', href: `${pre}/recruiting/stellen`, label: lang === 'en' ? 'Jobs' : 'Stellen' },
+];
 ---
 <header class="meta">
   <div class="left">
     <span class="dot" aria-hidden="true"></span>
     <a href={home}>Triarc</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <span class="crumb">{crumb}</span>
   </div>
+  <nav class="site-nav" aria-label={lang === 'en' ? 'Main' : 'Hauptnavigation'}>
+    {nav.map((n) => (
+      n.key === section
+        ? <a href={n.href} aria-current="page">{n.label}</a>
+        : <a href={n.href}>{n.label}</a>
+    ))}
+  </nav>
   <div class="right">
     {altHref && (
       <!-- the current language is plain text, not a link to nowhere -->
@@ -31,3 +52,13 @@ const home = lang === 'en' ? '/en/' : '/';
     <span class="year">2026</span>
   </div>
 </header>
+
+<script>
+  // the header gains its frosted background once the page has scrolled
+  const head = document.querySelector('header.meta');
+  if (head) {
+    const set = () => head.classList.toggle('scrolled', window.scrollY > 8);
+    set();
+    window.addEventListener('scroll', set, { passive: true });
+  }
+</script>

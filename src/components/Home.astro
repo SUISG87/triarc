@@ -158,7 +158,7 @@ const pre = lang === 'en' ? '/en' : '';
   .wordmark { font-family: var(--sans); font-weight: 400; font-size: clamp(44px, 8.4vw, 88px); letter-spacing: 0.4em; text-indent: 0.4em; color: var(--ink); line-height: 1; margin: 0; }
   .hairline-row { display: flex; align-items: center; gap: 18px; width: 100%; max-width: 360px; }
   .hairline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .est { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .est { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
   .tagline { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.35; text-align: center; text-wrap: balance; color: var(--ink); margin: 0; max-width: 600px; }
   /* the lockup sits in the massif's sky — these lines carry a paper halo so
      they read over snow in either theme */
@@ -168,7 +168,7 @@ const pre = lang === 'en' ? '/en' : '';
 
   .peek-header { display: flex; align-items: center; gap: 18px; justify-content: center; padding: 0 24px 26px; }
   .peek-header .rule { flex: 1; max-width: 120px; height: 1px; background: var(--rule); }
-  .peek-header .label { margin: 0; font-weight: 400; font-family: var(--mono); font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--ink-soft); }
+  .peek-header .label { margin: 0; font-weight: 400; font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
   .peek-lede { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(18px, 2.2vw, 25px); line-height: 1.4; text-align: center; text-wrap: pretty; color: var(--ink); max-width: 30em; margin: 0 auto 36px; }
   .peek-lede .accent { color: var(--gold); font-style: normal; }
 
@@ -183,7 +183,7 @@ const pre = lang === 'en' ? '/en' : '';
   .service:hover { border-color: color-mix(in srgb, var(--gold) 55%, transparent); transform: translateY(-3px); }
   .service .accent-rule { width: 100%; height: 2px; background: var(--gold); margin-bottom: 4px; transform: scaleX(0.2); transform-origin: left center; transition: transform 420ms var(--ease); }
   .service:hover .accent-rule { transform: scaleX(1); }
-  .service .eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); }
+  .service .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
   .service .eyebrow .roman { color: var(--gold); margin-right: 8px; }
   .service .name { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 3.4vw, 42px); line-height: 0.98; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
   .service .name a { transition: opacity 160ms ease; }
@@ -191,7 +191,7 @@ const pre = lang === 'en' ? '/en' : '';
   .service .name .stop { color: var(--gold); }
   .service .role { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 17px; color: var(--gold); margin: 0; line-height: 1.3; text-wrap: balance; }
   .service .body { font-size: 14px; line-height: 1.65; color: var(--ink); margin: 2px 0 0; text-wrap: pretty; }
-  .service .action { align-self: flex-start; margin-top: auto; padding: 12px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
+  .service .action { align-self: flex-start; margin-top: auto; padding: 12px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
   .service .action:hover { color: var(--gold); }
 
   /* peek trigger — clean, centered, no arrow */
@@ -201,7 +201,7 @@ const pre = lang === 'en' ? '/en' : '';
   .peek-trigger-row .rule { flex: 1; max-width: 150px; height: 1px; background: var(--rule); }
   /* a halo that hugs the glyphs, so the opener stays legible over the massif
      without putting a box on the photograph */
-  .peek-trigger { text-shadow: 0 0 2px var(--paper), 0 0 5px var(--paper), 0 0 11px var(--paper), 0 0 22px var(--paper); background: transparent; border: none; padding: 14px 2px 11px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; color: var(--ink); cursor: pointer; position: relative; text-align: center; white-space: nowrap; transition: color 240ms ease; }
+  .peek-trigger { text-shadow: 0 0 2px var(--paper), 0 0 5px var(--paper), 0 0 11px var(--paper), 0 0 22px var(--paper); background: transparent; border: none; padding: 14px 2px 11px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.22em; text-indent: 0.34em; text-transform: uppercase; color: var(--ink); cursor: pointer; position: relative; text-align: center; white-space: nowrap; transition: color 240ms ease; }
   .peek-trigger::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 46px; height: 1px; background: var(--gold); transform: translateX(-50%); opacity: 0.8; transition: width 320ms var(--ease), opacity 240ms ease; }
   .peek-trigger:hover { color: var(--gold); }
   .peek-trigger:hover::after { width: calc(100% - 4px); opacity: 0.9; }
@@ -227,7 +227,7 @@ const pre = lang === 'en' ? '/en' : '';
   @media (max-width: 560px) {
     .home-stage { padding: 0 max(22px, env(safe-area-inset-left)) 16px max(22px, env(safe-area-inset-right)); }
     .composition { min-height: clamp(360px, calc(100svh - 250px), 560px); padding-bottom: 18px; }
-    .wordmark { letter-spacing: 0.34em; text-indent: 0.34em; }
+    .wordmark { letter-spacing: 0.22em; text-indent: 0.34em; }
     .services { padding: 0 4px; max-width: 420px; }
     .service { padding: 26px 22px 28px; }
     .peek-trigger { font-size: 11px; letter-spacing: 0.24em; text-indent: 0.24em; }
