@@ -18,10 +18,10 @@
   --glow: rgba(184, 148, 58, 0.04);
 
   /* instrument accents */
-  --aurora: #7B2CBF;
-  --nova: #22D3EE;
-  --zenith: #3B82F6;
-  --ceres: #B45309;
+  --aurora: #8a5f5f;
+  --nova: #6b7a52;
+  --zenith: #5b7178;
+  --ceres: #9a6432;
 
   --sans: "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: "Newsreader", "Times New Roman", Georgia, serif;
@@ -40,10 +40,11 @@
   --gold-soft: #d8bb63;
   --rule: rgba(242, 237, 225, 0.14);
   --glow: rgba(200, 168, 75, 0.06);
-  --aurora: #b07be0;
-  --nova: #5ce0f2;
-  --zenith: #76a8ff;
-  --ceres: #e0883f;
+  /* PREVIEW ONLY: palette C · Goldfamilie */
+  --aurora: #b88c8c;
+  --nova: #a3b08a;
+  --zenith: #93a6ac;
+  --ceres: #c9925a;
 }
 
 * { box-sizing: border-box; }
