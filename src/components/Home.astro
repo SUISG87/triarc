@@ -123,22 +123,56 @@ const pre = lang === 'en' ? '/en' : '';
 <script>
   // The three services open and close under the lockup. The panel only
   // collapses once this script runs, so without JS the services are simply
-  // open rather than unreachable.
+  // open rather than unreachable. Besides the click, the first move downward
+  // (wheel, swipe, arrow/page keys) unfolds them on its own.
   const trigger = document.querySelector('.peek-trigger');
   const panel = document.getElementById('peek-panel');
   if (trigger && panel) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     panel.setAttribute('aria-hidden', 'true');
-    trigger.addEventListener('click', () => {
-      const open = panel.classList.toggle('open');
+
+    const setOpen = (open: boolean, focus: boolean) => {
+      panel.classList.toggle('open', open);
       trigger.setAttribute('aria-expanded', String(open));
       panel.setAttribute('aria-hidden', String(!open));
       if (open) {
         window.setTimeout(() => {
-          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          panel.focus({ preventScroll: true });
+          panel.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+          if (focus) panel.focus({ preventScroll: true });
         }, 220);
       }
+    };
+
+    trigger.addEventListener('click', () => {
+      setOpen(!panel.classList.contains('open'), true);
     });
+
+    // unfold once on the first downward intent; never closes by itself
+    let touchY = 0;
+    const unfold = () => {
+      if (panel.classList.contains('open')) return detach();
+      setOpen(true, false);
+      detach();
+    };
+    const onWheel = (e: WheelEvent) => { if (e.deltaY > 4) unfold(); };
+    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
+    const onTouchMove = (e: TouchEvent) => { if (touchY - e.touches[0].clientY > 24) unfold(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'PageDown', 'End', ' '].includes(e.key) && document.activeElement === document.body) unfold();
+    };
+    const onScroll = () => { if (window.scrollY > 24) unfold(); };
+    function detach() {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+    }
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 </script>
 
