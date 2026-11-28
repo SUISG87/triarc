@@ -18,9 +18,9 @@ const {
 // --- Maintenance mode (holding page) ------------------------------------
 // Every route serves the bilingual holding page except the two legal pages,
 // which stay live for the Swiss disclosure obligation.
-// To bring the site back: revert this PR (or flip MAINTENANCE to false and
-// restore the sitemap integration + robots.txt).
-const MAINTENANCE = true;
+// To take the site dark again: set MAINTENANCE to true, comment out the
+// sitemap integration in astro.config.mjs and set robots.txt to Disallow: /.
+const MAINTENANCE = false;
 const LEGAL = ['/impressum', '/datenschutz', '/en/impressum', '/en/datenschutz'];
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const holding = MAINTENANCE && !LEGAL.includes(path);

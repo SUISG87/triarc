@@ -4,10 +4,11 @@ import Mark from '../components/Mark.astro';
 import '../styles/detail.css';
 const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
 const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20%E2%80%93%20dringend&body=Betrieb%3A%0AAusgefallene%20Position%3A%0AAb%20wann%20und%20wie%20lange%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%20Anfrage&body=Haushalt%20%2F%20Residenz%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
 ---
 <Base
   title="Recruiting für Gastronomie & Hotellerie | Triarc"
-  description="Kurzfristige Vertretung für Kaderstellen — Küchenchef, Front Office Manager, Chef Patissier, Betriebsleitung: heute anfragen, 48 Stunden später übernimmt ein aktiver Profi aus unserem weltweiten Netz. Dazu die feste Besetzung: Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik."
+  description="Kurzfristige Vertretung für Kaderstellen — Küchenchef, Front Office Manager, Chef Patissier, Betriebsleitung: heute anfragen, 48 Stunden später übernimmt ein aktiver Profi aus unserem weltweiten Netz. Dazu die feste Besetzung: Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik. Und Privatpersonal für Haushalte und Residenzen — Privatkoch, Butler, Haushälterin, Nanny, Chauffeur."
   lang="de"
   crumb="Recruiting"
   altHref="/en/recruiting"
@@ -23,10 +24,11 @@ const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20
       <div>
         <p class="section-kicker">Leistung III von III</p>
         <p class="role">Besetzt.<br />Auch übermorgen.</p>
-        <p class="hero-intro">Fällt eine Kaderstelle aus — Küchenchef, Front Office Manager, Chef Patissier, Betriebsleitung — oder klafft eine Lücke bis zum nächsten Hire, der erst in drei Monaten anfangen kann? Wir halten Ihnen die Stange: Anfrage heute — <strong>48 Stunden später</strong> übernimmt ein erfahrener Profi aus unserem internationalen Netz, der zu Ihrem Betrieb passt, und bleibt, bis Ihr Team wieder stabil ist. Dazu die ordentliche Besetzung: Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik. Egal welche Stelle offen ist.</p>
+        <p class="hero-intro">Fällt eine Kaderstelle aus — Küchenchef, Front Office Manager, Chef Patissier, Betriebsleitung — oder klafft eine Lücke bis zum nächsten Hire, der erst in drei Monaten anfangen kann? Wir halten Ihnen die Stange: Anfrage heute — <strong>48 Stunden später</strong> übernimmt ein erfahrener Profi aus unserem internationalen Netz, der zu Ihrem Betrieb passt, und bleibt, bis Ihr Team wieder stabil ist. Dazu die ordentliche Besetzung: Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik. Egal welche Stelle offen ist. Und für private Haushalte und Residenzen das Personal, das sonst in guten Häusern arbeitet.</p>
         <div class="btn-row">
           <a class="btn" href={mailto}>Stelle besprechen <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="#vertretung">Kurzfristige Vertretung</a>
+          <a class="btn-ghost" href="#privat">Privatpersonal</a>
         </div>
       </div>
     </section>
@@ -38,8 +40,8 @@ const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20
 
     <section class="block reveal" id="wege">
       <div class="block-head">
-        <h2 class="section-kicker">Zwei Wege</h2>
-        <p class="pull">Die Stelle besetzen — oder sofort jemanden hinstellen.</p>
+        <h2 class="section-kicker">Drei Wege</h2>
+        <p class="pull">Die Stelle besetzen, sofort jemanden hinstellen — oder einen privaten Haushalt besetzen.</p>
       </div>
       <div class="options">
         <article class="option">
@@ -52,11 +54,19 @@ const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20
         </article>
         <article class="option urgent">
           <div class="accent-rule" aria-hidden="true"></div>
-          <p class="opt-eyebrow"><span class="roman">B</span>Kaderstellen · Notfall</p>
+          <p class="opt-eyebrow"><span class="roman">B</span>Notfall · Kaderstellen</p>
           <h3 class="opt-name">Kurzfristige Vertretung<span class="stop">.</span></h3>
           <p class="opt-role">In 48 Stunden steht jemand da. Garantiert.</p>
           <p class="opt-body">Der Küchenchef fällt aus, der Front Office Manager kündigt mitten in der Saison, der Chef Patissier ist wochenlang weg — und der nächste Hire kann erst in drei Monaten anfangen. Für Kaderstellen. Ein aktiver Profi aus unserem weltweiten Netz übernimmt die Position — und bleibt, bis Ihr Team wieder steht. Oder bis Sie in Ruhe die richtige Person gefunden haben: Wir verschaffen Ihnen die Zeit dafür.</p>
           <a class="opt-link" href={urgentMail}>Vertretung anfragen</a>
+        </article>
+        <article class="option">
+          <div class="accent-rule" aria-hidden="true"></div>
+          <p class="opt-eyebrow"><span class="roman">C</span>Privathaushalte</p>
+          <h3 class="opt-name">Privatpersonal<span class="stop">.</span></h3>
+          <p class="opt-role">Personal für Ihr Zuhause, geprüft wie für ein Hotel.</p>
+          <p class="opt-body">Privatkoch, Butler und House Manager, Haushälterin, Nanny, Chauffeur — für Privathaushalte, Residenzen, Chalets, Villen und Yachten. Wir besetzen aus demselben Netz, aus dem wir Hotels und Restaurants besetzen, und prüfen jede Person so, wie wir es für einen Kaderposten tun würden. Absolut diskret: Ihr Name verlässt das Gespräch nicht.</p>
+          <a class="opt-link" href={privateMail}>Privatpersonal anfragen</a>
         </article>
       </div>
     </section>
@@ -112,6 +122,27 @@ const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20
       </div>
     </section>
 
+    <section class="nachweis plain reveal" id="privat">
+      <div>
+        <p class="section-kicker">Privatpersonal</p>
+        <h2>Ein Haushalt verdient<br />denselben Standard wie ein Hotel.</h2>
+        <p>Wer privat Personal sucht, sucht meist jemanden, der weiss, wie Service geht, ohne dass man ihn erklären muss: den Tisch, den Gast, die Wäsche, den Zeitplan einer Familie. Genau diese Leute arbeiten in unserem Netz — in Küchen, an Rezeptionen, im Housekeeping guter Häuser. <strong>Wir bringen sie zu Ihnen nach Hause</strong>, für eine feste Anstellung oder für die Saison im Chalet.</p>
+        <p>Diskretion ist dabei keine Zusatzleistung, sondern die Voraussetzung: Wer wen beschäftigt, bleibt zwischen Ihnen, der Person und uns.</p>
+        <div class="btn-row" style="margin-top:26px"><a class="btn" href={privateMail}>Privatpersonal anfragen <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">Wen wir privat besetzen</p>
+          <li>Privatkoch &amp; Köchin</li>
+          <li>Butler &amp; House Manager</li>
+          <li>Haushälterin &amp; Housekeeping</li>
+          <li>Nanny &amp; Kinderbetreuung</li>
+          <li>Chauffeur</li>
+          <li>Estate Manager für Residenzen, Chalets, Villen &amp; Yachten</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="block reveal">
       <h2 class="section-kicker">Ablauf</h2>
       <p class="pull">Wie eine Besetzung läuft.</p>
@@ -151,9 +182,9 @@ const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20
   .d-h1 { font-size: clamp(40px, 5.8vw, 74px); }
 
 
-  /* the two ways in, held apart as a pair: a post to fill, or a hole to close
-     today — they are bought for different reasons */
-  .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-items: stretch; }
+  /* the three ways in, held apart: a post to fill, a hole to close today,
+     or a private household to staff — each is bought for a different reason */
+  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
   .option {
     display: flex; flex-direction: column; gap: 12px;
     padding: 32px 32px 34px; border: 1px solid var(--rule);
@@ -173,6 +204,17 @@ const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20
   .opt-link { align-self: flex-start; margin-top: auto; padding: 14px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
   .opt-link:hover { color: var(--gold); }
 
-  @media (max-width: 820px) { .options { grid-template-columns: 1fr; gap: 22px; } }
+  /* the private-household callout follows the cover one directly, so it
+     drops the wash to read as a second, quieter panel */
+  .nachweis.plain { background: transparent; margin-top: 0; }
+
+  /* side by side, the three cards share one set of rows, so eyebrow, name,
+     role, text and link line up across them however the titles wrap */
+  @media (min-width: 981px) {
+    .options { grid-template-rows: repeat(6, auto); row-gap: 0; }
+    .option { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 12px; }
+    .option .opt-link { justify-self: start; align-self: end; }
+  }
+  @media (max-width: 980px) { .options { grid-template-columns: 1fr; gap: 22px; } }
   @media (prefers-reduced-motion: reduce) { .option, .option .accent-rule { transition: none; } }
 </style>
