@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Mark from '../../../components/Mark.astro';
+import '../../../styles/detail.css';
+const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20enquiry&body=Business%3A%0APosition%3A%0AStart%20date%3A%0A";
+const urgentMail = "mailto:manuel@triarc.ch?subject=Cover%20at%20short%20notice%20%E2%80%93%20urgent&body=Business%3A%0APosition%20lost%3A%0AFrom%20when%20and%20how%20long%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93%20enquiry&body=Household%20%2F%20residence%3A%0APosition%3A%0AStart%20date%3A%0A";
+---
+<Base
+  title="Short-term replacement for head-of roles | Triarc"
+  description="When a head-of role drops out — head chef, front office manager, chef patissier, general management: ask today, and within 48 hours a working professional from our worldwide network takes over. Guaranteed."
+  lang="en"
+  crumb="Recruiting"
+  altHref="/recruiting/vertretung"
+  hreflang={{ de: '/recruiting/vertretung', en: '/en/recruiting/vertretung' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow"><span class="roman">B</span>Recruiting · Emergency · head-of roles</p>
+        <h1 class="d-h1">Short-term replacement<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">Someone is there within 48 hours. Guaranteed.</p>
+        <p class="hero-intro">When a head-of role drops out, a working professional from our worldwide network takes over within 48 hours and stays until your team stands again.</p>
+        <div class="btn-row">
+          <a class="btn" href={urgentMail}>Request cover <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/en/recruiting">All three ways</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nachweis reveal">
+      <div>
+        <h2>Ask today.<br />Someone is there the day after tomorrow.</h2>
+        <p>The head chef, the front office manager, the chef patissier, the general manager — when a head-of role drops out, the whole department stalls. The season is running, the next hire cannot start for three months, and the operation cannot wait three months. We hold the line — <strong>within 48 hours, guaranteed</strong>: an experienced professional from our international network, still working in the trade themselves, takes the post and carries your team until it stands again. Not a stopgap — someone who genuinely fills the role.</p>
+        <p>And it need not be an emergency at all: often a house simply needs more time to hire properly. <strong>That time is what we buy you</strong> — the cover holds the operation until you have found the right person, instead of taking the first available one under pressure.</p>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">Head-of roles we bridge</p>
+          <li>Head chef &amp; sous chef</li>
+          <li>Front office manager &amp; head of reservations</li>
+          <li>Chef patissier &amp; head baker</li>
+          <li>F&amp;B manager &amp; restaurant manager</li>
+          <li>Head of housekeeping</li>
+          <li>General manager &amp; director</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Who has dropped out?</h2>
+      <p>Tell us which post is missing and from when. Ideally today — then someone is in your operation the day after tomorrow.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={urgentMail}>Request cover <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">Direct: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — three ways">
+      <a href="/en/recruiting">← Recruiting</a>
+      <div class="links"><a href="/en/recruiting/besetzung">A · Recruiting</a><a href="/en/recruiting/vertretung" aria-current="page">B · Short-term replacement</a><a href="/en/recruiting/privat">C · Private staff hire</a><a href="/en/recruiting/stellen">Open positions</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  /* the service names are longer words than the product names,
+     so the display size steps down to keep them inside the column */
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+</style>

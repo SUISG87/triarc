@@ -2,9 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import Mark from '../../components/Mark.astro';
 import '../../styles/detail.css';
-const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20enquiry&body=Business%3A%0APosition%3A%0AStart%20date%3A%0A";
-const urgentMail = "mailto:manuel@triarc.ch?subject=Cover%20at%20short%20notice%20%E2%80%93%20urgent&body=Business%3A%0APosition%20lost%3A%0AFrom%20when%20and%20how%20long%3A%0A";
-const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93%20enquiry&body=Household%20%2F%20residence%3A%0APosition%3A%0AStart%20date%3A%0A";
 ---
 <Base
   title="Recruiting for hospitality & hotels | Triarc"
@@ -15,158 +12,48 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93
   hreflang={{ de: '/recruiting', en: '/en/recruiting' }}
 >
   <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
-    <section class="instrument-hero">
+    <section class="r-head">
       <div>
         <Mark size={76} />
         <p class="d-eyebrow"><span class="roman">III</span>People &amp; placement</p>
         <h1 class="d-h1">Recruiting<span class="stop">.</span></h1>
       </div>
       <div>
-        <p class="section-kicker">Service III of III</p>
         <p class="role">Covered.<br />The day after tomorrow, too.</p>
-        <p class="hero-intro">A head-of role drops out — head chef, front office manager, chef patissier, general management — or a gap opens until the next hire who can only start in three months? We hold the line: ask today — <strong>48 hours later</strong> an experienced professional from our international network, matched to your operation, takes over and supports the team until it is steady again. Alongside that, the permanent side: head-of roles and every position in the house — kitchen, service, front and back office, housekeeping, patisserie, maintenance. Whatever post is open. And for private households and residences, the staff who otherwise work in fine houses.</p>
-        <div class="btn-row">
-          <a class="btn" href={mailto}>Discuss a position <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn-ghost" href="#cover">Short-term replacement</a>
-          <a class="btn-ghost" href="#private">Private staff</a>
+        <p class="hero-intro">Three ways to the right people. Pick the one you need right now.</p>
+        <div class="btn-row" style="margin-top:22px">
+          <a class="btn-ghost" href="/en/recruiting/stellen">Open positions <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="trust-strip">
-      <span class="who">By the founders <strong>Manuel &amp; Lalaine Bänziger</strong></span>
-      <span class="items"><span>Kitchen &amp; F&amp;B</span><span>Front office &amp; reception</span><span>20+ years each, international</span><span>Worldwide network of working professionals</span><span>Led teams from brigade to management</span></span>
-    </section>
-
-    <section class="block reveal" id="paths">
-      <div class="block-head">
-        <h2 class="section-kicker">Three ways</h2>
-        <p class="pull">Fill the post, have someone standing there tomorrow — or staff a private household.</p>
-      </div>
+    <section class="paths" aria-label="Three ways">
       <div class="options">
-        <article class="option">
+        <a class="option" href="/en/recruiting/besetzung">
           <div class="accent-rule" aria-hidden="true"></div>
           <p class="opt-eyebrow"><span class="roman">A</span>Permanent placement</p>
-          <h3 class="opt-name">Recruiting<span class="stop">.</span></h3>
+          <h2 class="opt-name">Recruiting<span class="stop">.</span></h2>
           <p class="opt-role">The right person, not the quickest one.</p>
-          <p class="opt-body">Head-of roles and every position in the house — kitchen, service, front and back office, housekeeping, patisserie, maintenance — vetted by someone who has filled and led those posts himself. A few candidates instead of a stack of CVs — with an honest read on each. We take the time a permanent hire deserves.</p>
-          <a class="opt-link" href={mailto}>Discuss a position</a>
-        </article>
-        <article class="option urgent">
+          <p class="opt-body">Head-of roles and every position in the house, vetted by someone who has filled and led those posts. A few candidates, with an honest read on each.</p>
+          <span class="opt-link">Learn more <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option urgent" href="/en/recruiting/vertretung">
           <div class="accent-rule" aria-hidden="true"></div>
           <p class="opt-eyebrow"><span class="roman">B</span>Emergency · head-of roles</p>
-          <h3 class="opt-name">Short-term replacement<span class="stop">.</span></h3>
+          <h2 class="opt-name">Short-term replacement<span class="stop">.</span></h2>
           <p class="opt-role">Someone is there within 48 hours. Guaranteed.</p>
-          <p class="opt-body">The head chef drops out, the front office manager resigns mid-season, the chef patissier is gone for weeks — and the next hire cannot start for three months. For head-of roles. A working professional from our worldwide network takes the post — and stays until your team stands again. Or until you have calmly found the right person: we buy you the time for that.</p>
-          <a class="opt-link" href={urgentMail}>Request cover</a>
-        </article>
-        <article class="option">
+          <p class="opt-body">When a head-of role drops out, a working professional from our worldwide network takes over within 48 hours and stays until your team stands again.</p>
+          <span class="opt-link">Learn more <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" href="/en/recruiting/privat">
           <div class="accent-rule" aria-hidden="true"></div>
           <p class="opt-eyebrow"><span class="roman">C</span>Private households</p>
-          <h3 class="opt-name">Private staff hire<span class="stop">.</span></h3>
+          <h2 class="opt-name">Private staff hire<span class="stop">.</span></h2>
           <p class="opt-role">Staff for your home, vetted as if for a hotel.</p>
-          <p class="opt-body">Private chef, butler and house manager, housekeeper, nanny, chauffeur — for private households, residences, chalets, villas and yachts. We place from the same network we use to staff hotels and restaurants, and vet every person as we would for a head-of role. Absolutely discreet: your name does not leave the conversation.</p>
-          <a class="opt-link" href={privateMail}>Enquire about private staff</a>
-        </article>
+          <p class="opt-body">Private chef, butler, housekeeper, nanny, chauffeur — for households, residences, chalets, villas and yachts. Absolutely discreet.</p>
+          <span class="opt-link">Learn more <span aria-hidden="true">→</span></span>
+        </a>
       </div>
-    </section>
-
-    <section class="split reveal">
-      <div>
-        <p class="section-kicker">Why us</p>
-        <p class="pull">A CV doesn’t tell you who holds a Friday night.</p>
-      </div>
-      <div>
-        <p class="founder-line">Leaving a post open costs you. Filling it wrong costs three times over: in the hire, in the knowledge that walks back out of the house, and in the offboarding — plus the search that starts again from scratch.</p>
-        <p class="body">Most hospitality recruiters have never stood in a kitchen. They check the stations on a CV and hope it fits — you find out in the first service whether it does.</p>
-        <p class="body">We have held and staffed those posts ourselves. <strong>We know which question separates people in an interview</strong>, who carries the pressure and who only talks about it — and we know the difference between a forty-cover room and a banquet for four hundred — or four thousand.</p>
-        <p class="body">And because we also advise operations and build for them, we know the house someone is walking into. Placement then isn’t an address; it’s a fit.</p>
-      </div>
-    </section>
-
-    <section class="block reveal">
-      <div class="block-head">
-        <h2 class="section-kicker">What we place</h2>
-        <p class="pull">From commis to general management.</p>
-      </div>
-      <div class="cap-grid">
-        <div class="cap"><span class="num">01</span><h3>Head-of roles</h3><p>Head chef, sous chef, general management, F&amp;B management. The appointments where a wrong call costs a year — checked accordingly.</p></div>
-        <div class="cap"><span class="num">02</span><h3>Kitchen &amp; service</h3><p>Every position in brigade and service, from commis through patisserie to waiting staff and bar.</p></div>
-        <div class="cap"><span class="num">03</span><h3>Front &amp; back office</h3><p>Reception, reservations and administration — the posts where the stay begins and the accounting ends.</p></div>
-        <div class="cap"><span class="num">04</span><h3>Housekeeping &amp; maintenance</h3><p>Floors, laundry, engineering and upkeep — the departments that carry a house even though no guest ever sees them on the bill.</p></div>
-        <div class="cap"><span class="num">05</span><h3>Temporary &amp; seasonal</h3><p>Extra hands and seasonal staff for peaks, banquets and the months when a house does twice the work.</p></div>
-        <div class="cap"><span class="num">06</span><h3>Judged, not screened</h3><p>Candidates are assessed by someone who has done the post themselves — in a conversation about the work, not against a keyword list on a CV.</p></div>
-        <div class="cap"><span class="num">07</span><h3>Short-term replacement</h3><p>For head-of roles — head chef, front office manager, chef patissier, F&amp;B and general management. A working professional takes over within 48 hours and stays until the post is properly filled again.</p></div>
-        <div class="cap"><span class="num">08</span><h3>Time for the right hire</h3><p>You do not have to fill a head-of role under pressure: the cover runs the department until you have found the right person — not the first available one.</p></div>
-      </div>
-    </section>
-
-    <section class="nachweis reveal" id="cover">
-      <div>
-        <p class="section-kicker">Short-term replacement</p>
-        <h2>Ask today.<br />Someone is there the day after tomorrow.</h2>
-        <p>The head chef, the front office manager, the chef patissier, the general manager — when a head-of role drops out, the whole department stalls. The season is running, the next hire cannot start for three months, and the operation cannot wait three months. We hold the line — <strong>within 48 hours, guaranteed</strong>: an experienced professional from our international network, still working in the trade themselves, takes the post and carries your team until it stands again. Not a stopgap — someone who genuinely fills the role.</p>
-        <p>And it need not be an emergency at all: often a house simply needs more time to hire properly. <strong>That time is what we buy you</strong> — the cover holds the operation until you have found the right person, instead of taking the first available one under pressure.</p>
-        <div class="btn-row" style="margin-top:26px"><a class="btn" href={urgentMail}>Request cover <span class="arr" aria-hidden="true">→</span></a></div>
-      </div>
-      <div>
-        <ul class="doc-list">
-          <p class="lbl">Head-of roles we bridge</p>
-          <li>Head chef &amp; sous chef</li>
-          <li>Front office manager &amp; head of reservations</li>
-          <li>Chef patissier &amp; head baker</li>
-          <li>F&amp;B manager &amp; restaurant manager</li>
-          <li>Head of housekeeping</li>
-          <li>General manager &amp; director</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="nachweis plain reveal" id="private">
-      <div>
-        <p class="section-kicker">Private staff hire</p>
-        <h2>A household deserves<br />the same standard as a hotel.</h2>
-        <p>Whoever looks for private staff is usually looking for someone who knows how service works without having it explained: the table, the guest, the laundry, a family's schedule. Exactly these people work in our network — in the kitchens, at the front desks and in the housekeeping of fine houses. <strong>We bring them to your home</strong>, for a permanent position or for the season at the chalet.</p>
-        <p>Discretion is not an extra here, it is the premise: who employs whom stays between you, the person and us.</p>
-        <div class="btn-row" style="margin-top:26px"><a class="btn" href={privateMail}>Enquire about private staff <span class="arr" aria-hidden="true">→</span></a></div>
-      </div>
-      <div>
-        <ul class="doc-list">
-          <p class="lbl">Whom we place privately</p>
-          <li>Private chef</li>
-          <li>Butler &amp; house manager</li>
-          <li>Housekeeper</li>
-          <li>Nanny &amp; childcare</li>
-          <li>Chauffeur</li>
-          <li>Estate manager for residences, chalets, villas &amp; yachts</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block reveal">
-      <h2 class="section-kicker">How it runs</h2>
-      <p class="pull">The shape of a placement.</p>
-      <div class="steps">
-        <div class="step"><span class="n">1</span><h3>Understand the house</h3><p>We work out how your operation actually runs — team, kitchen, what the post really demands.</p></div>
-        <div class="step"><span class="n">2</span><h3>Introduce</h3><p>You get a few vetted candidates instead of a stack of CVs — with our honest read on each.</p></div>
-        <div class="step"><span class="n">3</span><h3>Decision &amp; handover</h3><p>You decide, and from there your team takes over. And if it turns out not to fit after all, we work out the solution together — or find new candidates.</p></div>
-      </div>
-      <div class="assurance">
-        <span>A few vetted candidates instead of volume</span>
-        <span>An honest read — even when it argues against a placement</span>
-        <span>Confidential towards operation and candidate alike</span>
-        <span>If it doesn’t fit, we keep looking with you</span>
-        <span>Head-of roles within 48 hours — guaranteed, available worldwide</span>
-      </div>
-    </section>
-
-
-
-    <section class="cta-band reveal">
-      <h2>Which position is open?</h2>
-      <p>Tell us who you are looking for and from when. If someone has just dropped out, today is the right day — then someone is standing in your operation the day after tomorrow.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Discuss a position <span class="arr" aria-hidden="true">→</span></a></div>
-      <p class="contact-line">Direct: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
     </section>
 
     <nav class="instrument-nav" aria-label="Triarc services">
@@ -175,7 +62,6 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93
     </nav>
   </main>
 </Base>
-
 <style>
   /* the service names are longer words than Aurora/Nova/Zenith/Ceres,
      so the display size steps down to keep them inside the column */
@@ -204,9 +90,7 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93
   .opt-link { align-self: flex-start; margin-top: auto; padding: 14px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
   .opt-link:hover { color: var(--gold); }
 
-  /* the private-household callout follows the cover one directly, so it
-     drops the wash to read as a second, quieter panel */
-  .nachweis.plain { background: transparent; margin-top: 0; }
+
 
   /* side by side, the three cards share one set of rows, so eyebrow, name,
      role, text and link line up across them however the titles wrap */
@@ -217,4 +101,17 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Private%20staff%20%E2%80%93
   }
   @media (max-width: 980px) { .options { grid-template-columns: 1fr; gap: 22px; } }
   @media (prefers-reduced-motion: reduce) { .option, .option .accent-rule { transition: none; } }
+
+  /* a compact head, so the three ways sit near the top of the page */
+  .r-head { display: grid; grid-template-columns: minmax(260px, 0.74fr) minmax(320px, 1fr); gap: clamp(40px, 7vw, 96px); align-items: end; padding: 30px 0 40px; }
+  .r-head .mark { margin-bottom: 30px; }
+  .r-head .hero-intro { margin-bottom: 0; }
+  .paths { padding: 8px 0 24px; }
+
+  /* each card is one link to its own page */
+  a.option { color: inherit; text-decoration: none; cursor: pointer; }
+  a.option:hover .opt-link { color: var(--gold); }
+  a.option:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  @media (max-width: 820px) { .r-head { grid-template-columns: 1fr; gap: 22px; padding-bottom: 28px; } }
 </style>

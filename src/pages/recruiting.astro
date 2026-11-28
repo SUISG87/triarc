@@ -2,9 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import '../styles/detail.css';
-const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
-const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20%E2%80%93%20dringend&body=Betrieb%3A%0AAusgefallene%20Position%3A%0AAb%20wann%20und%20wie%20lange%3A%0A";
-const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%20Anfrage&body=Haushalt%20%2F%20Residenz%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
 ---
 <Base
   title="Recruiting für Gastronomie & Hotellerie | Triarc"
@@ -15,158 +12,48 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%
   hreflang={{ de: '/recruiting', en: '/en/recruiting' }}
 >
   <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
-    <section class="instrument-hero">
+    <section class="r-head">
       <div>
         <Mark size={76} />
         <p class="d-eyebrow"><span class="roman">III</span>Personal &amp; Vermittlung</p>
         <h1 class="d-h1">Recruiting<span class="stop">.</span></h1>
       </div>
       <div>
-        <p class="section-kicker">Leistung III von III</p>
         <p class="role">Besetzt.<br />Auch übermorgen.</p>
-        <p class="hero-intro">Fällt eine Kaderstelle aus — Küchenchef, Front Office Manager, Chef Patissier, Betriebsleitung — oder klafft eine Lücke bis zum nächsten Hire, der erst in drei Monaten anfangen kann? Wir halten Ihnen die Stange: Anfrage heute — <strong>48 Stunden später</strong> übernimmt ein erfahrener Profi aus unserem internationalen Netz, der zu Ihrem Betrieb passt, und bleibt, bis Ihr Team wieder stabil ist. Dazu die ordentliche Besetzung: Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik. Egal welche Stelle offen ist. Und für private Haushalte und Residenzen das Personal, das sonst in guten Häusern arbeitet.</p>
-        <div class="btn-row">
-          <a class="btn" href={mailto}>Stelle besprechen <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn-ghost" href="#vertretung">Kurzfristige Vertretung</a>
-          <a class="btn-ghost" href="#privat">Privatpersonal</a>
+        <p class="hero-intro">Drei Wege zu den richtigen Leuten. Wählen Sie, was Sie gerade brauchen.</p>
+        <div class="btn-row" style="margin-top:22px">
+          <a class="btn-ghost" href="/recruiting/stellen">Offene Stellen <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="trust-strip">
-      <span class="who">Von den Gründern <strong>Manuel &amp; Lalaine Bänziger</strong></span>
-      <span class="items"><span>Küche &amp; F&amp;B</span><span>Front Office &amp; Reception</span><span>je 20+ Jahre international</span><span>Weltweites Netz aktiver Profis</span><span>Teams von der Brigade bis zur Leitung geführt</span></span>
-    </section>
-
-    <section class="block reveal" id="wege">
-      <div class="block-head">
-        <h2 class="section-kicker">Drei Wege</h2>
-        <p class="pull">Die Stelle besetzen, sofort jemanden hinstellen — oder einen privaten Haushalt besetzen.</p>
-      </div>
+    <section class="paths" aria-label="Drei Wege">
       <div class="options">
-        <article class="option">
+        <a class="option" href="/recruiting/besetzung">
           <div class="accent-rule" aria-hidden="true"></div>
           <p class="opt-eyebrow"><span class="roman">A</span>Feste Besetzung</p>
-          <h3 class="opt-name">Recruiting<span class="stop">.</span></h3>
+          <h2 class="opt-name">Recruiting<span class="stop">.</span></h2>
           <p class="opt-role">Die richtige Person, nicht die schnellste.</p>
-          <p class="opt-body">Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik —, geprüft von jemandem, der diese Posten selbst besetzt und geführt hat. Wenige Kandidaten statt eines Stapels Lebensläufe — mit einer ehrlichen Einschätzung zu jedem. Wir nehmen uns die Zeit, die eine Festanstellung verdient.</p>
-          <a class="opt-link" href={mailto}>Stelle besprechen</a>
-        </article>
-        <article class="option urgent">
+          <p class="opt-body">Kaderstellen und jede Position im Haus, geprüft von jemandem, der diese Posten selbst besetzt und geführt hat. Wenige Kandidaten, mit einer ehrlichen Einschätzung zu jedem.</p>
+          <span class="opt-link">Mehr erfahren <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option urgent" href="/recruiting/vertretung">
           <div class="accent-rule" aria-hidden="true"></div>
           <p class="opt-eyebrow"><span class="roman">B</span>Notfall · Kaderstellen</p>
-          <h3 class="opt-name">Kurzfristige Vertretung<span class="stop">.</span></h3>
+          <h2 class="opt-name">Kurzfristige Vertretung<span class="stop">.</span></h2>
           <p class="opt-role">In 48 Stunden steht jemand da. Garantiert.</p>
-          <p class="opt-body">Der Küchenchef fällt aus, der Front Office Manager kündigt mitten in der Saison, der Chef Patissier ist wochenlang weg — und der nächste Hire kann erst in drei Monaten anfangen. Für Kaderstellen. Ein aktiver Profi aus unserem weltweiten Netz übernimmt die Position — und bleibt, bis Ihr Team wieder steht. Oder bis Sie in Ruhe die richtige Person gefunden haben: Wir verschaffen Ihnen die Zeit dafür.</p>
-          <a class="opt-link" href={urgentMail}>Vertretung anfragen</a>
-        </article>
-        <article class="option">
+          <p class="opt-body">Fällt eine Kaderstelle aus, übernimmt innert 48 Stunden ein aktiver Profi aus unserem weltweiten Netz und bleibt, bis Ihr Team wieder steht.</p>
+          <span class="opt-link">Mehr erfahren <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="option" href="/recruiting/privat">
           <div class="accent-rule" aria-hidden="true"></div>
           <p class="opt-eyebrow"><span class="roman">C</span>Privathaushalte</p>
-          <h3 class="opt-name">Privatpersonal<span class="stop">.</span></h3>
+          <h2 class="opt-name">Privatpersonal<span class="stop">.</span></h2>
           <p class="opt-role">Personal für Ihr Zuhause, geprüft wie für ein Hotel.</p>
-          <p class="opt-body">Privatkoch, Butler und House Manager, Haushälterin, Nanny, Chauffeur — für Privathaushalte, Residenzen, Chalets, Villen und Yachten. Wir besetzen aus demselben Netz, aus dem wir Hotels und Restaurants besetzen, und prüfen jede Person so, wie wir es für einen Kaderposten tun würden. Absolut diskret: Ihr Name verlässt das Gespräch nicht.</p>
-          <a class="opt-link" href={privateMail}>Privatpersonal anfragen</a>
-        </article>
+          <p class="opt-body">Privatkoch, Butler, Haushälterin, Nanny, Chauffeur — für Haushalte, Residenzen, Chalets, Villen und Yachten. Absolut diskret.</p>
+          <span class="opt-link">Mehr erfahren <span aria-hidden="true">→</span></span>
+        </a>
       </div>
-    </section>
-
-    <section class="split reveal">
-      <div>
-        <p class="section-kicker">Warum wir</p>
-        <p class="pull">Ein Lebenslauf sagt nicht, ob jemand den Freitagabend hält.</p>
-      </div>
-      <div>
-        <p class="founder-line">Eine Stelle nicht zu besetzen kostet. Eine Stelle falsch zu besetzen kostet dreifach: bei der Einstellung, beim Wissen, das wieder aus dem Haus geht, und beim Offboarding — samt der Suche, die dann noch einmal von vorn beginnt.</p>
-        <p class="body">Die meisten Vermittler in der Gastronomie haben nie in einer Küche gestanden. Sie prüfen Stationen im Lebenslauf und hoffen, dass es passt — Sie merken erst im ersten Service, ob es das tut.</p>
-        <p class="body">Wir haben diese Posten selbst besetzt und geführt. <strong>Wir wissen, welche Frage im Gespräch trennt</strong>, wer den Druck aushält und wer nur davon erzählt — und wir kennen den Unterschied zwischen einem Haus mit 40 Plätzen und einem Bankett für 400 — oder für 4000.</p>
-        <p class="body">Und weil wir Betriebe auch beraten und für sie bauen, kennen wir das Haus, in das jemand kommt. Vermittlung ist dann keine Adresse, sondern eine Passung.</p>
-      </div>
-    </section>
-
-    <section class="block reveal">
-      <div class="block-head">
-        <h2 class="section-kicker">Was wir besetzen</h2>
-        <p class="pull">Vom Commis bis zur Betriebsleitung.</p>
-      </div>
-      <div class="cap-grid">
-        <div class="cap"><span class="num">01</span><h3>Kaderstellen</h3><p>Küchenchef, Sous-Chef, Betriebsleitung, F&amp;B-Leitung. Die Besetzungen, bei denen ein Fehlgriff ein Jahr kostet — entsprechend gründlich geprüft.</p></div>
-        <div class="cap"><span class="num">02</span><h3>Küche &amp; Service</h3><p>Jede Position in Brigade und Service, vom Commis über die Patisserie bis zur Restaurationsfachkraft und zur Bar.</p></div>
-        <div class="cap"><span class="num">03</span><h3>Front &amp; Back Office</h3><p>Reception, Reservation und Administration — die Posten, an denen der Aufenthalt beginnt und die Abrechnung endet.</p></div>
-        <div class="cap"><span class="num">04</span><h3>Housekeeping &amp; Technik</h3><p>Etage, Wäscherei, Haustechnik und Unterhalt — die Abteilungen, die ein Haus tragen, auch wenn sie kein Gast auf der Rechnung sieht.</p></div>
-        <div class="cap"><span class="num">05</span><h3>Temporär &amp; Saison</h3><p>Aushilfen und Saisonkräfte für Spitzen, Bankette und die Monate, in denen ein Haus doppelt so viel leistet.</p></div>
-        <div class="cap"><span class="num">06</span><h3>Geprüft, nicht gescreent</h3><p>Kandidaten werden von jemandem beurteilt, der den Posten selbst gemacht hat — im Gespräch über die Arbeit, nicht anhand einer Stichwortliste im Lebenslauf.</p></div>
-        <div class="cap"><span class="num">07</span><h3>Kurzfristige Vertretung</h3><p>Für Kaderstellen — Küchenchef, Front Office Manager, Chef Patissier, F&amp;B- und Betriebsleitung. Ein aktiver Profi übernimmt innert 48 Stunden und bleibt, bis die Stelle wieder ordentlich besetzt ist.</p></div>
-        <div class="cap"><span class="num">08</span><h3>Zeit für den richtigen Hire</h3><p>Sie müssen eine Kaderstelle nicht unter Druck besetzen: Die Vertretung führt den Bereich, bis Sie die richtige Person gefunden haben — nicht die erstbeste.</p></div>
-      </div>
-    </section>
-
-    <section class="nachweis reveal" id="vertretung">
-      <div>
-        <p class="section-kicker">Kurzfristige Vertretung</p>
-        <h2>Heute anfragen.<br />Übermorgen steht jemand da.</h2>
-        <p>Der Küchenchef, der Front Office Manager, der Chef Patissier, die Betriebsleitung — fällt eine Kaderstelle aus, steht der ganze Bereich still. Die Saison läuft, der nächste Hire kann erst in drei Monaten anfangen, und der Betrieb kann nicht drei Monate warten. Wir halten Ihnen die Stange — <strong>innert 48 Stunden, garantiert</strong>: ein erfahrener Profi aus unserem internationalen Netz, weiterhin selbst aktiv im Fach, übernimmt die Position und stützt Ihr Team so lange, bis es wieder steht. Keine Notlösung — jemand, der den Posten wirklich ausfüllt.</p>
-        <p>Und es muss gar kein Notfall sein: Oft braucht ein Haus schlicht mehr Zeit, um richtig zu besetzen. <strong>Diese Zeit verschaffen wir Ihnen</strong> — die Vertretung hält den Betrieb, bis Sie die richtige Person gefunden haben, statt dass Sie unter Druck die erstbeste nehmen.</p>
-        <div class="btn-row" style="margin-top:26px"><a class="btn" href={urgentMail}>Vertretung anfragen <span class="arr" aria-hidden="true">→</span></a></div>
-      </div>
-      <div>
-        <ul class="doc-list">
-          <p class="lbl">Kaderstellen, die wir überbrücken</p>
-          <li>Küchenchef &amp; Sous-Chef</li>
-          <li>Front Office Manager &amp; Reservationsleitung</li>
-          <li>Chef Patissier &amp; Bäckereileitung</li>
-          <li>F&amp;B-Leitung &amp; Restaurantleitung</li>
-          <li>Housekeeping-Leitung</li>
-          <li>Betriebsleitung &amp; Direktion</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="nachweis plain reveal" id="privat">
-      <div>
-        <p class="section-kicker">Privatpersonal</p>
-        <h2>Ein Haushalt verdient<br />denselben Standard wie ein Hotel.</h2>
-        <p>Wer privat Personal sucht, sucht meist jemanden, der weiss, wie Service geht, ohne dass man ihn erklären muss: den Tisch, den Gast, die Wäsche, den Zeitplan einer Familie. Genau diese Leute arbeiten in unserem Netz — in Küchen, an Rezeptionen, im Housekeeping guter Häuser. <strong>Wir bringen sie zu Ihnen nach Hause</strong>, für eine feste Anstellung oder für die Saison im Chalet.</p>
-        <p>Diskretion ist dabei keine Zusatzleistung, sondern die Voraussetzung: Wer wen beschäftigt, bleibt zwischen Ihnen, der Person und uns.</p>
-        <div class="btn-row" style="margin-top:26px"><a class="btn" href={privateMail}>Privatpersonal anfragen <span class="arr" aria-hidden="true">→</span></a></div>
-      </div>
-      <div>
-        <ul class="doc-list">
-          <p class="lbl">Wen wir privat besetzen</p>
-          <li>Privatkoch &amp; Köchin</li>
-          <li>Butler &amp; House Manager</li>
-          <li>Haushälterin &amp; Housekeeping</li>
-          <li>Nanny &amp; Kinderbetreuung</li>
-          <li>Chauffeur</li>
-          <li>Estate Manager für Residenzen, Chalets, Villen &amp; Yachten</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block reveal">
-      <h2 class="section-kicker">Ablauf</h2>
-      <p class="pull">Wie eine Besetzung läuft.</p>
-      <div class="steps">
-        <div class="step"><span class="n">1</span><h3>Das Haus verstehen</h3><p>Wir klären, wie Ihr Betrieb wirklich arbeitet — Team, Küche, Erwartung an die Position.</p></div>
-        <div class="step"><span class="n">2</span><h3>Vorstellen</h3><p>Sie bekommen wenige, geprüfte Kandidaten statt eines Stapels Lebensläufe — mit unserer ehrlichen Einschätzung.</p></div>
-        <div class="step"><span class="n">3</span><h3>Entscheid &amp; Übergabe</h3><p>Sie entscheiden, danach übernimmt Ihr Team. Und passt es am Ende doch nicht, finden wir gemeinsam die Lösung — oder neue Kandidaten.</p></div>
-      </div>
-      <div class="assurance">
-        <span>Wenige geprüfte Kandidaten statt Masse</span>
-        <span>Ehrliche Einschätzung — auch wenn sie gegen eine Vermittlung spricht</span>
-        <span>Vertraulich gegenüber Betrieb und Kandidat</span>
-        <span>Passt es nicht, suchen wir gemeinsam weiter</span>
-        <span>Kaderstellen innert 48 Stunden — garantiert, weltweit abrufbar</span>
-      </div>
-    </section>
-
-
-
-    <section class="cta-band reveal">
-      <h2>Welche Position ist offen?</h2>
-      <p>Sagen Sie uns, wen Sie suchen und ab wann. Bei einem Ausfall am besten heute — dann steht übermorgen jemand in Ihrem Betrieb.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Stelle besprechen <span class="arr" aria-hidden="true">→</span></a></div>
-      <p class="contact-line">Direkt: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
     </section>
 
     <nav class="instrument-nav" aria-label="Triarc Leistungen">
@@ -175,7 +62,6 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%
     </nav>
   </main>
 </Base>
-
 <style>
   /* the service names are longer words than Aurora/Nova/Zenith/Ceres,
      so the display size steps down to keep them inside the column */
@@ -204,9 +90,7 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%
   .opt-link { align-self: flex-start; margin-top: auto; padding: 14px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
   .opt-link:hover { color: var(--gold); }
 
-  /* the private-household callout follows the cover one directly, so it
-     drops the wash to read as a second, quieter panel */
-  .nachweis.plain { background: transparent; margin-top: 0; }
+
 
   /* side by side, the three cards share one set of rows, so eyebrow, name,
      role, text and link line up across them however the titles wrap */
@@ -217,4 +101,17 @@ const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%
   }
   @media (max-width: 980px) { .options { grid-template-columns: 1fr; gap: 22px; } }
   @media (prefers-reduced-motion: reduce) { .option, .option .accent-rule { transition: none; } }
+
+  /* a compact head, so the three ways sit near the top of the page */
+  .r-head { display: grid; grid-template-columns: minmax(260px, 0.74fr) minmax(320px, 1fr); gap: clamp(40px, 7vw, 96px); align-items: end; padding: 30px 0 40px; }
+  .r-head .mark { margin-bottom: 30px; }
+  .r-head .hero-intro { margin-bottom: 0; }
+  .paths { padding: 8px 0 24px; }
+
+  /* each card is one link to its own page */
+  a.option { color: inherit; text-decoration: none; cursor: pointer; }
+  a.option:hover .opt-link { color: var(--gold); }
+  a.option:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  @media (max-width: 820px) { .r-head { grid-template-columns: 1fr; gap: 22px; padding-bottom: 28px; } }
 </style>

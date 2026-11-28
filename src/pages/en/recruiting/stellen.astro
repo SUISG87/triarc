@@ -1,0 +1,106 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Mark from '../../../components/Mark.astro';
+import '../../../styles/detail.css';
+
+// Open positions. Add real listings here; while the list is empty the page
+// says so honestly and points to the open application.
+// { title: '…', place: '…', type: '…', start: '…', text: '…' }
+const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [];
+
+const applyMail = "mailto:manuel@triarc.ch?subject=Open%20application&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)";
+const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Application – ' + title)}&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)`;
+---
+<Base
+  title="Open positions in hospitality &amp; hotels | Triarc"
+  description="Open positions through Triarc — kitchen, service, front office, housekeeping, patisserie, head-of roles and private households. No matching listing? Send us your profile."
+  lang="en"
+  crumb="Recruiting"
+  altHref="/recruiting/stellen"
+  hreflang={{ de: '/recruiting/stellen', en: '/en/recruiting/stellen' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow">Recruiting · For candidates</p>
+        <h1 class="d-h1">Open positions<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">For people who know their craft.</p>
+        <p class="hero-intro">We place for hotels, restaurants and private households — in Switzerland and internationally. Here are the positions we are advertising right now. Many placements run discreetly, without an ad: a profile with us is worth it either way.</p>
+        <div class="btn-row">
+          <a class="btn" href={applyMail}>Send your profile <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/en/recruiting">All three ways</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span class="who">Where we place</span>
+      <span class="items"><span>Kitchen &amp; patisserie</span><span>Service, bar &amp; F&amp;B</span><span>Front &amp; back office</span><span>Housekeeping &amp; maintenance</span><span>Head-of roles</span><span>Private households &amp; residences</span></span>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="section-kicker">Advertised now</h2>
+      {jobs.length === 0 ? (
+        <div class="jobs-empty">
+          <p class="pull">No position is publicly advertised right now.</p>
+          <p class="body">That does not mean nobody is hiring — we fill most posts in confidence, before they are ever advertised. Send us your profile and we will be in touch when something fits.</p>
+        </div>
+      ) : (
+        <ul class="jobs">
+          {jobs.map((j) => (
+            <li class="job">
+              <div>
+                <h3>{j.title}</h3>
+                <p class="job-meta">{j.place} · {j.type} · {j.start}</p>
+                <p class="job-text">{j.text}</p>
+              </div>
+              <a class="opt-link" href={jobMail(j.title)}>Apply</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section class="nachweis reveal">
+      <div>
+        <h2>No matching position?<br />Send us your profile.</h2>
+        <p>We read every profile ourselves — people who have led these posts. You hear from us when there is a position that fits you, not just one that fits a CV.</p>
+        <p style="margin-top:14px"><strong>Confidential:</strong> your profile only goes to an employer with your consent.</p>
+        <div class="btn-row" style="margin-top:26px"><a class="btn" href={applyMail}>Send your profile <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">What to send</p>
+          <li>Your CV</li>
+          <li>Current position &amp; house</li>
+          <li>Position you are looking for</li>
+          <li>Region or mobility</li>
+          <li>When you are available</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — three ways">
+      <a href="/en/recruiting">← Recruiting</a>
+      <div class="links"><a href="/en/recruiting/besetzung">A · Recruiting</a><a href="/en/recruiting/vertretung">B · Short-term replacement</a><a href="/en/recruiting/privat">C · Private staff hire</a><a href="/en/recruiting/stellen" aria-current="page">Open positions</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+  .jobs-empty { max-width: 44rem; }
+  .jobs-empty .pull { margin-bottom: 14px; }
+  .jobs-empty .body { font-size: 16px; line-height: 1.72; color: var(--ink-soft); margin: 0; }
+  .jobs { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .job { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .job h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0 0 6px; }
+  .job-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+  .job-text { font-size: 15px; line-height: 1.65; margin: 0; max-width: 46rem; }
+  .job .opt-link { flex: none; padding: 0 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); }
+  .job .opt-link:hover { color: var(--gold); }
+  @media (max-width: 640px) { .job { flex-direction: column; align-items: flex-start; } }
+</style>

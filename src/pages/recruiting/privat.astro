@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mark from '../../components/Mark.astro';
+import '../../styles/detail.css';
+const mailto = "mailto:manuel@triarc.ch?subject=Recruiting%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
+const urgentMail = "mailto:manuel@triarc.ch?subject=Kurzfristige%20Vertretung%20%E2%80%93%20dringend&body=Betrieb%3A%0AAusgefallene%20Position%3A%0AAb%20wann%20und%20wie%20lange%3A%0A";
+const privateMail = "mailto:manuel@triarc.ch?subject=Privatpersonal%20%E2%80%93%20Anfrage&body=Haushalt%20%2F%20Residenz%3A%0AGesuchte%20Position%3A%0AAb%20wann%3A%0A";
+---
+<Base
+  title="Privatpersonal für Haushalte &amp; Residenzen | Triarc"
+  description="Privatpersonal für Haushalte und Residenzen — Privatkoch, Butler und House Manager, Haushälterin, Nanny, Chauffeur, Estate Manager. Absolut diskret."
+  lang="de"
+  crumb="Recruiting"
+  altHref="/en/recruiting/privat"
+  hreflang={{ de: '/recruiting/privat', en: '/en/recruiting/privat' }}
+>
+  <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
+    <section class="instrument-hero">
+      <div>
+        <Mark size={76} />
+        <p class="d-eyebrow"><span class="roman">C</span>Recruiting · Privathaushalte</p>
+        <h1 class="d-h1">Privatpersonal<span class="stop">.</span></h1>
+      </div>
+      <div>
+        <p class="role">Personal für Ihr Zuhause, geprüft wie für ein Hotel.</p>
+        <p class="hero-intro">Privatkoch, Butler, Haushälterin, Nanny, Chauffeur — für Haushalte, Residenzen, Chalets, Villen und Yachten. Absolut diskret.</p>
+        <div class="btn-row">
+          <a class="btn" href={privateMail}>Privatpersonal anfragen <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="/recruiting">Alle drei Wege</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="nachweis reveal">
+      <div>
+        <h2>Ein Haushalt verdient<br />denselben Standard wie ein Hotel.</h2>
+        <p>Wer privat Personal sucht, sucht meist jemanden, der weiss, wie Service geht, ohne dass man ihn erklären muss: den Tisch, den Gast, die Wäsche, den Zeitplan einer Familie. Genau diese Leute arbeiten in unserem Netz — in Küchen, an Rezeptionen, im Housekeeping guter Häuser. <strong>Wir bringen sie zu Ihnen nach Hause</strong>, für eine feste Anstellung oder für die Saison im Chalet.</p>
+        <p>Diskretion ist dabei keine Zusatzleistung, sondern die Voraussetzung: Wer wen beschäftigt, bleibt zwischen Ihnen, der Person und uns.</p>
+      </div>
+      <div>
+        <ul class="doc-list">
+          <p class="lbl">Wen wir privat besetzen</p>
+          <li>Privatkoch &amp; Köchin</li>
+          <li>Butler &amp; House Manager</li>
+          <li>Haushälterin &amp; Housekeeping</li>
+          <li>Nanny &amp; Kinderbetreuung</li>
+          <li>Chauffeur</li>
+          <li>Estate Manager für Residenzen, Chalets, Villen &amp; Yachten</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Wen suchen Sie für Ihr Zuhause?</h2>
+      <p>Sagen Sie uns, welche Position und ab wann. Alles Weitere besprechen wir persönlich und vertraulich.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href={privateMail}>Privatpersonal anfragen <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="contact-line">Direkt: <a href="mailto:manuel@triarc.ch">manuel@triarc.ch</a></p>
+    </section>
+
+    <nav class="instrument-nav" aria-label="Recruiting — drei Wege">
+      <a href="/recruiting">← Recruiting</a>
+      <div class="links"><a href="/recruiting/besetzung">A · Recruiting</a><a href="/recruiting/vertretung">B · Kurzfristige Vertretung</a><a href="/recruiting/privat" aria-current="page">C · Privatpersonal</a><a href="/recruiting/stellen">Offene Stellen</a></div>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  /* the service names are longer words than the product names,
+     so the display size steps down to keep them inside the column */
+  .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
+</style>
