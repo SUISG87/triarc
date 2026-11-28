@@ -1,0 +1,9 @@
+---
+import JobPage from '../../../../components/JobPage.astro';
+import { jobs, type Job } from '../../../../data/jobs';
+export function getStaticPaths() {
+  return jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props as { job: Job };
+---
+<JobPage job={job} lang="en" />
