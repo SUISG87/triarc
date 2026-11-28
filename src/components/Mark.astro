@@ -15,11 +15,11 @@ const { size = 76, draw = false } = Astro.props;
 <style>
   /* The three arcs draw themselves on first paint — opt-in via `draw`, so the
      product pages keep the mark static. */
-  .mark.draw path { stroke-dasharray: 92; stroke-dashoffset: 92; animation: arc-draw 1100ms var(--ease) forwards; }
-  .mark.draw path:nth-child(2) { animation-delay: 180ms; }
-  .mark.draw path:nth-child(3) { animation-delay: 360ms; }
+  .mark.draw path { stroke-dasharray: 92; stroke-dashoffset: 92; animation: arc-draw 1400ms var(--ease) forwards; }
+  .mark.draw path:nth-child(2) { animation-delay: 230ms; }
+  .mark.draw path:nth-child(3) { animation-delay: 460ms; }
   /* the transform sits on a <g> wrapper, not the shape itself */
-  .mark.draw .pivot { opacity: 0; transform-origin: 50px 50px; animation: pivot-in 600ms var(--ease) 1000ms forwards; }
+  .mark.draw .pivot { opacity: 0; transform-origin: 50px 50px; animation: pivot-in 750ms var(--ease) 1300ms forwards; }
 
   @keyframes arc-draw { to { stroke-dashoffset: 0; } }
   @keyframes pivot-in { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
