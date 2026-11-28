@@ -102,41 +102,64 @@ body {
 
 /* ---- top meta register ---- */
 .meta {
-  /* the home backdrop bleeds up behind this register — keep the text above it */
-  position: relative;
-  z-index: 2;
+  /* stays at the top while scrolling; transparent until the page moves, so the
+     home backdrop still bleeds up behind it */
+  position: sticky;
+  top: 0;
+  z-index: 20;
   padding: 28px 40px;
-  display: flex;
-  justify-content: space-between;
+  transition: padding 240ms var(--ease), background-color 240ms ease, border-color 240ms ease;
+  border-bottom: 1px solid transparent;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 16px 24px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
+.meta.scrolled {
+  padding-top: 16px; padding-bottom: 16px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom-color: var(--rule);
+}
+@media (prefers-reduced-motion: reduce) { .meta { transition: none; } }
 .meta .left { display: flex; gap: 16px; align-items: center; }
 .meta .dot {
   width: 5px; height: 5px; border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 8px rgba(184, 148, 58, 0.5);
 }
-.meta .right { display: flex; align-items: center; gap: 16px; }
+.meta .right { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+
+/* main navigation — same register as the meta line, current section in gold */
+.site-nav { display: flex; align-items: center; gap: 28px; font-size: 11px; letter-spacing: 0.16em; }
+.site-nav a { color: var(--ink-soft); padding: 4px 0; border-bottom: 1px solid transparent; transition: color 180ms ease, border-color 180ms ease; }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--gold); border-bottom-color: var(--gold); }
 .meta .right a { color: var(--ink-soft); transition: color 180ms ease; }
 .meta .right a:hover { color: var(--gold); }
 .meta .year { opacity: 0.7; }
 /* a long crumb (Recruiting, Software) would run into the language toggle on a
    narrow phone — the page says where you are anyway, so it steps aside */
+/* on narrow screens the menu takes its own row under the logo line */
+@media (max-width: 760px) {
+  .meta { grid-template-columns: 1fr auto; }
+  .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 12px; letter-spacing: 0.12em; padding-top: 12px; border-top: 1px solid var(--rule); }
+}
 @media (max-width: 440px) {
-  .meta { padding: 24px 22px; }
-  .meta .left .sep, .meta .left .crumb { display: none; }
+  .meta { padding: 24px 22px 18px; }
 }
 
 /* ---- toggles (lang + theme) ---- */
 .toggle-btn {
   background: none; border: 0; padding: 4px; cursor: pointer;
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-soft);
   display: inline-flex; align-items: center; gap: 6px;
   transition: color 160ms ease;
@@ -160,8 +183,8 @@ body {
   /* also used as a real <h2> section label on the service pages */
   font-weight: 400;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.34em;
+  font-size: 11px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent, var(--gold));
   margin: 0 0 16px;
@@ -203,7 +226,7 @@ body {
   border-top: 1px solid var(--rule);
   padding: 24px 0 48px;
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft);
 }
 .site-foot .links { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
 .site-foot .founders { color: var(--ink-soft); opacity: 0.85; }
