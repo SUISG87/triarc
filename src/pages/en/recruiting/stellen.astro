@@ -6,7 +6,16 @@ import '../../../styles/detail.css';
 // Open positions. Add real listings here; while the list is empty the page
 // says so honestly and points to the open application.
 // { title: '…', place: '…', type: '…', start: '…', text: '…' }
-const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [];
+const jobs: { title: string; place: string; type: string; start: string; text: string }[] = [
+  { title: 'Executive sous chef, cruise', place: 'Mediterranean & Caribbean', type: '6-month contract', start: 'from March 2027', text: 'Co-leads the main galley of a luxury cruise ship with around 600 guests — production, hygiene, a brigade of 40. Head-of experience in a hotel or ship kitchen.' },
+  { title: 'Restaurant manager, cruise', place: 'Northern Europe', type: '6-month contract', start: 'from April 2027', text: 'Runs the specialty restaurant on board: service, wine pairing, a team of 25. Fluent English, another language an advantage.' },
+  { title: 'Guest services manager, cruise', place: 'World cruise', type: '8-month contract', start: 'from January 2027', text: 'Runs reception on board — port check-ins, complaints, concierge. Front office management in an upscale hotel required.' },
+  { title: 'Chef de partie pastry, cruise', place: 'Mediterranean', type: '6-month contract', start: 'from May 2027', text: 'Desserts and viennoiserie for restaurant and banquets. Trained pastry chef with experience in an upscale house.' },
+  { title: 'Chief stewardess, private yacht', place: 'Côte d\'Azur & Caribbean', type: 'Permanent, rotation', start: 'from February 2027', text: 'Leads the interior team of a 60-metre private yacht: service, housekeeping, guest care at the highest level. STCW and experience on yachts over 50 metres.' },
+  { title: 'Yacht chef', place: 'Mediterranean', type: 'Seasonal', start: 'from April 2027', text: 'Cooks for owner and guests on board, often several courses a day, around allergies and preferences. Fine-dining experience, STCW preferred.' },
+  { title: 'Private chef', place: 'Lake Zurich', type: 'Permanent', start: 'by arrangement', text: 'For a family with a residence on Lake Zurich: daily cooking, guest dinners, shopping. Absolute discretion, driving licence.' },
+  { title: 'House manager', place: 'Gstaad', type: 'Permanent', start: 'from December 2026', text: 'Runs a private household with a chalet and a staff of five: organisation, suppliers, guests, maintenance. Hotel management or private household experience.' },
+];
 
 const applyMail = "mailto:manuel@triarc.ch?subject=Open%20application&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)";
 const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIComponent('Application – ' + title)}&body=Name%3A%0ACurrent%20position%3A%0APosition%20sought%3A%0ARegion%20%2F%20mobility%3A%0AAvailable%20from%3A%0A%0A(Please%20attach%20your%20CV)`;
@@ -19,6 +28,7 @@ const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIC
   altHref="/recruiting/stellen"
   hreflang={{ de: '/recruiting/stellen', en: '/en/recruiting/stellen' }}
 >
+  <p class="sample-banner">Preview · sample positions, made up — do not publish</p>
   <main id="main" class="detail" style="--accent: var(--gold); --accent-wash: color-mix(in srgb, var(--gold) 7%, transparent);">
     <section class="instrument-hero">
       <div>
@@ -91,6 +101,7 @@ const jobMail = (title: string) => `mailto:manuel@triarc.ch?subject=${encodeURIC
 </Base>
 
 <style>
+  .sample-banner { margin: 0; padding: 10px 16px; text-align: center; background: #8a2a1e; color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
   .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
   .jobs-empty { max-width: 44rem; }
   .jobs-empty .pull { margin-bottom: 14px; }
