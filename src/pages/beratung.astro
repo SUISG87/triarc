@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import '../styles/detail.css';
-const mailto = "mailto:kontakt@triarc.ch?subject=Beratung%20%E2%80%93%20vertrauliche%20Anfrage&body=Betrieb%3A%0AWorum%20geht%20es%3A%0AZeitrahmen%3A%0A";
+const mailto = "mailto:contact@triarc.ch?subject=Beratung%20%E2%80%93%20vertrauliche%20Anfrage&body=Betrieb%3A%0AWorum%20geht%20es%3A%0AZeitrahmen%3A%0A";
 ---
 <Base
   title="Operative Beratung für Gastronomie & Hotellerie — von aktiven Profis | Triarc"
@@ -131,7 +131,7 @@ const mailto = "mailto:kontakt@triarc.ch?subject=Beratung%20%E2%80%93%20vertraul
       <h2>Sagen Sie es einmal laut.</h2>
       <p>Ein vertrauliches Gespräch kostet nichts und klärt meistens schon, wer zu Ihnen passt — und wenn wir es nicht sind, sagen wir Ihnen das.</p>
       <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Vertraulich anfragen <span class="arr" aria-hidden="true">→</span></a></div>
-      <p class="contact-line">Direkt: <a href="mailto:kontakt@triarc.ch">kontakt@triarc.ch</a></p>
+      <p class="contact-line">Direkt: <a href="mailto:contact@triarc.ch">contact@triarc.ch</a></p>
     </section>
 
     <nav class="instrument-nav" aria-label="Triarc Leistungen">
@@ -162,7 +162,7 @@ const mailto = "mailto:kontakt@triarc.ch?subject=Beratung%20%E2%80%93%20vertraul
         return;
       }
       const body = intro + '\n\n' + picked.join('\n') + '\n\nBetrieb:\n';
-      send.setAttribute('href', 'mailto:kontakt@triarc.ch?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+      send.setAttribute('href', 'mailto:contact@triarc.ch?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
       note.textContent = picked.length === 1 ? '1 Punkt ausgewählt' : picked.length + ' Punkte ausgewählt';
     };
     form.addEventListener('change', sync);

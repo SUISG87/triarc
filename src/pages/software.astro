@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import '../styles/detail.css';
-const mailto = "mailto:kontakt@triarc.ch?subject=Software%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AStandorte%3A%0AHeutiges%20System%3A%0A";
-const atelierMail = "mailto:kontakt@triarc.ch?subject=Atelier%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AWas%20fehlt%20heute%3A%0A";
+const mailto = "mailto:contact@triarc.ch?subject=Software%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AStandorte%3A%0AHeutiges%20System%3A%0A";
+const atelierMail = "mailto:contact@triarc.ch?subject=Atelier%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AWas%20fehlt%20heute%3A%0A";
 
 const instruments = [
   { accent: 'var(--aurora)', roman: 'I', href: '/aurora', name: 'Aurora', eyebrow: 'Kasse & Umsatz', role: 'Vom Bon bis zum Deckungsbeitrag.', status: 'Pilotphase',
@@ -132,7 +132,7 @@ const instruments = [
       <h2>Sagen Sie uns, wie Ihr Haus arbeitet.</h2>
       <p>Wir finden das richtige Instrument, richten es auf Ihren Betrieb ein — und bauen den Rest, wenn nötig.</p>
       <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Gespräch anfragen <span class="arr" aria-hidden="true">→</span></a></div>
-      <p class="contact-line">Direkt: <a href="mailto:kontakt@triarc.ch">kontakt@triarc.ch</a></p>
+      <p class="contact-line">Direkt: <a href="mailto:contact@triarc.ch">contact@triarc.ch</a></p>
     </section>
 
     <nav class="instrument-nav" aria-label="Triarc Leistungen">

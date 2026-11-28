@@ -6,8 +6,8 @@ import '../../styles/detail.css';
 import { jobs as allJobs } from '../../data/jobs';
 const jobs = allJobs.map((j) => ({ ...j, t: j.de }));
 
-const areaMail = (area: string) => `mailto:kontakt@triarc.ch?subject=${encodeURIComponent('Initiativbewerbung – ' + area)}&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)`;
-const applyMail = "mailto:kontakt@triarc.ch?subject=Initiativbewerbung&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)";
+const areaMail = (area: string) => `mailto:contact@triarc.ch?subject=${encodeURIComponent('Initiativbewerbung – ' + area)}&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)`;
+const applyMail = "mailto:contact@triarc.ch?subject=Initiativbewerbung&body=Name%3A%0AAktuelle%20Position%3A%0AGesuchte%20Position%3A%0ARegion%20%2F%20Mobilit%C3%A4t%3A%0AVerf%C3%BCgbar%20ab%3A%0A%0A(Lebenslauf%20bitte%20anh%C3%A4ngen)";
 ---
 <Base
   title="Offene Stellen in Gastronomie &amp; Hotellerie | Triarc"
