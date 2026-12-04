@@ -35,7 +35,7 @@ const applyMail = "mailto:contact@triarc.ch?subject=Open%20application&body=Name
 
     <section class="trust-strip">
       <span class="who">Where we place</span>
-      <span class="items"><span>Kitchen &amp; patisserie</span><span>Service, bar &amp; F&amp;B</span><span>Front &amp; back office</span><span>Housekeeping &amp; maintenance</span><span>Head-of roles</span><span>Private households &amp; residences</span></span>
+      <span class="items"><span>Kitchen &amp; patisserie</span><span>Service, bar &amp; F&amp;B</span><span>Front &amp; back office</span><span>Housekeeping &amp; maintenance</span><span>Head-of roles</span><span>Private households &amp; residences</span><span>Private yachts</span><span>Cruise · river &amp; ocean</span></span>
     </section>
 
     <section class="block reveal">
@@ -64,9 +64,9 @@ const applyMail = "mailto:contact@triarc.ch?subject=Open%20application&body=Name
     <section class="block reveal">
       <div class="block-head">
         <h2 class="section-kicker">We also place</h2>
-        <p class="pull">Private households and yachting.</p>
+        <p class="pull">Private households, yachting and cruise.</p>
       </div>
-      <p class="areas-intro">These positions are rarely advertised — families, owners and houses prefer to search discreetly. Send us your profile for the area that interests you. We will be in touch when something fits.</p>
+      <p class="areas-intro">These positions are rarely advertised — families, owners, cruise lines and houses prefer to search discreetly. Send us your profile for the area that interests you. We will be in touch when something fits.</p>
       <div class="areas">
         <div class="area">
           <h3>Private households</h3>
@@ -77,6 +77,11 @@ const applyMail = "mailto:contact@triarc.ch?subject=Open%20application&body=Name
           <h3>Yachting</h3>
           <p>Interior, galley and service on private yachts — chief stewardess, stewardess, yacht chef.</p>
           <a class="area-link" href={areaMail('Yachting')}>Send your profile</a>
+        </div>
+        <div class="area">
+          <h3>Cruise</h3>
+          <p>River and ocean ships — galley, service &amp; bar, front desk and housekeeping on board.</p>
+          <a class="area-link" href={areaMail('Cruise')}>Send your profile</a>
         </div>
       </div>
     </section>
@@ -109,14 +114,14 @@ const applyMail = "mailto:contact@triarc.ch?subject=Open%20application&body=Name
 
 <style>
   .areas-intro { font-size: 16px; line-height: 1.72; color: var(--ink-soft); max-width: 44rem; margin: 0 0 28px; }
-  .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
   .area { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px 0; border-bottom: 1px solid var(--rule); }
   .area + .area { padding-left: 24px; border-left: 1px solid var(--rule); }
   .area h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0; }
   .area p { font-size: 14.5px; line-height: 1.6; margin: 0; color: var(--ink); }
   .area-link { align-self: flex-start; margin-top: auto; padding: 10px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
   .area-link:hover { color: var(--gold); }
-  @media (max-width: 560px) { .areas { grid-template-columns: 1fr; } .area, .area + .area { padding-left: 0; border-left: 0; } }
+  @media (max-width: 860px) { .areas { grid-template-columns: 1fr; } .area, .area + .area { padding-left: 0; border-left: 0; } }
   .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
   .jobs-empty { max-width: 44rem; }
   .jobs-empty .pull { margin-bottom: 14px; }

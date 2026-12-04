@@ -35,7 +35,7 @@ const applyMail = "mailto:contact@triarc.ch?subject=Initiativbewerbung&body=Name
 
     <section class="trust-strip">
       <span class="who">Wo wir besetzen</span>
-      <span class="items"><span>Küche &amp; Patisserie</span><span>Service, Bar &amp; F&amp;B</span><span>Front &amp; Back Office</span><span>Housekeeping &amp; Technik</span><span>Kaderstellen</span><span>Privathaushalte &amp; Residenzen</span></span>
+      <span class="items"><span>Küche &amp; Patisserie</span><span>Service, Bar &amp; F&amp;B</span><span>Front &amp; Back Office</span><span>Housekeeping &amp; Technik</span><span>Kaderstellen</span><span>Privathaushalte &amp; Residenzen</span><span>Privatyachten</span><span>Kreuzfahrt · Fluss &amp; Hochsee</span></span>
     </section>
 
     <section class="block reveal">
@@ -64,9 +64,9 @@ const applyMail = "mailto:contact@triarc.ch?subject=Initiativbewerbung&body=Name
     <section class="block reveal">
       <div class="block-head">
         <h2 class="section-kicker">Wir besetzen auch</h2>
-        <p class="pull">Privathaushalte und Yachting.</p>
+        <p class="pull">Privathaushalte, Yachting und Kreuzfahrt.</p>
       </div>
-      <p class="areas-intro">Diese Stellen werden selten öffentlich ausgeschrieben — Familien, Eigner und Häuser suchen lieber diskret. Schicken Sie uns Ihr Profil für den Bereich, der Sie interessiert. Wir melden uns, wenn etwas passt.</p>
+      <p class="areas-intro">Diese Stellen werden selten öffentlich ausgeschrieben — Familien, Eigner, Reedereien und Häuser suchen lieber diskret. Schicken Sie uns Ihr Profil für den Bereich, der Sie interessiert. Wir melden uns, wenn etwas passt.</p>
       <div class="areas">
         <div class="area">
           <h3>Privathaushalte</h3>
@@ -77,6 +77,11 @@ const applyMail = "mailto:contact@triarc.ch?subject=Initiativbewerbung&body=Name
           <h3>Yachting</h3>
           <p>Interior, Küche und Service auf Privatyachten — Chief Stewardess, Stewardess, Yacht Chef.</p>
           <a class="area-link" href={areaMail('Yachting')}>Profil schicken</a>
+        </div>
+        <div class="area">
+          <h3>Kreuzfahrt</h3>
+          <p>Fluss- und Hochseeschiffe — Küche, Service &amp; Bar, Rezeption und Housekeeping an Bord.</p>
+          <a class="area-link" href={areaMail('Kreuzfahrt')}>Profil schicken</a>
         </div>
       </div>
     </section>
@@ -109,14 +114,14 @@ const applyMail = "mailto:contact@triarc.ch?subject=Initiativbewerbung&body=Name
 
 <style>
   .areas-intro { font-size: 16px; line-height: 1.72; color: var(--ink-soft); max-width: 44rem; margin: 0 0 28px; }
-  .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
   .area { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px 0; border-bottom: 1px solid var(--rule); }
   .area + .area { padding-left: 24px; border-left: 1px solid var(--rule); }
   .area h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; margin: 0; }
   .area p { font-size: 14.5px; line-height: 1.6; margin: 0; color: var(--ink); }
   .area-link { align-self: flex-start; margin-top: auto; padding: 10px 0 3px; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); transition: color 180ms ease; }
   .area-link:hover { color: var(--gold); }
-  @media (max-width: 560px) { .areas { grid-template-columns: 1fr; } .area, .area + .area { padding-left: 0; border-left: 0; } }
+  @media (max-width: 860px) { .areas { grid-template-columns: 1fr; } .area, .area + .area { padding-left: 0; border-left: 0; } }
   .d-h1 { font-size: clamp(40px, 5.4vw, 70px); }
   .jobs-empty { max-width: 44rem; }
   .jobs-empty .pull { margin-bottom: 14px; }
