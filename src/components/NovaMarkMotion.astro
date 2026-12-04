@@ -1,0 +1,260 @@
+---
+/**
+ * NovaMarkMotion — Nova's animated logo, ported 1:1 from the app
+ * (shiftsync origin/main: src/components/brand/NovaMark.jsx «BirthMark»,
+ * novaMark.css, src/lib/novaMark.js). Every value the app's JS helpers compute
+ * is inlined as a literal below.
+ *
+ * The birth (7 s): triarc's gold arcs draw and turn, its three gaps light up
+ * and the lights fly to the centre, where they ignite the star on triarc's
+ * diamond. The star flies to the start of the N, drafts the N and stops on top
+ * of it as the dot.
+ *
+ * Plays once per page load per instance, when the mark first scrolls into
+ * view. Without JS, or with "reduce motion", the still mark (= the app's
+ * StaticMark) is shown. If the app's mark changes, update this file too.
+ *
+ * Literals from novaMark.js:
+ *   N_LENGTH        135.12
+ *   FLIGHT_PATH     M0 0 L-24 24 L-24 -20 L24 24 L24 -2 L24 -28
+ *   FLY_TRAIL       M50 50 L26 74
+ *   keyTimes        0;0.5929;0.6571;0.8143;0.8643;1   (4.15 / 4.6 / 5.7 / 6.05 s of 7 s)
+ *   keyPoints       0;0;0.174;0.8667;1;1
+ *   trail dash      45;45;-55;-55;-55;-55
+ *   ink dash        135.12;135.12;135.12;0;0;0
+ *   GAP_LIGHTS      (33.1,86.25 → 16.9,-36.25) (27.06,17.23 → 22.94,32.77) (89.85,46.51 → -39.85,3.49)
+ */
+interface Props { size?: number; }
+const { size = 76 } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const id = (name: string) => `nmm-${name}-${uid}`;
+
+const DUR = '7s';
+const KEY_TIMES = '0;0.5929;0.6571;0.8143;0.8643;1';
+const SPLINES = '0 0 1 1;.4 0 .4 1;0 0 1 1;.3 0 .2 1;0 0 1 1';
+const N_PATH = 'M26 74 L26 30 L74 74 L74 48';
+const N_DASH = '135.12';
+const INK_VALUES = '135.12;135.12;135.12;0;0;0';
+const TRAIL_VALUES = '45;45;-55;-55;-55;-55';
+const FLIGHT_PATH = 'M0 0 L-24 24 L-24 -20 L24 24 L24 -2 L24 -28';
+const KEY_POINTS = '0;0;0.174;0.8667;1;1';
+const ARCS = [
+  'M90 50 A40 40 0 0 1 36.32 87.59',
+  'M30 84.64 A40 40 0 0 1 24.29 19.36',
+  'M30 15.36 A40 40 0 0 1 89.39 43.05',
+];
+const LIGHTS = [
+  { x: 33.1, y: 86.25, dx: 16.9, dy: -36.25 },
+  { x: 27.06, y: 17.23, dx: 22.94, dy: 32.77 },
+  { x: 89.85, y: 46.51, dx: -39.85, dy: 3.49 },
+];
+---
+<div class="nmm" style={`width:${size}px;height:${size}px;--nmm-size:${size}px`} role="img" aria-label="Nova logo" data-nmm>
+  <!-- the still mark (app: StaticMark): no JS, reduced motion -->
+  <svg class="nmm-still" viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
+    <defs>
+      <linearGradient id={id('still')} gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="30">
+        <stop offset="0.25" style="stop-color:var(--ink)" />
+        <stop offset="1" style="stop-color:var(--nmm-cyan-bright)" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke={`url(#${id('still')})`} stroke-width="16" stroke-linecap="round">
+      <path d="M26 74 L26 30" />
+      <path d="M26 30 L74 74" />
+      <path d="M74 74 L74 48" />
+    </g>
+    <circle cx="74" cy="22" r="9" style="fill:var(--nmm-cyan)" />
+  </svg>
+
+  <!-- the birth (app: BirthMark) -->
+  <span class="nmm-birth" aria-hidden="true">
+    <svg class="nm-ring" viewBox="0 0 100 100" width={size} height={size}>
+      {ARCS.map((d, i) => <path class={`nm-arc nm-arc${i + 1}`} pathLength="100" d={d} />)}
+    </svg>
+    <svg class="nm-centre" viewBox="0 0 100 100" width={size} height={size}>
+      <defs>
+        <radialGradient id={id('gold')}><stop offset="0" stop-color="#E8CC7A" stop-opacity=".95" /><stop offset="1" stop-color="#C8A84B" stop-opacity="0" /></radialGradient>
+        <radialGradient id={id('cyan')}><stop offset="0" stop-color="#67E8F9" stop-opacity=".95" /><stop offset="1" stop-color="#22D3EE" stop-opacity="0" /></radialGradient>
+        <radialGradient id={id('halo')}><stop offset="0" stop-color="#22D3EE" stop-opacity=".6" /><stop offset="1" stop-color="#22D3EE" stop-opacity="0" /></radialGradient>
+        <linearGradient id={id('lit')} gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="30">
+          <stop offset="0.25" style="stop-color:var(--ink)" />
+          <stop offset="1" style="stop-color:var(--nmm-cyan-bright)" />
+        </linearGradient>
+      </defs>
+      <!-- the fly's light trail: a short streak that always ends at the star -->
+      {['nm-trail-soft', 'nm-trail'].map((cls) => (
+        <path class={cls} d="M50 50 L26 74" pathLength="100" fill="none" stroke-linecap="round" stroke-dasharray="45 200" stroke-dashoffset="45">
+          <animate attributeName="stroke-dashoffset" values={TRAIL_VALUES} begin="indefinite" dur={DUR} fill="freeze" keyTimes={KEY_TIMES} calcMode="spline" keySplines={SPLINES} />
+        </path>
+      ))}
+      <!-- the N, drafted by the star; a cyan glow over it cools away -->
+      {['nm-ink', 'nm-beam'].map((cls) => (
+        <path
+          class={cls}
+          stroke={cls === 'nm-ink' ? `url(#${id('lit')})` : undefined}
+          d={N_PATH}
+          fill="none"
+          stroke-width="16"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray={`${N_DASH} ${N_DASH}`}
+          stroke-dashoffset="0"
+        >
+          <animate attributeName="stroke-dashoffset" values={INK_VALUES} begin="indefinite" dur={DUR} fill="freeze" keyTimes={KEY_TIMES} calcMode="spline" keySplines={SPLINES} />
+        </path>
+      ))}
+      <polygon class="nm-diamond" points="50,46 54,50 50,54 46,50" />
+      {LIGHTS.map(({ x, y, dx, dy }) => (
+        <g class="nm-light" style={`--dx:${dx}px;--dy:${dy}px`}>
+          <g class="nm-lit-gold"><circle cx={x} cy={y} r="5.5" fill={`url(#${id('gold')})`} /><circle cx={x} cy={y} r="1.7" fill="#E8CC7A" /></g>
+          <g class="nm-lit-cyan"><circle cx={x} cy={y} r="5.5" fill={`url(#${id('cyan')})`} /><circle cx={x} cy={y} r="1.7" fill="#67E8F9" /></g>
+        </g>
+      ))}
+      <!-- the star: ignites at triarc's centre, flies to the N, drafts it, stops on the dot -->
+      <g>
+        <animateMotion path={FLIGHT_PATH} keyPoints={KEY_POINTS} begin="indefinite" dur={DUR} fill="freeze" keyTimes={KEY_TIMES} calcMode="spline" keySplines={SPLINES} />
+        <circle class="nm-halo" cx="50" cy="50" r="22" fill={`url(#${id('halo')})`} />
+        <circle class="nm-core" cx="50" cy="50" r="9" style="fill:var(--nmm-cyan)" />
+        <circle class="nm-hot" cx="50" cy="50" r="9" fill="#FFFFFF" />
+      </g>
+      <circle class="nm-flare" cx="74" cy="22" r="9" fill="none" stroke="#67E8F9" stroke-width="1.6" />
+    </svg>
+  </span>
+</div>
+
+<style>
+  .nmm {
+    --nmm-cyan-bright: #0891B2;
+    --nmm-cyan: #0E8AA8;
+    position: relative;
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+  :global(:root[data-theme="dark"]) .nmm {
+    --nmm-cyan-bright: #67E8F9;
+    --nmm-cyan: #22D3EE;
+  }
+  .nmm svg { display: block; }
+
+  /* the script arms the birth; until then (no JS / reduced motion) the still mark shows */
+  .nmm-birth { display: none; }
+  .nmm.nmm-armed .nmm-still { display: none; }
+  .nmm.nmm-armed .nmm-birth { display: block; }
+
+  /* ── Birth (app: novaMark.css; timings are fractions of 7 s) ───────── */
+  /* the app's perspective is 420px on a 128px mark; scaled so the turn looks the same at any size */
+  .nmm-birth { position: absolute; inset: 0; perspective: calc(var(--nmm-size) * 3.28125); }
+  .nmm-birth svg { position: absolute; inset: 0; overflow: visible; }
+  .nmm-birth * {
+    animation-duration: 7s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-play-state: paused; /* frame 0 (empty) until it scrolls into view */
+  }
+  .nmm.nmm-play .nmm-birth * { animation-play-state: running; }
+
+  .nm-ring { transform-origin: 50% 50%; animation-name: nmm-turn, nmm-ring-out; animation-timing-function: cubic-bezier(.65, 0, .35, 1); opacity: 0; }
+  .nm-arc { fill: none; stroke: var(--gold); stroke-width: 2.2px; stroke-linecap: round; stroke-dasharray: 100 100; }
+  .nm-arc1 { animation-name: nmm-draw1; }
+  .nm-arc2 { animation-name: nmm-draw2; }
+  .nm-arc3 { animation-name: nmm-draw3; }
+  .nm-diamond { fill: var(--gold); opacity: 0; transform-box: fill-box; transform-origin: center; animation-name: nmm-diamond; }
+  .nm-light { opacity: 0; transform-box: fill-box; transform-origin: center; animation-name: nmm-fly; }
+  .nm-lit-gold { animation-name: nmm-lit-gold; }
+  .nm-lit-cyan { animation-name: nmm-lit-cyan; }
+  .nm-ink { animation-name: nmm-ink; }
+  .nm-trail { stroke: #67E8F9; stroke-width: 2.4px; opacity: 0; animation-name: nmm-trail; }
+  .nm-trail-soft { stroke: #22D3EE; stroke-width: 7px; opacity: 0; animation-name: nmm-trail-soft; }
+  .nm-beam { stroke: #67E8F9; opacity: 0; animation-name: nmm-beam; }
+  .nm-core { animation-name: nmm-core; }
+  .nm-halo { opacity: .45; animation-name: nmm-halo; }
+  .nm-hot { opacity: 0; animation-name: nmm-hot; }
+  .nm-flare { opacity: 0; transform-box: fill-box; transform-origin: center; animation-name: nmm-flare; animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+
+  /* 0–2.4 s: triarc draws, then turns once */
+  @keyframes nmm-draw1 { 0% { stroke-dashoffset: 100; } 14.29% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+  @keyframes nmm-draw2 { 0%, 2.86% { stroke-dashoffset: 100; } 17.14% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+  @keyframes nmm-draw3 { 0%, 5.71% { stroke-dashoffset: 100; } 20% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+  @keyframes nmm-turn { 0%, 20% { transform: rotateY(0); } 34.29% { transform: rotateY(360deg); } 100% { transform: rotateY(360deg); } }
+  /* 3.7–4.6 s: the ring fades while the star ignites and flies */
+  @keyframes nmm-ring-out { 0%, 52.86% { opacity: 1; } 65.71% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes nmm-diamond {
+    0%, 18.57% { opacity: 0; transform: scale(.4); }
+    28.57% { opacity: 1; transform: scale(1); }
+    51.43% { opacity: 1; transform: scale(1); }
+    53.57% { opacity: 0; transform: scale(2); }
+    100% { opacity: 0; transform: scale(2); }
+  }
+  /* 2.4–3.7 s: the gaps light up gold, the lights fly to the centre and turn cyan */
+  @keyframes nmm-fly {
+    0%, 34.29% { opacity: 0; transform: translate(0, 0) scale(.6); }
+    40% { opacity: 1; transform: translate(0, 0) scale(1.15); }
+    42.86% { opacity: 1; transform: translate(0, 0) scale(1); }
+    51.43% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(.8); }
+    52.86% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.8); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.8); }
+  }
+  @keyframes nmm-lit-gold { 0%, 42.86% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes nmm-lit-cyan { 0%, 42.86% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 1; } }
+  /* 3.6 s ignition; 4.15–4.6 s fly to the N's start; 4.6–5.7 s draft the N; 6.05 s stop on the dot */
+  @keyframes nmm-core { 0%, 51.43% { opacity: 0; } 52.86% { opacity: 1; } 100% { opacity: 1; } }
+  /* app ends the halo at .45; here it cools to 0 so the last frame equals the still mark */
+  @keyframes nmm-halo { 0%, 51.43% { opacity: 0; } 52.86% { opacity: 1; } 86.43% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes nmm-ink { 0%, 65.71% { opacity: 0; } 66.43% { opacity: 1; } 100% { opacity: 1; } }
+  @keyframes nmm-trail { 0%, 59.29% { opacity: 0; } 60% { opacity: 1; } 65.71% { opacity: 1; } 69.29% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes nmm-trail-soft { 0%, 59.29% { opacity: 0; } 60% { opacity: .35; } 65.71% { opacity: .35; } 68.57% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes nmm-beam { 0%, 65.71% { opacity: 0; } 66.43% { opacity: .9; } 81.43% { opacity: .8; } 95.71% { opacity: 0; } 100% { opacity: 0; } }
+  /* flashes: at ignition, and when the star stops on the dot */
+  @keyframes nmm-hot {
+    0%, 51.43% { opacity: 0; } 53.57% { opacity: .95; } 58.57% { opacity: 0; }
+    85.71% { opacity: 0; } 87.86% { opacity: .9; } 94.29% { opacity: 0; } 100% { opacity: 0; }
+  }
+  @keyframes nmm-flare {
+    0%, 85.71% { opacity: 0; transform: scale(1); }
+    87.14% { opacity: .9; transform: scale(1.1); }
+    97.14% { opacity: 0; transform: scale(3.6); }
+    100% { opacity: 0; transform: scale(3.6); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nmm.nmm-armed .nmm-still { display: block; }
+    .nmm.nmm-armed .nmm-birth { display: none; }
+    .nmm-birth * { animation: none !important; }
+  }
+</style>
+
+<script>
+  // Arm every Nova mark on the page, then play each one's birth once, the
+  // first time it scrolls into view. CSS animations and the SMIL clocks start
+  // together, so the star, its trail and the N stay in step.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const marks = document.querySelectorAll<HTMLElement>('.nmm[data-nmm]:not(.nmm-armed)');
+
+  const play = (mark: HTMLElement) => {
+    // the last frame equals the still mark; hand over to it when the birth ends
+    // (the drafted N is one dashed path, the still N three strokes: same shape,
+    // a few anti-aliased edge pixels differ, so the still mark is the true rest)
+    mark.querySelector('.nm-flare')?.addEventListener('animationend', () => {
+      mark.classList.remove('nmm-armed', 'nmm-play');
+    }, { once: true });
+    mark.classList.add('nmm-play');
+    mark.querySelectorAll('animate, animateMotion').forEach((a) => {
+      try { (a as SVGAnimationElement).beginElement(); } catch { /* very old engines */ }
+    });
+  };
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        play(e.target as HTMLElement);
+      }
+    }, { threshold: 0.5 });
+    marks.forEach((mark) => {
+      mark.classList.add('nmm-armed');
+      io.observe(mark);
+    });
+  }
+</script>

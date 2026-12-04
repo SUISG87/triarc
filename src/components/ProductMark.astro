@@ -6,84 +6,36 @@
  *   nova   «N mit Stern»   shiftsync  src/lib/novaMark.js (static mark)
  *   vesta  «Runder Tempel» barsafe    src/components/brand/VestaMark.jsx (static, stroke 3)
  *   ceres  «C mit Ähre»    Ceres      src/lib/ceresMark.ts (full variant, ember gradient)
- *   aurora gradient wordmark barflow   components/AuroraCoreLogo.tsx (Aurora has no glyph mark)
+ *   aurora gradient wordmark barflow   components/AuroraCoreLogo.tsx (no glyph mark, no motion in-app)
+ *
+ * Nova / Vesta / Ceres play the app's own motion (birth from the Triarc mark,
+ * then idle) via *MarkMotion.astro — still mark under reduced motion / no JS.
  *
  * If a product's logo changes in its repo, update it here too.
  */
+import NovaMarkMotion from './NovaMarkMotion.astro';
+import VestaMarkMotion from './VestaMarkMotion.astro';
+import CeresMarkMotion from './CeresMarkMotion.astro';
 interface Props { product: 'aurora' | 'nova' | 'vesta' | 'ceres'; size?: number; }
 const { product, size = 76 } = Astro.props;
-const uid = `pm-${product}-${Math.random().toString(36).slice(2, 8)}`;
 const labels = { aurora: 'Aurora logo', nova: 'Nova logo', vesta: 'Vesta logo', ceres: 'Ceres logo' };
 ---
 {product === 'aurora' ? (
   <div class="pmark pmark-aurora" style={`--pm-size:${size}px`} role="img" aria-label={labels.aurora}>
     <span aria-hidden="true">Aurora</span>
   </div>
+) : product === 'nova' ? (
+  <div class="pmark"><NovaMarkMotion size={size} /></div>
+) : product === 'vesta' ? (
+  <div class="pmark"><VestaMarkMotion size={size} /></div>
 ) : (
-  <div class:list={['pmark', `pmark-${product}`]} style={`width:${size}px;height:${size}px`}>
-    <svg viewBox="0 0 100 100" width={size} height={size} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={labels[product]}>
-      {product === 'nova' && (
-        <>
-          <defs>
-            <linearGradient id={uid} gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="30">
-              <stop offset="0.25" style="stop-color:var(--ink)" />
-              <stop offset="1" style="stop-color:var(--nova-bright)" />
-            </linearGradient>
-          </defs>
-          <g fill="none" stroke={`url(#${uid})`} stroke-width="16" stroke-linecap="round">
-            <path d="M26 74 L26 30" />
-            <path d="M26 30 L74 74" />
-            <path d="M74 74 L74 48" />
-          </g>
-          <circle cx="74" cy="22" r="9" style="fill:var(--nova-dot)" />
-        </>
-      )}
-      {product === 'vesta' && (
-        <>
-          <path d="M58 12.9 A38 38 0 1 1 42 12.9" fill="none" style="stroke:var(--gold)" stroke-width="3" stroke-linecap="round" />
-          <path d="M50 36 C57 45 61 51 61 57 A11 11 0 0 1 39 57 C39 51 43 45 50 36 Z" fill="none" style="stroke:var(--vesta-flame)" stroke-width="3" stroke-linejoin="round" />
-          <polygon points="50,8.8 53.2,12 50,15.2 46.8,12" style="fill:var(--gold)" />
-        </>
-      )}
-      {product === 'ceres' && (
-        <>
-          <defs>
-            <linearGradient id={uid} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
-              <stop offset="0" stop-color="#B45309" />
-              <stop offset="0.38" stop-color="#E0772F" />
-              <stop offset="0.7" stop-color="#F2A35E" />
-              <stop offset="1" stop-color="#FBD9A5" />
-            </linearGradient>
-          </defs>
-          <g fill="none" stroke={`url(#${uid})`} stroke-width="7">
-            <path d="M74.43 79.11 A38 38 0 0 1 25.57 79.11" />
-            <path d="M20.89 74.43 A38 38 0 0 1 20.89 25.57" />
-            <path d="M25.57 20.89 A38 38 0 0 1 74.43 20.89" />
-          </g>
-          <path d="M50 76 L50 46" stroke={`url(#${uid})`} stroke-width="3.5" stroke-linecap="round" />
-          <g fill={`url(#${uid})`}>
-            <polygon points="44,55.5 47.2,62 44,68.5 40.8,62" transform="rotate(-35 44 62)" />
-            <polygon points="56,55.5 59.2,62 56,68.5 52.8,62" transform="rotate(35 56 62)" />
-            <polygon points="44,44.5 47.2,51 44,57.5 40.8,51" transform="rotate(-35 44 51)" />
-            <polygon points="56,44.5 59.2,51 56,57.5 52.8,51" transform="rotate(35 56 51)" />
-            <polygon points="44,33.5 47.2,40 44,46.5 40.8,40" transform="rotate(-35 44 40)" />
-            <polygon points="56,33.5 59.2,40 56,46.5 52.8,40" transform="rotate(35 56 40)" />
-          </g>
-          <polygon points="50,19.5 54,27 50,34.5 46,27" fill="#FBD9A5" />
-        </>
-      )}
-    </svg>
-  </div>
+  <div class="pmark"><CeresMarkMotion size={size} /></div>
+
 )}
 
 <style>
   .pmark { display: block; }
   .pmark svg { display: block; overflow: visible; }
-  /* app tokens (light / dark): Nova cyan-bright + dot, Vesta flame (paper #7A4024 / night #D4875B) */
-  .pmark-nova { --nova-bright: #0891B2; --nova-dot: #0E8AA8; }
-  .pmark-vesta { --vesta-flame: #7A4024; }
-  :global(:root[data-theme="dark"]) .pmark-nova { --nova-bright: #67E8F9; --nova-dot: #22D3EE; }
-  :global(:root[data-theme="dark"]) .pmark-vesta { --vesta-flame: #D4875B; }
 
   /* Aurora: the app's CSS-only wordmark — bold uppercase, navy → supernova gradient */
   .pmark-aurora { height: var(--pm-size); display: flex; align-items: center; }
