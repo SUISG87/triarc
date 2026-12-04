@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Mark from '../../components/Mark.astro';
+import ProductMark from '../../components/ProductMark.astro';
 import '../../styles/detail.css';
 const mailto = "mailto:contact@triarc.ch?subject=Aurora%20%E2%80%93%20Enquiry&body=Business%3A%0ALocations%3A%0ACurrent%20system%3A%0A";
 ---
@@ -14,7 +14,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Aurora%20%E2%80%93%20Enquiry&bo
   <main id="main" class="detail" style="--accent: var(--aurora); --accent-wash: color-mix(in srgb, var(--aurora) 6%, transparent);">
     <section class="instrument-hero">
       <div>
-        <Mark size={76} />
+        <ProductMark product="aurora" size={76} />
         <p class="d-eyebrow"><span class="roman">I</span>Point of sale &amp; revenue control</p>
         <h1 class="d-h1">Aurora<span class="stop">.</span></h1>
       </div>
