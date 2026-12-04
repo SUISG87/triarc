@@ -1,0 +1,417 @@
+---
+/**
+ * «Ceres aus triarc» — the Ceres mark born from the triarc ring.
+ * Plain-Astro port of Ceres' CeresMarkAnimated (full variant, ember gradient),
+ * 1:1 in geometry, timings and easings. Every value lib/ceresMark.ts computes
+ * is inlined below as a literal.
+ *
+ *  0–1.4 s   triarc ring draws itself (thin gold, three gaps) + diamond lands
+ *  2–3.5 s   ring turns once like a globe
+ *  3.6–4.9 s the three gaps glow gold, then ignite to ember
+ *  4.4–5.3 s the embers fly to the centre; ring morphs into the bold C,
+ *            gold handing over to the ember gradient
+ *  5.2–6.4 s a star lights up in the middle
+ *  6.4–7.9 s the star sinks into the earth as a seed
+ *  7.5–9.4 s the ear grows, grain pair by grain pair
+ *  9.3–10 s  the top grain appears and glows — then idles (halo pulse)
+ *
+ * Plays once per page load, when the mark first scrolls into view. The base
+ * styles are the finished mark, so reduced motion (and no JS) shows it directly.
+ * Triarc gold = the site token var(--gold); ember accent = Ceres #e0772f.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 76 } = Astro.props;
+
+const uid = Math.random().toString(36).slice(2, 9);
+const reveal = `cmm-reveal-${uid}`;
+const goldGlow = `cmm-gold-${uid}`;
+const emberGlow = `cmm-ember-${uid}`;
+const gradRing = `cmm-grad-ring-${uid}`;
+const gradEar = `cmm-grad-ear-${uid}`;
+
+const ACCENT = '#e0772f';
+const STAR = 'M50 37 L52.2 47.8 L63 50 L52.2 52.2 L50 63 L47.8 52.2 L37 50 L47.8 47.8 Z';
+const EMBER = [
+  { offset: 0, color: '#B45309' },
+  { offset: 0.38, color: '#E0772F' },
+  { offset: 0.7, color: '#F2A35E' },
+  { offset: 1, color: '#FBD9A5' },
+];
+// grainPair('full', y) for y = 62, 51, 40 — bottom first, the order they grow in
+const PAIRS = [
+  [
+    { points: '44,55.5 47.2,62 44,68.5 40.8,62', transform: 'rotate(-35 44 62)' },
+    { points: '56,55.5 59.2,62 56,68.5 52.8,62', transform: 'rotate(35 56 62)' },
+  ],
+  [
+    { points: '44,44.5 47.2,51 44,57.5 40.8,51', transform: 'rotate(-35 44 51)' },
+    { points: '56,44.5 59.2,51 56,57.5 52.8,51', transform: 'rotate(35 56 51)' },
+  ],
+  [
+    { points: '44,33.5 47.2,40 44,46.5 40.8,40', transform: 'rotate(-35 44 40)' },
+    { points: '56,33.5 59.2,40 56,46.5 52.8,40', transform: 'rotate(35 56 40)' },
+  ],
+];
+// flyVectors(): the triarc gaps at 115°, 235°, 355° on r = 38, and the way to the centre
+const FLY = [
+  { x: 33.94, y: 84.44, dx: 16.06, dy: -34.44 },
+  { x: 28.2, y: 18.87, dx: 21.8, dy: 31.13 },
+  { x: 87.86, y: 46.69, dx: -37.86, dy: 3.31 },
+];
+---
+<div class="cmm" style={`width:${size}px;height:${size}px`} role="img" aria-label="Ceres logo">
+  <svg class="layer ring-layer" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <mask id={reveal}>
+        <circle class="reveal" cx="50" cy="50" r="38" pathLength="360" fill="none" stroke="#fff" stroke-width="12" />
+      </mask>
+      <linearGradient id={gradRing} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+        {EMBER.map((s) => <stop offset={s.offset} stop-color={s.color} />)}
+      </linearGradient>
+    </defs>
+    <!-- the thin gold triarc ring hands over to the gradient C while it morphs -->
+    <g mask={`url(#${reveal})`}>
+      <circle class="ring ring-gold" cx="50" cy="50" r="38" pathLength="360" />
+      <circle class="ring ring-final" cx="50" cy="50" r="38" pathLength="360" style={`stroke:url(#${gradRing})`} />
+    </g>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id={goldGlow}>
+        <stop offset="0" style="stop-color:var(--gold);stop-opacity:.9" />
+        <stop offset="1" style="stop-color:var(--gold);stop-opacity:0" />
+      </radialGradient>
+      <radialGradient id={emberGlow}>
+        <stop offset="0" style={`stop-color:${ACCENT};stop-opacity:.95`} />
+        <stop offset="1" style={`stop-color:${ACCENT};stop-opacity:0`} />
+      </radialGradient>
+      <linearGradient id={gradEar} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+        {EMBER.map((s) => <stop offset={s.offset} stop-color={s.color} />)}
+      </linearGradient>
+    </defs>
+
+    <circle class="halo" cx="50" cy="28" r="11" fill={`url(#${emberGlow})`} />
+    <path class="ground" d="M36 79.5 L64 79.5" style="stroke:var(--gold)" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- the ear -->
+    <path class="stalk" d="M50 76 L50 46" style={`stroke:url(#${gradEar})`} stroke-width="3.5" stroke-linecap="round" />
+    {PAIRS.map((pair, i) => (
+      <g class="grain" style={`animation-delay:${i * 0.4}s;fill:url(#${gradEar})`}>
+        {pair.map((g) => <polygon points={g.points} transform={g.transform} />)}
+      </g>
+    ))}
+    <polygon class="top" points="50,19.5 54,27 50,34.5 46,27" style="fill:#FBD9A5" />
+
+    <!-- the three lights from triarc's gaps -->
+    {FLY.map((f) => (
+      <g class="fly" style={`--dx:${f.dx}px;--dy:${f.dy}px`}>
+        <g class="lit-gold">
+          <circle cx={f.x} cy={f.y} r="5" fill={`url(#${goldGlow})`} />
+          <circle cx={f.x} cy={f.y} r="1.6" style="fill:var(--gold)" />
+        </g>
+        <g class="lit-ember">
+          <circle cx={f.x} cy={f.y} r="5.5" fill={`url(#${emberGlow})`} />
+          <circle cx={f.x} cy={f.y} r="1.8" style={`fill:${ACCENT}`} />
+        </g>
+      </g>
+    ))}
+
+    <!-- triarc's diamond → star → seed -->
+    <g class="seed">
+      <circle class="glow" cx="50" cy="50" r="16" fill={`url(#${emberGlow})`} />
+      <path class="star" d={STAR} style={`fill:${ACCENT}`} />
+      <polygon class="diamond-gold" points="50,45 55,50 50,55 45,50" style="fill:var(--gold)" />
+      <polygon class="diamond-ember" points="50,45 55,50 50,55 45,50" style={`fill:${ACCENT}`} />
+    </g>
+  </svg>
+</div>
+<script is:inline>
+  // Arm this instance (frame 0, paused) and play it once, the first time it
+  // scrolls into view. Without JS or with reduced motion: the finished mark.
+  (function (el) {
+    if (!el || !window.matchMedia || !('IntersectionObserver' in window)) return;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    el.classList.add('cmm-armed');
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          el.classList.add('cmm-play');
+          io.disconnect();
+          return;
+        }
+      }
+    }, { threshold: 0.35 });
+    io.observe(el);
+  })(document.currentScript && document.currentScript.previousElementSibling);
+</script>
+
+<style>
+  .cmm {
+    position: relative;
+    perspective: 420px;
+    flex: none;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* ── final state (= static CeresMark, full variant) ─────────── */
+  .ring {
+    fill: none;
+    stroke-width: 7px;
+    stroke-dasharray: 80 10 80 10 80 100;
+    stroke-dashoffset: -50;
+  }
+  .ring-gold {
+    stroke: var(--gold);
+    opacity: 0;
+  }
+  .reveal {
+    stroke-dasharray: 360 360;
+    stroke-dashoffset: 0;
+  }
+  .ring-layer {
+    transform-origin: 50% 50%;
+  }
+  .seed {
+    transform-box: view-box;
+    transform-origin: 50px 50px;
+    opacity: 0;
+  }
+  .star {
+    transform-box: view-box;
+    transform-origin: 50px 50px;
+  }
+  .fly,
+  .ground {
+    opacity: 0;
+  }
+  .stalk {
+    stroke-dasharray: 30 30;
+    stroke-dashoffset: 0;
+  }
+  .grain,
+  .top {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .halo {
+    opacity: 0.55;
+  }
+
+  /* ── the birth: armed by the script (frame 0, paused), runs on .cmm-play ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .cmm.cmm-armed * {
+      animation-duration: 10s;
+      animation-fill-mode: both;
+      animation-iteration-count: 1;
+      animation-play-state: paused;
+    }
+    .cmm.cmm-armed.cmm-play * {
+      animation-play-state: running;
+    }
+    .cmm-armed .reveal {
+      animation-name: cmm-reveal;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .cmm-armed .ring {
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .cmm-armed .ring-gold {
+      animation-name: cmm-ring, cmm-ring-gold;
+    }
+    .cmm-armed .ring-final {
+      animation-name: cmm-ring, cmm-ring-final;
+    }
+    .cmm-armed .ring-layer {
+      animation-name: cmm-turn;
+    }
+    .cmm-armed .seed {
+      animation-name: cmm-seed;
+    }
+    .cmm-armed .diamond-gold {
+      animation-name: cmm-diamond-gold;
+    }
+    .cmm-armed .diamond-ember {
+      animation-name: cmm-diamond-ember;
+    }
+    .cmm-armed .star {
+      animation-name: cmm-star;
+    }
+    .cmm-armed .glow {
+      animation-name: cmm-glow;
+    }
+    .cmm-armed .fly {
+      animation-name: cmm-fly;
+    }
+    .cmm-armed .lit-gold {
+      animation-name: cmm-lit-gold;
+    }
+    .cmm-armed .lit-ember {
+      animation-name: cmm-lit-ember;
+    }
+    .cmm-armed .ground {
+      animation-name: cmm-ground;
+    }
+    .cmm-armed .stalk {
+      animation-name: cmm-stalk;
+      animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+    }
+    .cmm-armed .grain {
+      animation-name: cmm-grain;
+      animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+    .cmm-armed .top {
+      animation-name: cmm-top;
+      animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+    /* = `haloIn 10s both, haloPulse 4s ease-in-out 10s infinite alternate` */
+    .cmm.cmm-armed .halo {
+      animation-name: cmm-halo-in, cmm-halo-pulse;
+      animation-duration: 10s, 4s;
+      animation-timing-function: ease, ease-in-out;
+      animation-delay: 0s, 10s;
+      animation-iteration-count: 1, infinite;
+      animation-direction: normal, alternate;
+      animation-fill-mode: both, none;
+    }
+  }
+
+  @keyframes cmm-reveal {
+    0% { stroke-dashoffset: 360; }
+    14% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes cmm-ring {
+    0%,
+    42% {
+      stroke-width: 2.2px;
+      stroke-dasharray: 110 10 110 10 110 10;
+      stroke-dashoffset: 0;
+    }
+    56%,
+    100% {
+      stroke-width: 7px;
+      stroke-dasharray: 80 10 80 10 80 100;
+      stroke-dashoffset: -50;
+    }
+  }
+  @keyframes cmm-ring-gold {
+    0%,
+    42% { opacity: 1; }
+    56%,
+    100% { opacity: 0; }
+  }
+  @keyframes cmm-ring-final {
+    0%,
+    42% { opacity: 0; }
+    56%,
+    100% { opacity: 1; }
+  }
+  @keyframes cmm-turn {
+    0% { transform: rotateY(0); }
+    20% { transform: rotateY(0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+    35%,
+    100% { transform: rotateY(360deg); }
+  }
+  @keyframes cmm-seed {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    53% { opacity: 1; transform: translate(0, 0) scale(1); }
+    58% { opacity: 1; transform: translate(0, 0) scale(1.35); }
+    64% { opacity: 1; transform: translate(0, 0) scale(1.15); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+    74% { opacity: 1; transform: translate(0, 27px) scale(0.6); }
+    79%,
+    100% { opacity: 0; transform: translate(0, 29px) scale(0.4); }
+  }
+  @keyframes cmm-diamond-gold {
+    0%,
+    13% { opacity: 0; }
+    20%,
+    50% { opacity: 1; }
+    54%,
+    100% { opacity: 0; }
+  }
+  @keyframes cmm-diamond-ember {
+    0%,
+    50% { opacity: 0; }
+    54%,
+    100% { opacity: 1; }
+  }
+  @keyframes cmm-star {
+    0%,
+    52% { opacity: 0; transform: scale(0.2); }
+    58% { opacity: 1; transform: scale(1.2); }
+    64% { opacity: 0.9; transform: scale(1); }
+    70%,
+    100% { opacity: 0; transform: scale(0.4); }
+  }
+  @keyframes cmm-glow {
+    0%,
+    51% { opacity: 0; }
+    58% { opacity: 1; }
+    66% { opacity: 0.6; }
+    76%,
+    100% { opacity: 0; }
+  }
+  @keyframes cmm-fly {
+    0%,
+    36% { opacity: 0; transform: translate(0, 0); }
+    40% { opacity: 1; transform: translate(0, 0); }
+    44% { opacity: 1; transform: translate(0, 0); animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1); }
+    53% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+    56%,
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  }
+  @keyframes cmm-lit-gold {
+    0%,
+    43% { opacity: 1; }
+    49%,
+    100% { opacity: 0; }
+  }
+  @keyframes cmm-lit-ember {
+    0%,
+    43% { opacity: 0; }
+    49%,
+    100% { opacity: 1; }
+  }
+  @keyframes cmm-ground {
+    0%,
+    60% { opacity: 0; }
+    67%,
+    92% { opacity: 0.75; }
+    100% { opacity: 0; }
+  }
+  @keyframes cmm-stalk {
+    0%,
+    75% { stroke-dashoffset: 30; }
+    88%,
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes cmm-grain {
+    0%,
+    80% { opacity: 0; transform: scale(0); }
+    86%,
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes cmm-top {
+    0%,
+    93% { opacity: 0; transform: translateY(5px) scale(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes cmm-halo-in {
+    0%,
+    94% { opacity: 0; }
+    100% { opacity: 0.95; }
+  }
+  @keyframes cmm-halo-pulse {
+    from { opacity: 0.95; }
+    to { opacity: 0.35; }
+  }
+</style>

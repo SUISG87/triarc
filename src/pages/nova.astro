@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Mark from '../components/Mark.astro';
+import ProductMark from '../components/ProductMark.astro';
 import '../styles/detail.css';
 const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AStandorte%3A%0AHeutiges%20System%3A%0A";
 ---
@@ -14,7 +14,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
   <main id="main" class="detail" style="--accent: var(--nova); --accent-wash: color-mix(in srgb, var(--nova) 10%, transparent);">
     <section class="instrument-hero">
       <div>
-        <Mark size={76} />
+        <ProductMark product="nova" size={76} />
         <p class="d-eyebrow"><span class="roman">II</span>Dienstplanung</p>
         <h1 class="d-h1">Nova<span class="stop">.</span></h1>
       </div>

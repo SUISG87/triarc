@@ -2,18 +2,19 @@
 import { RECRUITING_LIVE, soonLabel } from '../data/flags';
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
+import ProductMark from '../components/ProductMark.astro';
 import '../styles/detail.css';
 const mailto = "mailto:contact@triarc.ch?subject=Software%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AStandorte%3A%0AHeutiges%20System%3A%0A";
 const atelierMail = "mailto:contact@triarc.ch?subject=Atelier%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AWas%20fehlt%20heute%3A%0A";
 
 const instruments = [
-  { accent: 'var(--aurora)', roman: 'I', href: '/aurora', name: 'Aurora', eyebrow: 'Kasse & Umsatz', role: 'Vom Bon bis zum Deckungsbeitrag.', status: 'Pilotphase',
+  { accent: 'var(--aurora)', roman: 'I', product: 'aurora', href: '/aurora', name: 'Aurora', eyebrow: 'Kasse & Umsatz', role: 'Vom Bon bis zum Deckungsbeitrag.', status: 'Pilotphase',
     body: 'Bestellen, kassieren, abschliessen. Aurora führt Tische, rechnet Schichten ab und schliesst die Kasse — ruhig, ob das Lokal leer ist oder voll. Dazu Einkauf, Inventur und die Zahlen, die am Monatsende zählen.' },
-  { accent: 'var(--nova)', roman: 'II', href: '/nova', name: 'Nova', eyebrow: 'Dienstplanung', role: 'Der Plan, der die Woche übersteht.', status: 'Live',
+  { accent: 'var(--nova)', roman: 'II', product: 'nova', href: '/nova', name: 'Nova', eyebrow: 'Dienstplanung', role: 'Der Plan, der die Woche übersteht.', status: 'Live',
     body: 'Schichten, Bewerbungen und das tägliche Organisieren eines Gastro-Teams. Konflikte zeigen sich, bevor sie zubeissen; der Plan hält. Für alle, die nie Dienstplaner werden wollten.' },
-  { accent: 'var(--vesta)', roman: 'III', href: '/vesta', name: 'Vesta', eyebrow: 'Hygiene & HACCP', role: 'HACCP-Doku, die nicht gegen Sie arbeitet.', status: 'Live',
+  { accent: 'var(--vesta)', roman: 'III', product: 'vesta', href: '/vesta', name: 'Vesta', eyebrow: 'Hygiene & HACCP', role: 'HACCP-Doku, die nicht gegen Sie arbeitet.', status: 'Live',
     body: 'Temperaturen, Reinigungskontrollen, Wareneingänge — ein ruhiger Fluss. Jeden Tag prüfungsbereit, nicht erst am Abend vor der Kontrolle. Der Nachweis entsteht dort, wo gearbeitet wird.' },
-  { accent: 'var(--ceres)', roman: 'IV', href: '/ceres', name: 'Ceres', eyebrow: 'Menü & Einkauf', role: 'Die Rechnung vom Plan zur Bestellung.', status: 'Frühe Phase',
+  { accent: 'var(--ceres)', roman: 'IV', product: 'ceres', href: '/ceres', name: 'Ceres', eyebrow: 'Menü & Einkauf', role: 'Die Rechnung vom Plan zur Bestellung.', status: 'Frühe Phase',
     body: 'Menüs, Rezepte und die Mathematik dazwischen. Pax eintragen — Ceres skaliert jedes Gericht und rechnet die Bestellung pro Lieferant. Nichts zu viel vorbereitet, nichts zu viel bestellt.' },
   // The Atelier stands in the same row as the four, but keeps the house gold
   // and a plus instead of a numeral: it is made to order, not a fifth product.
@@ -73,6 +74,7 @@ const instruments = [
         {instruments.map((inst) => (
           <article class="inst" style={`--accent:${inst.accent}`}>
             <div class="accent-rule" aria-hidden="true"></div>
+            {inst.product ? <ProductMark product={inst.product} size={44} /> : <Mark size={44} />}
             <p class="eyebrow"><span class="roman">{inst.roman}</span>{inst.eyebrow}</p>
             <h3 class="name"><a href={inst.href}><span translate="no">{inst.name}</span><span class="stop">.</span></a></h3>
             <p class="inst-role">{inst.role}</p>

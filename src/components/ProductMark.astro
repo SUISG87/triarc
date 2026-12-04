@@ -1,0 +1,52 @@
+---
+/**
+ * ProductMark — each instrument's ORIGINAL logo, copied 1:1 from its own repo
+ * (geometry + colours), so the site shows what the app shows:
+ *
+ *   nova   «N mit Stern»   shiftsync  src/lib/novaMark.js (static mark)
+ *   vesta  «Runder Tempel» barsafe    src/components/brand/VestaMark.jsx (static, stroke 3)
+ *   ceres  «C mit Ähre»    Ceres      src/lib/ceresMark.ts (full variant, ember gradient)
+ *   aurora gradient wordmark barflow   components/AuroraCoreLogo.tsx (no glyph mark, no motion in-app)
+ *
+ * Nova / Vesta / Ceres play the app's own motion (birth from the Triarc mark,
+ * then idle) via *MarkMotion.astro — still mark under reduced motion / no JS.
+ *
+ * If a product's logo changes in its repo, update it here too.
+ */
+import NovaMarkMotion from './NovaMarkMotion.astro';
+import VestaMarkMotion from './VestaMarkMotion.astro';
+import CeresMarkMotion from './CeresMarkMotion.astro';
+interface Props { product: 'aurora' | 'nova' | 'vesta' | 'ceres'; size?: number; }
+const { product, size = 76 } = Astro.props;
+const labels = { aurora: 'Aurora logo', nova: 'Nova logo', vesta: 'Vesta logo', ceres: 'Ceres logo' };
+---
+{product === 'aurora' ? (
+  <div class="pmark pmark-aurora" style={`--pm-size:${size}px`} role="img" aria-label={labels.aurora}>
+    <span aria-hidden="true">Aurora</span>
+  </div>
+) : product === 'nova' ? (
+  <div class="pmark"><NovaMarkMotion size={size} /></div>
+) : product === 'vesta' ? (
+  <div class="pmark"><VestaMarkMotion size={size} /></div>
+) : (
+  <div class="pmark"><CeresMarkMotion size={size} /></div>
+
+)}
+
+<style>
+  .pmark { display: block; }
+  .pmark svg { display: block; overflow: visible; }
+
+  /* Aurora: the app's CSS-only wordmark — bold uppercase, navy → supernova gradient */
+  .pmark-aurora { height: var(--pm-size); display: flex; align-items: center; }
+  .pmark-aurora span {
+    font-family: var(--sans, Inter, system-ui, sans-serif);
+    font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1;
+    font-size: calc(var(--pm-size) * 0.46);
+    padding-right: 0.15em;
+    background: linear-gradient(135deg, #1e3a8a 0%, #5b2680 35%, #7B2CBF 70%, #9333EA 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 0 24px rgba(123,44,191,0.30)) drop-shadow(0 0 60px rgba(30,58,138,0.18));
+  }
+</style>
