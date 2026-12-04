@@ -10,7 +10,7 @@ const instruments = [
     body: 'Bestellen, kassieren, abschliessen. Aurora führt Tische, rechnet Schichten ab und schliesst die Kasse — ruhig, ob das Lokal leer ist oder voll. Dazu Einkauf, Inventur und die Zahlen, die am Monatsende zählen.' },
   { accent: 'var(--nova)', roman: 'II', href: '/nova', name: 'Nova', eyebrow: 'Dienstplanung', role: 'Der Plan, der die Woche übersteht.', status: 'Live',
     body: 'Schichten, Bewerbungen und das tägliche Organisieren eines Gastro-Teams. Konflikte zeigen sich, bevor sie zubeissen; der Plan hält. Für alle, die nie Dienstplaner werden wollten.' },
-  { accent: 'var(--zenith)', roman: 'III', href: '/zenith', name: 'Zenith', eyebrow: 'Hygiene & HACCP', role: 'HACCP-Doku, die nicht gegen Sie arbeitet.', status: 'Live',
+  { accent: 'var(--vesta)', roman: 'III', href: '/vesta', name: 'Vesta', eyebrow: 'Hygiene & HACCP', role: 'HACCP-Doku, die nicht gegen Sie arbeitet.', status: 'Live',
     body: 'Temperaturen, Reinigungskontrollen, Wareneingänge — ein ruhiger Fluss. Jeden Tag prüfungsbereit, nicht erst am Abend vor der Kontrolle. Der Nachweis entsteht dort, wo gearbeitet wird.' },
   { accent: 'var(--ceres)', roman: 'IV', href: '/ceres', name: 'Ceres', eyebrow: 'Menü & Einkauf', role: 'Die Rechnung vom Plan zur Bestellung.', status: 'Frühe Phase',
     body: 'Menüs, Rezepte und die Mathematik dazwischen. Pax eintragen — Ceres skaliert jedes Gericht und rechnet die Bestellung pro Lieferant. Nichts zu viel vorbereitet, nichts zu viel bestellt.' },
@@ -106,8 +106,8 @@ const instruments = [
       <p class="body" style="max-width:44rem">Die Instrumente teilen eine Designsprache und sind so gebaut, dass sie ineinandergreifen — Daten einmal erfassen, mehrfach nutzen. Schritt für Schritt verbinden sie sich zu einer durchgängigen Betriebsschicht. Was heute schon verbunden ist und was noch kommt, sagen wir offen:</p>
       <div class="wiring" style="margin-top:24px">
         <div class="wire"><span class="pair"><b>Aurora</b> → Nova</span><span class="desc">Gearbeitete Stunden und Trinkgeld fliessen aus der Kasse in die Lohnvorbereitung.</span><span class="tag">Geplant</span></div>
-        <div class="wire"><span class="pair"><b>Zenith</b> → Nova</span><span class="desc">Erledigte Aufgaben belegen Anwesenheit und stützen die Schichtplanung.</span><span class="tag">Geplant</span></div>
-        <div class="wire"><span class="pair">Ceres → <b>Zenith</b></span><span class="desc">Bestellungen und Lieferantenkatalog wachsen mit der Beschaffung zusammen.</span><span class="tag">Geplant</span></div>
+        <div class="wire"><span class="pair"><b>Vesta</b> → Nova</span><span class="desc">Erledigte Aufgaben belegen Anwesenheit und stützen die Schichtplanung.</span><span class="tag">Geplant</span></div>
+        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Bestellungen und Lieferantenkatalog wachsen mit der Beschaffung zusammen.</span><span class="tag">Geplant</span></div>
         <div class="wire"><span class="pair">Alle vier</span><span class="desc">Gemeinsame Designsprache und ein Login-Gedanke über alle Instrumente hinweg.</span><span class="tag">Architektur</span></div>
       </div>
     </section>
@@ -143,7 +143,7 @@ const instruments = [
 </Base>
 
 <style>
-  /* the service names are longer words than Aurora/Nova/Zenith/Ceres,
+  /* the service names are longer words than Aurora/Nova/Vesta/Ceres,
      so the display size steps down to keep them inside the column */
   .d-h1 { font-size: clamp(40px, 5.8vw, 74px); }
 

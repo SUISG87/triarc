@@ -20,7 +20,7 @@ const {
 // which stay live for the Swiss disclosure obligation.
 // To take the site dark again: set MAINTENANCE to true, comment out the
 // sitemap integration in astro.config.mjs and set robots.txt to Disallow: /.
-const MAINTENANCE = true;
+const MAINTENANCE = false;
 const LEGAL = ['/impressum', '/datenschutz', '/en/impressum', '/en/datenschutz'];
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const holding = MAINTENANCE && !LEGAL.includes(path);

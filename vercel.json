@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/zenith", "destination": "/vesta", "permanent": true },
+    { "source": "/zenith/", "destination": "/vesta", "permanent": true },
+    { "source": "/en/zenith", "destination": "/en/vesta", "permanent": true },
+    { "source": "/en/zenith/", "destination": "/en/vesta", "permanent": true }
+  ]
+}
