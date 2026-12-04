@@ -76,6 +76,8 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
           <li>Inspektionen mit Befund &amp; Massnahme</li>
           <li>Wareneingang mit Temperatur &amp; Annahme</li>
           <li>Personalschulungen</li>
+          <li>Offene Aufgaben mit Begründung aus dem Tagesschluss</li>
+          <li>Geräte ausser Betrieb &amp; nicht benutzte Tage</li>
           <li>Betriebsferien &amp; Schliessungen</li>
         </ul>
       </div>
@@ -94,13 +96,17 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
         <div class="cap"><span class="num">05</span><h3>Personalschulungen</h3><p>Dokumentierte Hygieneschulungen mit Bestätigung pro Person — der Schulungsnachweis schreibt sich mit.</p></div>
         <div class="cap"><span class="num">06</span><h3>Fritteusen-Kontrolle</h3><p>Tägliche Öl-Qualitätskontrolle je Fritteuse — gemessener TPM-Wert gegen den Grenzwert, Öltemperatur und Wechsel oder Filtern dokumentiert, mit automatischer Pass/Fail-Bewertung wie bei einer Temperaturmessung.</p></div>
         <div class="cap"><span class="num">07</span><h3>Lücken- &amp; Widerspruchs-Prüfung</h3><p>Vesta sucht aktiv nach Lücken: Tage mit Pflicht, aber ohne Eintrag werden gemeldet („War der Betrieb geschlossen?"), und Widersprüche — etwa Aufzeichnungen an einem als geschlossen markierten Tag — zur Klärung aufgezeigt. So ist der Nachweis wirklich lückenlos.</p></div>
-        <div class="cap"><span class="num">08</span><h3>Chemikalien-Register</h3><p>Register aller Reinigungs- und Desinfektionsmittel mit Dosierung, Sicherheitshinweisen (Sicherheitsdatenblatt) und Bezugsquelle — griffbereit für Schulung, Kontrolle und Nachbestellung.</p></div>
-        <div class="cap"><span class="num">09</span><h3>Maschinen &amp; Wartung</h3><p>Geräteregister mit Service-Historie je Maschine — wann zuletzt gewartet, von wem und wann wieder fällig, samt Kontakt der Servicefirma.</p></div>
-        <div class="cap"><span class="num">10</span><h3>Bestellungen</h3><p>Lieferanten- und Produktkatalog; Bestellungen werden pro Lieferant gruppiert und als fertige E-Mail im eigenen Mailprogramm geöffnet.</p></div>
-        <div class="cap"><span class="num">11</span><h3>Dokumente</h3><p>Zentrale Ablage für Hygiene-Konzept, Laboranalysen, Zertifikate, Reinigungspläne und Sicherheitsdatenblätter — von der Leitung hinterlegt, vom Team jederzeit abrufbar.</p></div>
-        <div class="cap"><span class="num">12</span><h3>Übersicht über alle Standorte</h3><p>Ein Blick zeigt, welcher Standort heute offene Punkte hat — nach Dringlichkeit sortiert, mit Verlauf über Wochen.</p></div>
-        <div class="cap"><span class="num">13</span><h3>Zugang per PIN</h3><p>Serverseitig geprüfter PIN-Login, getrennt für Leitung und Mitarbeitende. Kein geteiltes Passwort, keine Zettel an der Pinnwand.</p></div>
-        <div class="cap"><span class="num">14</span><h3>Automatische Temperaturmessung</h3><p>Optionale Funkfühler erfassen Temperaturen rund um die Uhr und melden Abweichungen selbständig — ganz ohne manuelles Ablesen.</p><span class="soon">In Entwicklung</span></div>
+        <div class="cap"><span class="num">08</span><h3>Tagesschluss mit Begründung</h3><p>Wer zuletzt ausstempelt, sieht alle offenen Aufgaben des Tages und begründet sie — die Gründe stehen im Protokoll und im Nachweis. Nichts bleibt stillschweigend liegen.</p></div>
+        <div class="cap"><span class="num">09</span><h3>Chemikalien-Register</h3><p>Register aller Reinigungs- und Desinfektionsmittel mit Dosierung, Sicherheitshinweisen (Sicherheitsdatenblatt) und Bezugsquelle — griffbereit für Schulung, Kontrolle und Nachbestellung.</p></div>
+        <div class="cap"><span class="num">10</span><h3>Maschinen &amp; Wartung</h3><p>Geräteregister mit Service-Historie je Maschine — wann zuletzt gewartet, von wem und wann wieder fällig, samt Kontakt der Servicefirma.</p></div>
+        <div class="cap"><span class="num">11</span><h3>Bestellungen</h3><p>Lieferanten- und Produktkatalog; Bestellungen werden pro Lieferant gruppiert und als fertige E-Mail im eigenen Mailprogramm geöffnet.</p></div>
+        <div class="cap"><span class="num">12</span><h3>Inventur</h3><p>Monatsinventur je Standort — zählen, abschliessen, Warenwert mit Vergleich zum Vormonat und Export als CSV.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Bruch</h3><p>Zerbrochenes Glas, Porzellan und Besteck erfassen — mit Menge und Wert in CHF, damit der Verlust sichtbar wird.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Dokumente</h3><p>Zentrale Ablage für Hygiene-Konzept, Laboranalysen, Zertifikate, Reinigungspläne und Sicherheitsdatenblätter — von der Leitung hinterlegt, vom Team jederzeit abrufbar.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Nachrichten &amp; Pinnwand</h3><p>Team-Pinnwand für alle; wichtige Hinweise lassen sich für einen Tag an einen oder alle Standorte anheften und erscheinen direkt über den Aufgaben.</p></div>
+        <div class="cap"><span class="num">16</span><h3>Übersicht über alle Standorte</h3><p>Alle Standorte auf einen Blick, dazu eine Liste „Jetzt zu tun“ nach Dringlichkeit — und pro Standort ein Monatsverlauf mit Temperatur- und Fritteusen-Kurven.</p></div>
+        <div class="cap"><span class="num">17</span><h3>Persönlicher Login</h3><p>Jede Person meldet sich mit eigener E-Mail und eigener PIN an, serverseitig geprüft. Leitungsfunktionen verlangen die persönliche PIN der Leitung. Keine geteilten Codes, jeder Eintrag trägt einen Namen.</p></div>
+        <div class="cap"><span class="num">18</span><h3>Automatische Temperaturmessung</h3><p>Optionale Funkfühler erfassen Temperaturen rund um die Uhr und melden Abweichungen selbständig — ganz ohne manuelles Ablesen.</p><span class="soon">In Entwicklung</span></div>
       </div>
     </section>
 
@@ -159,6 +165,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
         <span>Schweizer Datenschutz — Daten in CH/EU, revDSG- &amp; DSGVO-konform</span>
         <span>Kein Knebelvertrag, monatlich kündbar</span>
         <span>Ihre Daten jederzeit exportierbar — PDF-Nachweis &amp; vollständiger Datenexport</span>
+        <span>App auf Deutsch und Englisch</span>
         <span>Einrichtung begleiten wir persönlich</span>
       </div>
     </section>
