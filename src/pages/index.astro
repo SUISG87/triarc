@@ -1,4 +1,5 @@
 ---
+import { RECRUITING_LIVE } from '../data/flags';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 
@@ -41,7 +42,7 @@ const jsonld = {
           description: 'Kaderstellen und jede Position im Haus — Küche, Service, Front und Back Office, Housekeeping, Patisserie, Technik —, dazu kurzfristige Vertretungen.',
         },
       },
-    ],
+    ].filter((o) => RECRUITING_LIVE || !o.itemOffered.url.includes('/recruiting')),
   },
 };
 ---

@@ -1,4 +1,5 @@
 ---
+import { RECRUITING_LIVE, soonLabel } from '../../data/flags';
 import Base from '../../layouts/Base.astro';
 import Mark from '../../components/Mark.astro';
 import '../../styles/detail.css';
@@ -137,7 +138,7 @@ const instruments = [
 
     <nav class="instrument-nav" aria-label="Triarc services">
       <a href="/en/">← Overview</a>
-      <div class="links"><a href="/en/software" aria-current="page">Software</a><a href="/en/beratung">Consulting</a><a href="/en/recruiting">Recruiting</a></div>
+      <div class="links"><a href="/en/software" aria-current="page">Software</a><a href="/en/beratung">Consulting</a>{RECRUITING_LIVE ? <a href="/en/recruiting">Recruiting</a> : <span class="is-soon">Recruiting<span class="soon-tag">{soonLabel('en')}</span></span>}</div>
     </nav>
   </main>
 </Base>

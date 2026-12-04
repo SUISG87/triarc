@@ -1,4 +1,5 @@
 ---
+import { RECRUITING_LIVE } from '../../data/flags';
 import Base from '../../layouts/Base.astro';
 import Home from '../../components/Home.astro';
 
@@ -41,7 +42,7 @@ const jsonld = {
           description: 'Head-of roles and every position in the house — kitchen, service, front and back office, housekeeping, patisserie, maintenance — plus cover at short notice.',
         },
       },
-    ],
+    ].filter((o) => RECRUITING_LIVE || !o.itemOffered.url.includes('/recruiting')),
   },
 };
 ---

@@ -1,0 +1,42 @@
+---
+// Served on every /recruiting* route while RECRUITING_LIVE is false (src/data/flags.ts).
+import Mark from './Mark.astro';
+const { lang = 'de' } = Astro.props;
+const C = {
+  de: {
+    eyebrow: 'Recruiting · Offene Stellen',
+    head: 'Demnächst.',
+    body: 'Recruiting und die offenen Stellen sind bald wieder hier.',
+    contact: 'Bis dahin erreichen Sie uns unter',
+    back: '← Zur Übersicht',
+  },
+  en: {
+    eyebrow: 'Recruiting · Open positions',
+    head: 'Coming soon.',
+    body: 'Recruiting and the open positions will be back here soon.',
+    contact: 'Until then, reach us at',
+    back: '← Back to overview',
+  },
+};
+const t = C[lang === 'en' ? 'en' : 'de'];
+const home = lang === 'en' ? '/en/' : '/';
+---
+<main id="main" class="soon-page">
+  <Mark size={76} />
+  <p class="soon-eyebrow">{t.eyebrow}</p>
+  <h1>{t.head}</h1>
+  <p class="soon-body">{t.body}</p>
+  <p class="soon-body">{t.contact} <a href="mailto:contact@triarc.ch">contact@triarc.ch</a>.</p>
+  <a class="soon-back" href={home}>{t.back}</a>
+</main>
+
+<style>
+  .soon-page { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 10vh, 120px) clamp(22px, 5vw, 56px) clamp(80px, 14vh, 160px); min-height: 60vh; }
+  .soon-page :global(.mark) { margin-bottom: 30px; }
+  .soon-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px; }
+  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(56px, 10vw, 128px); line-height: 0.9; letter-spacing: -0.01em; margin: 0 0 28px; color: var(--ink); }
+  .soon-body { font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 38rem; margin: 0 0 6px; }
+  .soon-body a { border-bottom: 1px solid var(--gold); }
+  .soon-back { display: inline-block; margin-top: 34px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+  .soon-back:hover { color: var(--gold); }
+</style>

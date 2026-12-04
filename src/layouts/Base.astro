@@ -3,6 +3,8 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Holding from '../components/Holding.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import { RECRUITING_LIVE, isRecruitingPath } from '../data/flags';
 
 const {
   title,
@@ -20,10 +22,12 @@ const {
 // which stay live for the Swiss disclosure obligation.
 // To take the site dark again: set MAINTENANCE to true, comment out the
 // sitemap integration in astro.config.mjs and set robots.txt to Disallow: /.
-const MAINTENANCE = true;
+const MAINTENANCE = false;
 const LEGAL = ['/impressum', '/datenschutz', '/en/impressum', '/en/datenschutz'];
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const holding = MAINTENANCE && !LEGAL.includes(path);
+// Recruiting switched off (src/data/flags.ts): its pages serve "Demnächst".
+const soon = !holding && !RECRUITING_LIVE && isRecruitingPath(path);
 
 const site = Astro.site ?? new URL('https://triarc.ch');
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -36,7 +40,8 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{holding ? 'Triarc — Die Seite wird überarbeitet' : title}</title>
+  <title>{holding ? 'Triarc — Die Seite wird überarbeitet' : soon ? (lang === 'en' ? 'Recruiting — coming soon | Triarc' : 'Recruiting — demnächst | Triarc') : title}</title>
+  {soon && <meta name="robots" content="noindex" />}
   <meta name="description" content={holding ? 'Die Website von Triarc wird überarbeitet. Triarc arbeitet weiter — Software, Beratung, Recruiting. Kontakt: contact@triarc.ch' : description} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href={favicon} />
@@ -62,7 +67,7 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet" />
 
   <!-- page-level head content (JSON-LD, OG images) stays off the holding page -->
-  {!holding && <slot name="head" />}
+  {!holding && !soon && <slot name="head" />}
 
   <script is:inline define:vars={{ pageLang: lang, altHref: holding ? null : altHref }}>
     // Carry-over: if the visitor has a stored language preference and a
@@ -101,7 +106,7 @@ const favicon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'
   ) : (
     <>
       <SiteHeader crumb={crumb} lang={lang} altHref={altHref} />
-      <slot />
+      {soon ? <ComingSoon lang={lang} /> : <slot />}
       {showFooter && <SiteFooter lang={lang} />}
     </>
   )}

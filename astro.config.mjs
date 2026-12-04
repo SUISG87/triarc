@@ -1,8 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-// Maintenance mode: the sitemap is off so it stops advertising the hidden pages.
-// Restore with the rest of the site.
-// import sitemap from '@astrojs/sitemap';
+import sitemap from '@astrojs/sitemap';
+import { RECRUITING_LIVE, isRecruitingPath } from './src/data/flags.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,7 +14,8 @@ export default defineConfig({
       prefixDefaultLocale: false, // de at "/", en at "/en/"
     },
   },
-  integrations: [],
+  // while Recruiting is switched off its pages stay out of the sitemap
+  integrations: [sitemap({ filter: (page) => RECRUITING_LIVE || !isRecruitingPath(new URL(page).pathname) })],
   build: {
     inlineStylesheets: 'auto',
   },
