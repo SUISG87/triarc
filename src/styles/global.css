@@ -20,7 +20,7 @@
   /* instrument accents */
   --aurora: #7B2CBF;
   --nova: #22D3EE;
-  --zenith: #3B82F6;
+  --vesta: #A2452C;
   --ceres: #B45309;
 
   --sans: "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -42,7 +42,7 @@
   --glow: rgba(200, 168, 75, 0.06);
   --aurora: #b07be0;
   --nova: #5ce0f2;
-  --zenith: #76a8ff;
+  --vesta: #e07a5c;
   --ceres: #e0883f;
 }
 

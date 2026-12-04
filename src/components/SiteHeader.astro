@@ -12,7 +12,7 @@ const section =
   path.startsWith('/recruiting/stellen') ? 'stellen' :
   path.startsWith('/recruiting') ? 'recruiting' :
   path.startsWith('/beratung') ? 'beratung' :
-  /^\/(software|aurora|nova|zenith|ceres)(\/|$)/.test(path) ? 'software' : null;
+  /^\/(software|aurora|nova|vesta|ceres)(\/|$)/.test(path) ? 'software' : null;
 const nav = [
   { key: 'software', href: `${pre}/software`, label: 'Software' },
   { key: 'beratung', href: `${pre}/beratung`, label: lang === 'en' ? 'Consulting' : 'Beratung' },
