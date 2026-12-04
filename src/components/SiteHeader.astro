@@ -1,6 +1,7 @@
 ---
 // Top meta register with language + theme toggles.
 // Props: crumb (right-of-Triarc label), lang ('de'|'en'), altHref (other-language URL for this page or null)
+import { RECRUITING_LIVE, soonLabel } from '../data/flags';
 const { crumb = 'CH', lang = 'de', altHref = null } = Astro.props;
 const home = lang === 'en' ? '/en/' : '/';
 const pre = lang === 'en' ? '/en' : '';
@@ -16,8 +17,8 @@ const section =
 const nav = [
   { key: 'software', href: `${pre}/software`, label: 'Software' },
   { key: 'beratung', href: `${pre}/beratung`, label: lang === 'en' ? 'Consulting' : 'Beratung' },
-  { key: 'recruiting', href: `${pre}/recruiting`, label: 'Recruiting' },
-  { key: 'stellen', href: `${pre}/recruiting/stellen`, label: lang === 'en' ? 'Jobs' : 'Stellen' },
+  { key: 'recruiting', href: `${pre}/recruiting`, label: 'Recruiting', soon: !RECRUITING_LIVE },
+  { key: 'stellen', href: `${pre}/recruiting/stellen`, label: lang === 'en' ? 'Jobs' : 'Stellen', soon: !RECRUITING_LIVE },
 ];
 ---
 <header class="meta">
@@ -27,7 +28,9 @@ const nav = [
   </div>
   <nav class="site-nav" aria-label={lang === 'en' ? 'Main' : 'Hauptnavigation'}>
     {nav.map((n) => (
-      n.key === section
+      n.soon
+        ? <span class="is-soon" title={soonLabel(lang)}>{n.label}<span class="soon-tag"><span class="soon-long">{soonLabel(lang)}</span><span class="soon-short" aria-hidden="true">{lang === 'en' ? 'Soon' : 'Bald'}</span></span></span>
+        : n.key === section
         ? <a href={n.href} aria-current="page">{n.label}</a>
         : <a href={n.href}>{n.label}</a>
     ))}

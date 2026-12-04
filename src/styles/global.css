@@ -244,3 +244,17 @@ body {
   .btn, .btn .arr { transition: none; }
   body { transition: none; }
 }
+
+/* ---- "Demnächst / Coming soon": a switched-off section (src/data/flags.ts) ---- */
+.is-soon { color: var(--ink-soft); opacity: 0.72; cursor: default; }
+.soon-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); padding: 2px 6px 1px; margin-left: 8px; white-space: nowrap; vertical-align: middle; }
+.site-nav .is-soon { padding: 4px 0; display: inline-flex; align-items: center; }
+.site-nav .is-soon .soon-tag { margin-left: 6px; font-size: 8px; padding: 1px 4px 0; }
+.site-nav .soon-short { display: none; }
+@media (max-width: 760px) {
+  /* both switched-off items won't fit one phone row: Recruiting carries the tag for both */
+  .site-nav .is-soon ~ .is-soon { display: none; }
+  .site-nav .soon-long { display: none; }
+  .site-nav .soon-short { display: inline; }
+  .site-nav .is-soon .soon-tag { margin-left: 4px; }
+}
