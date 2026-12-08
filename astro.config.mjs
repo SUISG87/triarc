@@ -15,7 +15,7 @@ export default defineConfig({
     },
   },
   // while Recruiting is switched off its pages stay out of the sitemap
-  integrations: [sitemap({ filter: (page) => RECRUITING_LIVE || !isRecruitingPath(new URL(page).pathname) })],
+  // integrations: [sitemap({ filter: (page) => RECRUITING_LIVE || !isRecruitingPath(new URL(page).pathname) })],
   build: {
     inlineStylesheets: 'auto',
   },
