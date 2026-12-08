@@ -1,7 +1,2 @@
 User-agent: *
-Allow: /
-
-Disallow: /impressum
-Disallow: /datenschutz
-
-Sitemap: https://triarc.ch/sitemap-index.xml
+Disallow: /
