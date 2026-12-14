@@ -26,7 +26,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
           <a class="btn" href={mailto}>Offerte anfragen <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="#nachweis">Den Nachweis ansehen</a>
         </div>
-        <p class="status-tag">Status: <b>Live</b> · früher Zenith</p>
+        <p class="status-tag">Status: <b>Live</b></p>
       </div>
     </section>
 
@@ -91,7 +91,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
       <div class="cap-grid">
         <div class="cap"><span class="num">01</span><h3>Temperaturkontrollen</h3><p>Pro Kühl-, Tiefkühl- und Frischegerät mit eigenem Soll-Bereich, automatischer Abweichungs-Erkennung und geführter Korrekturmassnahme.</p></div>
         <div class="cap"><span class="num">02</span><h3>Reinigung &amp; Schichtaufgaben</h3><p>Geplante Aufgaben mit mehreren Zeitfenstern, Bestätigung pro Mitarbeitende und automatischem Vortrag, sobald etwas überfällig wird.</p></div>
-        <div class="cap"><span class="num">03</span><h3>Wareneingang &amp; Rückverfolgbarkeit</h3><p>Lieferkontrolle mit Temperatur, Zustand, Lieferant und Annahme- oder Ablehnungsentscheid — inklusive Korrekturmassnahme bei Mängeln.</p></div>
+        <div class="cap"><span class="num">03</span><h3>Wareneingang &amp; Rückverfolgbarkeit</h3><p>Lieferkontrolle mit Temperatur, Zustand, Lieferant und Annahme- oder Ablehnungsentscheid — inklusive Korrekturmassnahme bei Mängeln. Lieferant und Produkt werden beim Tippen aus dem Katalog vorgeschlagen.</p></div>
         <div class="cap"><span class="num">04</span><h3>Inspektionen</h3><p>Tägliche Selbstkontroll-Rundgänge mit Pass/Fail-Bewertung und direkt verknüpften Korrekturmassnahmen.</p></div>
         <div class="cap"><span class="num">05</span><h3>Personalschulungen</h3><p>Dokumentierte Hygieneschulungen mit Bestätigung pro Person — der Schulungsnachweis schreibt sich mit.</p></div>
         <div class="cap"><span class="num">06</span><h3>Fritteusen-Kontrolle</h3><p>Tägliche Öl-Qualitätskontrolle je Fritteuse — gemessener TPM-Wert gegen den Grenzwert, Öltemperatur und Wechsel oder Filtern dokumentiert, mit automatischer Pass/Fail-Bewertung wie bei einer Temperaturmessung.</p></div>
@@ -100,13 +100,14 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
         <div class="cap"><span class="num">09</span><h3>Chemikalien-Register</h3><p>Register aller Reinigungs- und Desinfektionsmittel mit Dosierung, Sicherheitshinweisen (Sicherheitsdatenblatt) und Bezugsquelle — griffbereit für Schulung, Kontrolle und Nachbestellung.</p></div>
         <div class="cap"><span class="num">10</span><h3>Maschinen &amp; Wartung</h3><p>Geräteregister mit Service-Historie je Maschine — wann zuletzt gewartet, von wem und wann wieder fällig, samt Kontakt der Servicefirma.</p></div>
         <div class="cap"><span class="num">11</span><h3>Bestellungen</h3><p>Lieferanten- und Produktkatalog; Bestellungen werden pro Lieferant gruppiert und als fertige E-Mail im eigenen Mailprogramm geöffnet.</p></div>
-        <div class="cap"><span class="num">12</span><h3>Inventur</h3><p>Monatsinventur je Standort — zählen, abschliessen, Warenwert mit Vergleich zum Vormonat und Export als CSV.</p></div>
-        <div class="cap"><span class="num">13</span><h3>Bruch</h3><p>Zerbrochenes Glas, Porzellan und Besteck erfassen — mit Menge und Wert in CHF, damit der Verlust sichtbar wird.</p></div>
-        <div class="cap"><span class="num">14</span><h3>Dokumente</h3><p>Zentrale Ablage für Hygiene-Konzept, Laboranalysen, Zertifikate, Reinigungspläne und Sicherheitsdatenblätter — von der Leitung hinterlegt, vom Team jederzeit abrufbar.</p></div>
-        <div class="cap"><span class="num">15</span><h3>Nachrichten &amp; Pinnwand</h3><p>Team-Pinnwand für alle; wichtige Hinweise lassen sich für einen Tag an einen oder alle Standorte anheften und erscheinen direkt über den Aufgaben.</p></div>
-        <div class="cap"><span class="num">16</span><h3>Übersicht über alle Standorte</h3><p>Alle Standorte auf einen Blick, dazu eine Liste „Jetzt zu tun“ nach Dringlichkeit — und pro Standort ein Monatsverlauf mit Temperatur- und Fritteusen-Kurven.</p></div>
-        <div class="cap"><span class="num">17</span><h3>Persönlicher Login</h3><p>Jede Person meldet sich mit eigener E-Mail und eigener PIN an, serverseitig geprüft. Leitungsfunktionen verlangen die persönliche PIN der Leitung. Keine geteilten Codes, jeder Eintrag trägt einen Namen.</p></div>
-        <div class="cap"><span class="num">18</span><h3>Automatische Temperaturmessung</h3><p>Optionale Funkfühler erfassen Temperaturen rund um die Uhr und melden Abweichungen selbständig — ganz ohne manuelles Ablesen.</p><span class="soon">In Entwicklung</span></div>
+        <div class="cap"><span class="num">12</span><h3>Lieferprüfung in zwei Tipps</h3><p>Bestellungen aus Ceres erscheinen in Vesta. Bei der Lieferung wird jede Position mit einem Tipp als geliefert oder fehlend bestätigt — oder «Alle geliefert». Zu wenig, zu viel und Ersatz werden festgehalten, Kühlware gleich mitgemessen. Das Ergebnis geht zurück an Ceres.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Inventur</h3><p>Monatsinventur je Standort — zählen, abschliessen, Warenwert mit Vergleich zum Vormonat und Export als CSV.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Bruch</h3><p>Zerbrochenes Glas, Porzellan und Besteck erfassen — mit Menge und Wert in CHF, damit der Verlust sichtbar wird.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Dokumente</h3><p>Zentrale Ablage für Hygiene-Konzept, Laboranalysen, Zertifikate, Reinigungspläne und Sicherheitsdatenblätter — von der Leitung hinterlegt, vom Team jederzeit abrufbar.</p></div>
+        <div class="cap"><span class="num">16</span><h3>Nachrichten &amp; Pinnwand</h3><p>Team-Pinnwand für alle; wichtige Hinweise lassen sich für einen Tag an einen oder alle Standorte anheften und erscheinen direkt über den Aufgaben.</p></div>
+        <div class="cap"><span class="num">17</span><h3>Übersicht über alle Standorte</h3><p>Alle Standorte auf einen Blick, dazu eine Liste „Jetzt zu tun“ nach Dringlichkeit — und pro Standort ein Monatsverlauf mit Temperatur- und Fritteusen-Kurven. Erwartete Lieferungen stehen direkt in der Liste.</p></div>
+        <div class="cap"><span class="num">18</span><h3>Persönliche Anmeldung</h3><p>Anmeldung über Triarc ID — ein persönlicher Login für alle Triarc-Instrumente, serverseitig geprüft. Den Schichtbeginn bestätigt jede Person mit der eigenen PIN, und auf dem eigenen Handy zeichnet nur ab, wer angemeldet ist. Keine geteilten Codes, jeder Eintrag trägt einen Namen.</p></div>
+        <div class="cap"><span class="num">19</span><h3>Automatische Temperaturmessung</h3><p>Optionale Funkfühler erfassen Temperaturen rund um die Uhr und melden Abweichungen selbständig — ganz ohne manuelles Ablesen.</p><span class="soon">In Entwicklung</span></div>
       </div>
     </section>
 
@@ -126,8 +127,8 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Anfrage&bod
       <p class="body">Vesta ist eines von vier Instrumenten von Triarc. Sie teilen eine Designsprache und sind so gebaut, dass sie ineinandergreifen — Daten einmal erfassen, mehrfach nutzen. Schritt für Schritt verbinden sich die Instrumente zu einer durchgängigen Betriebsschicht:</p>
       <div class="wiring">
         <div class="wire"><span class="pair"><b>Vesta</b> → Nova</span><span class="desc">Erledigte Aufgaben belegen Anwesenheit und stützen die Schichtplanung in Nova.</span><span class="tag">Geplant</span></div>
-        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Bestellungen und Lieferantenkatalog wachsen mit der Beschaffung aus Ceres zusammen.</span><span class="tag">Geplant</span></div>
-        <div class="wire"><span class="pair">Aurora · Nova · Ceres</span><span class="desc">Gemeinsame Designsprache und ein Login-Gedanke über alle vier Instrumente hinweg.</span><span class="tag">Architektur</span></div>
+        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Bestellungen aus Ceres erscheinen als Kopie in Vesta, die Lieferung wird hier geprüft — das Ergebnis geht zurück an Ceres.</span><span class="tag">Verbunden</span></div>
+        <div class="wire"><span class="pair">Aurora · Nova · Ceres</span><span class="desc">Ein Login für alle vier Instrumente: Triarc ID — eine Anmeldung, dieselbe Designsprache.</span><span class="tag">Live</span></div>
       </div>
     </section>
 
