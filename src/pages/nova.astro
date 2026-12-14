@@ -5,8 +5,8 @@ import '../styles/detail.css';
 const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body=Betrieb%3A%0AStandorte%3A%0AHeutiges%20System%3A%0A";
 ---
 <Base
-  title="Nova — Dienstplanung | Triarc"
-  description="Nova plant Schichten ohne Doppelbuchungen und überlässt das Tauschen dem Team — mobil, in Echtzeit. Vorlagen, Massengenerator, Schichtmarkt mit Admin-Freigabe und persönlicher iCal-Feed."
+  title="Nova — Dienstplanung &amp; Zeiterfassung | Triarc"
+  description="Nova plant Schichten ohne Doppelbuchungen, überlässt das Tauschen dem Team und erfasst die gearbeiteten Stunden — mobil. Nova Flex für wechselndes Personal ist live, Nova Pro für das feste Team ist in Planung."
   lang="de"
   crumb="Nova"
   altHref="/en/nova"
@@ -21,12 +21,12 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
       <div>
         <p class="section-kicker">Dienstplanung</p>
         <p class="role">Der Dienstplan,<br />der sich selbst tauscht.</p>
-        <p class="hero-intro">Nova plant Schichten ohne Doppelbuchungen und überlässt das Tauschen dem Team — mobil, in Echtzeit.</p>
+        <p class="hero-intro">Nova plant Schichten ohne Doppelbuchungen, überlässt das Tauschen dem Team und erfasst die gearbeiteten Stunden — auf dem Handy. In zwei Ausgaben: Nova Flex und Nova Pro.</p>
         <div class="btn-row">
           <a class="btn" href={mailto}>Offerte anfragen <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="#signature">Den Schichtmarkt ansehen</a>
         </div>
-        <p class="status-tag">Status: <b>Live</b></p>
+        <p class="status-tag">Status: <b>Flex live · Pro geplant</b></p>
       </div>
     </section>
 
@@ -45,6 +45,38 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
         <p class="body">Doppelbuchungen fallen erst auf, wenn zwei Leute gleichzeitig dastehen oder gar niemand. <strong>Jede Änderung läuft über die Leitung</strong> — Sie sind die Vermittlungsstelle für jeden einzelnen Tausch.</p>
         <p class="body">Nova dreht das um: Der Plan lebt an einem Ort, Konflikte werden im Moment erkannt, und das Team tauscht selbst — sauber abgesichert, ohne dass Sie jede Nachricht weiterleiten müssen.</p>
         <p class="body">Generische Dienstplan-Tools verwalten Schichten. Nova gibt das Tauschen dem Team zurück — gebaut von jemandem, der selbst Teams unter Druck geplant hat.</p>
+      </div>
+    </section>
+
+    <section class="block editions-block reveal" id="ausgaben">
+      <div class="block-head">
+        <p class="section-kicker">Zwei Ausgaben</p>
+        <p class="pull">Ein Nova für wechselnde Teams, eines für das feste Team.</p>
+      </div>
+      <div class="editions">
+        <article class="edition">
+          <div class="edition-head"><h3 translate="no">Nova Flex</h3><span class="edition-status">Live</span></div>
+          <p class="edition-for">Für Event-, Stunden- und Aushilfspersonal.</p>
+          <p class="edition-body">Die Leitung stellt offene Schichten ein, das Team bewirbt sich und tauscht untereinander, die Leitung gibt frei. Wer arbeitet, stempelt auf dem eigenen Handy ein und aus — am Monatsende stehen die Stunden bereit.</p>
+          <ul class="doc-list">
+            <li>Offene Schichten, Bewerbungen und Schichtmarkt</li>
+            <li>Ein- und Ausstempeln mit Korrekturen</li>
+            <li>Monatsabschluss und Bestätigung durch das Team</li>
+            <li>Stunden als CSV für die Lohnabrechnung</li>
+          </ul>
+        </article>
+        <article class="edition edition-planned">
+          <div class="edition-head"><h3 translate="no">Nova Pro</h3><span class="edition-status">Geplant</span></div>
+          <p class="edition-for">Für Betriebe mit festem Team.</p>
+          <p class="edition-body">Die Leitung erstellt den Dienstplan, Nova führt die Zeit bis zum Monatsende: Stempeln, Absenzen, Saldi und die Übergabe an Lohnbuchhaltung oder Treuhand.</p>
+          <ul class="doc-list">
+            <li>Dienstplan von der Leitung erstellt</li>
+            <li>Absenzen und Ferien mit Freigabe</li>
+            <li>Überstunden- und Feriensaldi</li>
+            <li>Monatsabschluss und Export für die Lohnbuchhaltung</li>
+          </ul>
+          <p class="edition-note">Nova Pro ist in Planung. Erzählen Sie uns, wie Ihr Betrieb heute Stunden und Ferien führt — das fliesst direkt in den Aufbau ein.</p>
+        </article>
       </div>
     </section>
 
@@ -94,12 +126,18 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
         <div class="cap"><span class="num">06</span><h3>Atomare Konflikterkennung</h3><p>Überschneidungen werden im Moment der Zuteilung erkannt und verhindert — keine doppelt besetzten Schichten.</p></div>
         <div class="cap"><span class="num">07</span><h3>Schichtabdeckung im Blick</h3><p>Das Wochen-Raster zeigt je Tag den Deckungsgrad — wo Schichten unbesetzt oder noch offen sind, wird sichtbar, bevor der Plan rausgeht. Sie schliessen Lücken früh, statt sie am Abend zu bemerken.</p></div>
         <div class="cap"><span class="num">08</span><h3>Schichtmarkt (offen + direkt)</h3><p>Offene Angebote und direkte Tausche zwischen Mitarbeitenden, jede Übergabe abgesichert durch die Admin-Freigabe.</p></div>
-        <div class="cap"><span class="num">09</span><h3>Anwesenheits-Übersicht</h3><p>Geplante Stunden nach Mitarbeiter, Rolle und Standort — eine Planungssicht, keine Stempeluhr.</p></div>
-        <div class="cap"><span class="num">10</span><h3>PWA mit Offline-Ansicht</h3><p>Läuft als App auf dem Handy, der Plan bleibt auch ohne Netz lesbar, und Web-Push meldet sich bei Änderungen.</p></div>
-        <div class="cap"><span class="num">11</span><h3>Persönlicher iCal-Feed</h3><p>Jede Person abonniert ihre Schichten direkt im eigenen Kalender — Apple, Google oder Outlook.</p></div>
-        <div class="cap"><span class="num">12</span><h3>Team &amp; Rollen verwalten</h3><p>Mitarbeitende, Rollen (Leitung/Team) und Kontaktdaten an einem Ort — jede Person mit eigenem Zugang, sauber getrennt.</p></div>
-        <div class="cap"><span class="num">13</span><h3>Freigaberechte pro Standort</h3><p>Jede Leitung gibt nur für ihre eigenen Standorte frei; eine Hauptleitung behält den Überblick über alle.</p></div>
-        <div class="cap"><span class="num">14</span><h3>Zugang per E-Mail &amp; PIN</h3><p>Persönlicher Login mit E-Mail und PIN, serverseitig geprüft, mit Sperre gegen Erraten (Brute-Force-Schutz). Kein geteiltes Passwort, jede Aktion trägt einen Namen.</p></div>
+        <div class="cap"><span class="num">09</span><h3>Ein- und Ausstempeln</h3><p>Jede Person stempelt auf dem eigenen Handy — zur heutigen Schicht oder auch ohne geplante Schicht. Die Uhrzeit setzt der Server, nicht das Handy. Wer das Ausstempeln vergisst, bekommt eine Erinnerung.</p></div>
+        <div class="cap"><span class="num">10</span><h3>Pause beim Ausstempeln vorausgefüllt</h3><p>Beim Ausstempeln ist eine Pause passend zur Länge der Schicht vorgeschlagen. War sie anders, passt die Person sie an — kürzere Pausen sind für die Leitung markiert.</p></div>
+        <div class="cap"><span class="num">11</span><h3>Korrekturen mit Freigabe</h3><p>Wer sich vertan hat, beantragt eine Korrektur mit Begründung; erst die Freigabe der Leitung ändert den Eintrag. Jede Änderung bleibt mit Grund nachvollziehbar.</p></div>
+        <div class="cap"><span class="num">12</span><h3>Stunden &amp; Monatsabschluss</h3><p>Die Leitung sieht die Stunden aller Mitarbeitenden pro Monat, ergänzt oder korrigiert mit Begründung, exportiert als CSV und schliesst den Monat ab — danach ist er gesperrt.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Monatsbestätigung durch das Team</h3><p>Jede Person bestätigt ihre Stunden des Monats in der App und kann die Aufstellung als PDF sichern. Die Leitung sieht, wer schon bestätigt hat.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Hinweise zu Nacht und Ruhezeit</h3><p>Nachtstunden, eine kurze Ruhezeit zwischen zwei Einsätzen und lange Präsenzspannen werden markiert — als Hinweis für die Leitung, nicht als Lohnberechnung.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Anwesenheits-Übersicht</h3><p>Geplante Stunden nach Mitarbeiter, Rolle und Standort — die Planungssicht, getrennt von den gestempelten Stunden.</p></div>
+        <div class="cap"><span class="num">16</span><h3>PWA mit Offline-Ansicht</h3><p>Läuft als App auf dem Handy, der Plan bleibt auch ohne Netz lesbar, und Web-Push meldet sich bei Änderungen.</p></div>
+        <div class="cap"><span class="num">17</span><h3>Persönlicher iCal-Feed</h3><p>Jede Person abonniert ihre Schichten direkt im eigenen Kalender — Apple, Google oder Outlook.</p></div>
+        <div class="cap"><span class="num">18</span><h3>Team &amp; Rollen verwalten</h3><p>Mitarbeitende, Rollen (Leitung/Team) und Kontaktdaten an einem Ort — jede Person mit eigenem Zugang, sauber getrennt.</p></div>
+        <div class="cap"><span class="num">19</span><h3>Freigaberechte pro Standort</h3><p>Jede Leitung gibt nur für ihre eigenen Standorte frei; eine Hauptleitung behält den Überblick über alle.</p></div>
+        <div class="cap"><span class="num">20</span><h3>Anmeldung mit dem Triarc-Konto</h3><p>Jede Person meldet sich mit ihrem persönlichen Triarc-Konto an. Kein geteiltes Passwort, jede Aktion trägt einen Namen.</p></div>
       </div>
     </section>
 
@@ -111,7 +149,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
         <div class="aud"><span class="ic">▤</span><h3>Kleine Gastro-Gruppen</h3><p>Mehrere Standorte und Rollen unter einer Leitung, an einem Ort geplant.</p></div>
         <div class="aud"><span class="ic">✶</span><h3>Betriebe mit wechselndem Personal</h3><p>Aushilfen, Springer und Saison — der Plan bleibt verlässlich, egal wer einspringt.</p></div>
       </div>
-      <p class="audience-note">Mehrere Standorte und Rollen unter einer Leitung — Nova hält den Überblick, auch wenn das Team über Häuser und Schichten verteilt ist.</p>
+      <p class="audience-note">Nova Flex für Aushilfen, Events und Saison; Nova Pro, sobald es da ist, für das feste Team. Beide halten mehrere Standorte und Rollen unter einer Leitung zusammen.</p>
     </section>
 
     <section class="block integration reveal">
@@ -130,8 +168,8 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
       <div class="why-grid">
         <div class="why"><div class="accent-rule"></div><h3>Mobil zuerst</h3><p>Als PWA gebaut — der Plan lebt auf dem Handy, nicht im Büroordner.</p></div>
         <div class="why"><div class="accent-rule"></div><h3>Vom Operator gebaut</h3><p>Von jemandem, der selbst Dienstpläne unter Druck geführt hat.</p></div>
-        <div class="why"><div class="accent-rule"></div><h3>Echtzeit, keine Doppelbuchung</h3><p>Konflikte werden im Moment erkannt — der Plan bleibt verlässlich.</p></div>
-        <div class="why"><div class="accent-rule"></div><h3>Das Team macht mit</h3><p>Eigener Kalender, Bewerbung auf Schichten, Tausch im Schichtmarkt.</p></div>
+        <div class="why"><div class="accent-rule"></div><h3>Keine Doppelbuchung</h3><p>Konflikte werden beim Speichern erkannt — der Plan bleibt verlässlich.</p></div>
+        <div class="why"><div class="accent-rule"></div><h3>Das Team macht mit</h3><p>Eigener Kalender, Bewerbung auf Schichten, Tausch im Schichtmarkt, Stempeln auf dem eigenen Handy.</p></div>
       </div>
     </section>
 
@@ -152,7 +190,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Anfrage&body
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Gespräch</h3><p>Sie zeigen uns, wie Ihr Betrieb arbeitet — Standorte, Rollen, heutige Planung.</p></div>
         <div class="step"><span class="n">2</span><h3>Einrichtung</h3><p>Wir legen Ihre Standorte, Rollen und Schichtvorlagen an.</p></div>
-        <div class="step"><span class="n">3</span><h3>Start</h3><p>Ihr Team plant und tauscht mobil, wir begleiten die ersten Wochen.</p></div>
+        <div class="step"><span class="n">3</span><h3>Start</h3><p>Ihr Team plant, tauscht und stempelt mobil, wir begleiten die ersten Wochen.</p></div>
       </div>
       <div class="assurance">
         <span>Schweizer Datenschutz — Daten in CH/EU, revDSG- &amp; DSGVO-konform</span>

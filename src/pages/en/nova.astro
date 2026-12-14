@@ -5,8 +5,8 @@ import '../../styles/detail.css';
 const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body=Business%3A%0ALocations%3A%0ACurrent%20system%3A%0A";
 ---
 <Base
-  title="Nova — Staff Scheduling | Triarc"
-  description="Nova builds shifts without double-bookings and lets the team handle swaps — mobile, in real time. Templates, bulk generator, a shift market with admin approval and a personal iCal feed."
+  title="Nova — Staff Scheduling &amp; Time Tracking | Triarc"
+  description="Nova builds shifts without double-bookings, lets the team handle swaps and records the hours worked — on mobile. Nova Flex for changing staff is live, Nova Pro for the permanent team is in planning."
   lang="en"
   crumb="Nova"
   altHref="/nova"
@@ -21,12 +21,12 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body
       <div>
         <p class="section-kicker">Staff scheduling</p>
         <p class="role">The rota that<br />swaps itself.</p>
-        <p class="hero-intro">Nova builds shifts without double-bookings and lets the team handle swaps — mobile, in real time.</p>
+        <p class="hero-intro">Nova builds shifts without double-bookings, lets the team handle swaps and records the hours worked — on the phone. In two editions: Nova Flex and Nova Pro.</p>
         <div class="btn-row">
           <a class="btn" href={mailto}>Request a quote <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="#signature">See the shift market</a>
         </div>
-        <p class="status-tag">Status: <b>Live</b></p>
+        <p class="status-tag">Status: <b>Flex live · Pro planned</b></p>
       </div>
     </section>
 
@@ -45,6 +45,38 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body
         <p class="body">Double-bookings only surface when two people show up at once, or no one does. <strong>Every change runs through management</strong> — you're the switchboard for every single swap.</p>
         <p class="body">Nova turns that around: the plan lives in one place, conflicts are caught the moment they happen, and the team swaps on its own — cleanly safeguarded, without you forwarding every message.</p>
         <p class="body">Generic scheduling tools manage shifts. Nova gives swapping back to the team — built by someone who has planned teams under pressure.</p>
+      </div>
+    </section>
+
+    <section class="block editions-block reveal" id="editions">
+      <div class="block-head">
+        <p class="section-kicker">Two editions</p>
+        <p class="pull">One Nova for changing teams, one for the permanent team.</p>
+      </div>
+      <div class="editions">
+        <article class="edition">
+          <div class="edition-head"><h3 translate="no">Nova Flex</h3><span class="edition-status">Live</span></div>
+          <p class="edition-for">For event, hourly and casual staff.</p>
+          <p class="edition-body">Management posts open shifts, the team applies and swaps among themselves, management approves. Whoever works clocks in and out on their own phone — at month end the hours are ready.</p>
+          <ul class="doc-list">
+            <li>Open shifts, applications and shift market</li>
+            <li>Clock in and out, with corrections</li>
+            <li>Month close and confirmation by the team</li>
+            <li>Hours as CSV for payroll</li>
+          </ul>
+        </article>
+        <article class="edition edition-planned">
+          <div class="edition-head"><h3 translate="no">Nova Pro</h3><span class="edition-status">Planned</span></div>
+          <p class="edition-for">For businesses with a permanent team.</p>
+          <p class="edition-body">Management builds the rota, Nova keeps the time through to month end: clocking, absences, balances and the handover to payroll or the accountant.</p>
+          <ul class="doc-list">
+            <li>Rota built by management</li>
+            <li>Absences and holidays with approval</li>
+            <li>Overtime and holiday balances</li>
+            <li>Month close and export for payroll</li>
+          </ul>
+          <p class="edition-note">Nova Pro is in planning. Tell us how your business tracks hours and holidays today — it goes straight into how we build it.</p>
+        </article>
       </div>
     </section>
 
@@ -94,12 +126,18 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body
         <div class="cap"><span class="num">06</span><h3>Atomic conflict detection</h3><p>Overlaps are detected and prevented at the moment of assignment — no double-staffed shifts.</p></div>
         <div class="cap"><span class="num">07</span><h3>Coverage at a glance</h3><p>The week-rota grid shows how well each day is staffed — where shifts are unfilled or still open becomes visible before the plan goes out. You close gaps early instead of noticing them at night.</p></div>
         <div class="cap"><span class="num">08</span><h3>Shift market (open + direct)</h3><p>Open offers and direct swaps between staff, every handover secured by admin approval.</p></div>
-        <div class="cap"><span class="num">09</span><h3>Attendance overview</h3><p>Planned hours by employee, role and location — a planning view, not a time clock.</p></div>
-        <div class="cap"><span class="num">10</span><h3>PWA with offline view</h3><p>Runs as an app on the phone, the plan stays readable without a connection, and web push notifies on changes.</p></div>
-        <div class="cap"><span class="num">11</span><h3>Personal iCal feed</h3><p>Everyone subscribes to their shifts straight in their own calendar — Apple, Google or Outlook.</p></div>
-        <div class="cap"><span class="num">12</span><h3>Manage team &amp; roles</h3><p>Staff, roles (management/team) and contact details in one place — each person with their own access, cleanly separated.</p></div>
-        <div class="cap"><span class="num">13</span><h3>Approval rights per location</h3><p>Each manager approves only for their own locations; one lead admin keeps the whole picture.</p></div>
-        <div class="cap"><span class="num">14</span><h3>Email &amp; PIN access</h3><p>Personal login with email and PIN, checked on the server, with lockout against guessing (brute-force protection). No shared password, every action carries a name.</p></div>
+        <div class="cap"><span class="num">09</span><h3>Clock in and out</h3><p>Everyone clocks on their own phone — for today's shift, or without a planned shift. The server sets the time, not the phone. Anyone who forgets to clock out gets a reminder.</p></div>
+        <div class="cap"><span class="num">10</span><h3>Break pre-filled at clock-out</h3><p>At clock-out a break that fits the length of the shift is suggested. If it was different, the person changes it — shorter breaks are flagged for management.</p></div>
+        <div class="cap"><span class="num">11</span><h3>Corrections with approval</h3><p>Made a mistake? Staff request a correction with a reason; only management's approval changes the entry. Every change stays traceable, with its reason.</p></div>
+        <div class="cap"><span class="num">12</span><h3>Hours &amp; month close</h3><p>Management sees every employee's hours per month, adds or corrects with a reason, exports to CSV and closes the month — after which it is locked.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Monthly confirmation by the team</h3><p>Everyone confirms their hours for the month in the app and can save the statement as a PDF. Management sees who has confirmed.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Night and rest hints</h3><p>Night hours, a short rest between two shifts and long working spans are flagged — as hints for management, not as a pay calculation.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Attendance overview</h3><p>Planned hours by employee, role and location — the planning view, kept separate from clocked hours.</p></div>
+        <div class="cap"><span class="num">16</span><h3>PWA with offline view</h3><p>Runs as an app on the phone, the plan stays readable without a connection, and web push notifies on changes.</p></div>
+        <div class="cap"><span class="num">17</span><h3>Personal iCal feed</h3><p>Everyone subscribes to their shifts straight in their own calendar — Apple, Google or Outlook.</p></div>
+        <div class="cap"><span class="num">18</span><h3>Manage team &amp; roles</h3><p>Staff, roles (management/team) and contact details in one place — each person with their own access, cleanly separated.</p></div>
+        <div class="cap"><span class="num">19</span><h3>Approval rights per location</h3><p>Each manager approves only for their own locations; one lead admin keeps the whole picture.</p></div>
+        <div class="cap"><span class="num">20</span><h3>Sign in with a Triarc account</h3><p>Everyone signs in with their personal Triarc account. No shared password, every action carries a name.</p></div>
       </div>
     </section>
 
@@ -111,7 +149,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body
         <div class="aud"><span class="ic">▤</span><h3>Small hospitality groups</h3><p>Several locations and roles under one management, planned in one place.</p></div>
         <div class="aud"><span class="ic">✶</span><h3>Operations with changing staff</h3><p>Casuals, fill-ins and seasonal — the plan stays reliable, whoever steps in.</p></div>
       </div>
-      <p class="audience-note">Several locations and roles under one management — Nova keeps the overview, even when the team is spread across houses and shifts.</p>
+      <p class="audience-note">Nova Flex for casual, event and seasonal staff; Nova Pro, once it is ready, for the permanent team. Both keep several locations and roles together under one management.</p>
     </section>
 
     <section class="block integration reveal">
@@ -130,8 +168,8 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body
       <div class="why-grid">
         <div class="why"><div class="accent-rule"></div><h3>Mobile first</h3><p>Built as a PWA — the plan lives on the phone, not in an office binder.</p></div>
         <div class="why"><div class="accent-rule"></div><h3>Built by an operator</h3><p>By someone who has run rotas under pressure.</p></div>
-        <div class="why"><div class="accent-rule"></div><h3>Real-time, no double-bookings</h3><p>Conflicts are caught the moment they happen — the plan stays reliable.</p></div>
-        <div class="why"><div class="accent-rule"></div><h3>The team joins in</h3><p>Own calendar, applying for shifts, swapping in the shift market.</p></div>
+        <div class="why"><div class="accent-rule"></div><h3>No double-bookings</h3><p>Conflicts are caught when a change is saved — the plan stays reliable.</p></div>
+        <div class="why"><div class="accent-rule"></div><h3>The team joins in</h3><p>Own calendar, applying for shifts, swapping in the shift market, clocking on their own phone.</p></div>
       </div>
     </section>
 
@@ -152,7 +190,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Nova%20%E2%80%93%20Enquiry&body
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Conversation</h3><p>You show us how your business works — locations, roles, current planning.</p></div>
         <div class="step"><span class="n">2</span><h3>Setup</h3><p>We set up your locations, roles and shift templates.</p></div>
-        <div class="step"><span class="n">3</span><h3>Start</h3><p>Your team plans and swaps on mobile; we guide the first weeks.</p></div>
+        <div class="step"><span class="n">3</span><h3>Start</h3><p>Your team plans, swaps and clocks on mobile; we guide the first weeks.</p></div>
       </div>
       <div class="assurance">
         <span>Swiss data protection — data in CH/EU, revDSG- &amp; GDPR-compliant</span>
