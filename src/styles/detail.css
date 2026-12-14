@@ -117,6 +117,21 @@
 .instrument-nav a { transition: color 180ms ease; }
 .instrument-nav a:hover, .instrument-nav a[aria-current="page"] { color: var(--accent); }
 
+/* editions (one instrument, two editions) */
+.editions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.edition { padding: clamp(26px, 3.4vw, 38px); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--accent-wash); box-shadow: inset 0 2px 0 var(--accent); display: flex; flex-direction: column; gap: 14px; }
+.edition-planned { background: var(--paper); box-shadow: inset 0 1px 0 var(--rule); }
+.edition-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.edition h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.05; margin: 0; color: var(--ink); }
+.edition-status { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.edition-planned .edition-status { color: var(--gold); border-color: var(--gold); opacity: 0.85; }
+.edition-for { margin: 0; font-family: var(--sans); font-weight: 500; font-size: 15px; color: var(--ink); }
+.edition-body { margin: 0; font-size: 15px; line-height: 1.68; color: var(--ink-soft); max-width: 42ch; }
+.edition .doc-list { margin-top: 6px; }
+.edition-planned .doc-list li { color: var(--ink-soft); }
+.edition-planned .doc-list li::before { background: transparent; border: 1px solid var(--gold); }
+.edition-note { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--serif); font-style: italic; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
+
 @media (max-width: 920px) {
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .audience-grid { grid-template-columns: repeat(2, 1fr); }
@@ -131,6 +146,7 @@
   .wire { grid-template-columns: 1fr; gap: 6px; }
   .wire .tag { justify-self: start; }
   .steps { grid-template-columns: 1fr; }
+  .editions { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .d-h1 { font-size: 58px; }
