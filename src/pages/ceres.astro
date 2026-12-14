@@ -89,16 +89,20 @@ const mailto = "mailto:contact@triarc.ch?subject=Ceres%20%E2%80%93%20Anfrage&bod
       <div class="cap-grid">
         <div class="cap"><span class="num">01</span><h3>Pax-Skalierung</h3><p>Rezepte werden von der hinterlegten auf die geplante Zahl Couverts skaliert — über den Rezept-Yield, nicht über Faustregeln. Live und getestet.</p></div>
         <div class="cap"><span class="num">02</span><h3>Bestell-Aggregation &amp; Gebinde-Rundung</h3><p>Der Zutatenbedarf wird über alle Rezepte zusammengezählt und erst danach einmal auf die Gebindegrösse aufgerundet. Live und getestet.</p></div>
-        <div class="cap"><span class="num">03</span><h3>Gruppierung pro Lieferant &amp; CHF-Kosten</h3><p>Die fertige Bestellung wird nach Lieferant gruppiert und mit den Kosten in CHF versehen — prüfbar Position für Position. Live.</p></div>
-        <div class="cap"><span class="num">04</span><h3>Sammelbestellung pro Lieferfenster</h3><p>Die Bestellungen mehrerer Tage werden zu einer Bestellung pro Lieferfenster zusammengefasst und lassen sich Position für Position anpassen: Gebinde +/−, „vorrätig“ streicht eine Zeile, jede Änderung mit Grund. Export als CSV, Druck oder E-Mail.</p></div>
-        <div class="cap"><span class="num">05</span><h3>Datenmodell</h3><p>Zutaten, Lieferanten, Rezepte und Menüs sind als zusammenhängendes Datenmodell angelegt — die Grundlage für jede Berechnung. Live.</p></div>
-        <div class="cap"><span class="num">06</span><h3>Menüs aus der Rezeptsammlung</h3><p>Aus Ihren erfassten Rezepten neue Menüs zusammenstellen — mit Live-Suche; ein Rezept lässt sich in vielen Menüs wiederverwenden. Live.</p></div>
-        <div class="cap"><span class="num">07</span><h3>Saisonale Menü-Vorschläge</h3><p>Ceres schlägt Menüs nach Saison vor — saisonale Zutaten zuerst, damit die Planung nicht beim leeren Blatt beginnt. Vorschläge nach Trends, Kosten und Abwechslung sind in Arbeit.</p><span class="soon">Saison live · weitere Kriterien geplant</span></div>
-        <div class="cap"><span class="num">08</span><h3>Rezept-Inspiration aus dem Web</h3><p>Anbindung kuratierter Koch-Seiten, damit frische Rezeptideen direkt in Ihre Sammlung und Menüplanung fliessen.</p><span class="soon">Geplant</span></div>
-        <div class="cap"><span class="num">09</span><h3>Self-Service-Erfassung &amp; Starterbibliothek</h3><p>Zutaten, Rezepte, Menüs und Lieferanten pflegen Sie selbst über die Oberfläche — die Self-Service-Erfassung (CRUD) ist live. Eine vorbereitete Starterbibliothek als Startpunkt ist im Aufbau.</p><span class="soon">Starterbibliothek im Aufbau</span></div>
-        <div class="cap"><span class="num">10</span><h3>Produktionslisten &amp; Prep</h3><p>Aus dem Menüplan entstehen druckfertige Produktions- und Prep-Listen, jedes Rezept auf die Couverts skaliert, inklusive Zubereitung. Kein handschriftlicher Handover mehr.</p></div>
-        <div class="cap"><span class="num">11</span><h3>Vesta-Sync für Bestellungen</h3><p>Bestellungen aus Ceres fliessen in die Beschaffung von Vesta — ein Lieferanten- und Bestellfluss statt zwei.</p><span class="soon">Geplant (Phase 3)</span></div>
-        <div class="cap"><span class="num">12</span><h3>Gästemenükarten</h3><p>Aus dem Menüplan entstehen druckfertige, mehrsprachige Karten und Aushänge für die Gäste.</p><span class="soon">Geplant (Phase 5)</span></div>
+        <div class="cap"><span class="num">03</span><h3>Gruppierung pro Lieferant &amp; CHF-Kosten</h3><p>Die fertige Bestellung wird nach Lieferant gruppiert, mit Artikelnummer des Lieferanten und den Kosten in CHF — prüfbar Position für Position. Live.</p></div>
+        <div class="cap"><span class="num">04</span><h3>Sammelbestellung pro Lieferfenster</h3><p>Die Bestellungen mehrerer Tage werden zu einer Bestellung pro Lieferfenster zusammengefasst und lassen sich Position für Position anpassen: Gebinde +/−, „vorrätig“ streicht eine Zeile, jede Änderung mit Grund. Unter jeder Zeile steht, für welche Gerichte und Tage sie gebraucht wird. Export als CSV, Druck oder E-Mail.</p></div>
+        <div class="cap"><span class="num">05</span><h3>Die Woche in vier Schritten</h3><p>Planen, Prüfen, Bestellen, Kochen — die ganze Küchenwoche auf einer Linie. Prüfen zeigt Lücken und die Zahlen pro Tag, Kochen die Produktionsliste für jeden Tag von Montag bis Sonntag.</p></div>
+        <div class="cap"><span class="num">06</span><h3>Wochenvorschlag auf Knopfdruck</h3><p>Ceres schlägt die Woche vor: saisonale Menüs zuerst und mit Abwechslung — kein Gericht zweimal hintereinander, lange nicht Serviertes zuerst, Fleisch und Vegi passend gepaart. Die Küche tauscht und gibt frei.</p><span class="soon">Saison &amp; Abwechslung live · Kosten als Kriterium geplant</span></div>
+        <div class="cap"><span class="num">07</span><h3>Menüs aus der Rezeptsammlung</h3><p>Aus Ihren erfassten Rezepten neue Menüs zusammenstellen — mit einer Suche, die Tippfehler verzeiht; ein Rezept lässt sich in vielen Menüs wiederverwenden, Zugaben hängen direkt am Menü. Live.</p></div>
+        <div class="cap"><span class="num">08</span><h3>Warenkosten pro Service</h3><p>Verkaufspreis pro Plan erfassen — Ceres rechnet die Warenkosten in Prozent und stellt sie einem Zielwert gegenüber, bevor bestellt wird.</p></div>
+        <div class="cap"><span class="num">09</span><h3>Allergene</h3><p>Allergene werden einmal pro Artikel hinterlegt und automatisch für jedes Rezept und Menü zusammengeführt. Solange ein Artikel ungeprüft ist, bleibt auch das Menü als ungeprüft markiert.</p></div>
+        <div class="cap"><span class="num">10</span><h3>Vorrat</h3><p>Was schon im Kühlraum, Tiefkühler und Trockenlager liegt, wird erfasst und gezielt als Menü eingeplant — dafür wird nichts bestellt.</p></div>
+        <div class="cap"><span class="num">11</span><h3>Mehrere Outlets</h3><p>Jeder Plan gehört zu einem Outlet; die Woche lässt sich pro Outlet lesen, bestellt wird gemeinsam pro Lieferant.</p></div>
+        <div class="cap"><span class="num">12</span><h3>Produktionslisten &amp; Prep</h3><p>Aus dem Menüplan entstehen druckfertige Produktions- und Prep-Listen, jedes Rezept auf die Couverts skaliert, inklusive Zubereitung. Kein handschriftlicher Handover mehr.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Lieferprüfung mit Vesta</h3><p>Steht die Bestellung, geht pro Lieferant eine Kopie an Vesta. Dort wird die Lieferung Position für Position geprüft — in Ordnung, zu wenig, fehlt oder ersetzt erscheint direkt wieder in Ceres.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Selbst gepflegt</h3><p>Zutaten, Lieferanten, Rezepte, Menüs und das Team pflegen Sie selbst über die Oberfläche — ein zusammenhängendes Datenmodell als Grundlage jeder Berechnung. Ein Rezept lässt sich abwandeln, ohne das Original zu verlieren.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Rezept-Inspiration aus dem Web</h3><p>Anbindung kuratierter Koch-Seiten, damit frische Rezeptideen direkt in Ihre Sammlung und Menüplanung fliessen.</p><span class="soon">Geplant</span></div>
+        <div class="cap"><span class="num">16</span><h3>Gästemenükarten</h3><p>Aus dem Menüplan entstehen druckfertige, mehrsprachige Karten und Aushänge für die Gäste.</p><span class="soon">Geplant</span></div>
       </div>
     </section>
 
@@ -115,11 +119,11 @@ const mailto = "mailto:contact@triarc.ch?subject=Ceres%20%E2%80%93%20Anfrage&bod
 
     <section class="block integration reveal">
       <p class="section-kicker">Teil von Triarc</p>
-      <p class="body">Ceres ist eines von vier Instrumenten von Triarc. Sie teilen eine Designsprache und sind so gedacht, dass sie ineinandergreifen — Daten einmal erfassen, mehrfach nutzen. Vieles davon ist Roadmap, nicht Gegenwart; hier steht ehrlich, was wann kommt:</p>
+      <p class="body">Ceres ist eines von vier Instrumenten von Triarc. Sie teilen eine Designsprache und sind so gedacht, dass sie ineinandergreifen — Daten einmal erfassen, mehrfach nutzen. Einiges ist schon verbunden, anderes Roadmap; hier steht ehrlich, was live ist und was kommt:</p>
       <div class="wiring">
-        <div class="wire"><span class="pair"><b>Ceres</b> → Vesta</span><span class="desc">Bestellungen aus Ceres fliessen in die Beschaffung von Vesta — ein gemeinsamer Lieferanten- und Bestellfluss.</span><span class="tag">Geplant (Phase 3)</span></div>
-        <div class="wire"><span class="pair">Aurora · Vesta · Nova</span><span class="desc">Gemeinsame Designsprache und ein Login-Gedanke über alle vier Instrumente hinweg.</span><span class="tag">Architektur</span></div>
-        <div class="wire"><span class="pair"><b>Ceres</b> → Gast</span><span class="desc">Gästemenükarten aus dem Menüplan als spätere Ausbaustufe — druckfertig für Aushang und Tisch.</span><span class="tag">Geplant (Phase 5)</span></div>
+        <div class="wire"><span class="pair"><b>Ceres</b> → Vesta</span><span class="desc">Steht die Bestellung, geht eine Kopie an Vesta; die geprüfte Lieferung kommt zurück — ein Bestell- und Lieferfluss statt zwei.</span><span class="tag">Verbunden</span></div>
+        <div class="wire"><span class="pair">Aurora · Vesta · Nova</span><span class="desc">Ein Login für alle vier Instrumente: Triarc ID — eine Anmeldung, dieselbe Designsprache.</span><span class="tag">Live</span></div>
+        <div class="wire"><span class="pair"><b>Ceres</b> → Gast</span><span class="desc">Gästemenükarten aus dem Menüplan als spätere Ausbaustufe — druckfertig für Aushang und Tisch.</span><span class="tag">Geplant</span></div>
       </div>
     </section>
 
@@ -163,7 +167,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Ceres%20%E2%80%93%20Anfrage&bod
 
     <section class="cta-band reveal">
       <h2>Bestellen Sie, was Sie wirklich brauchen.</h2>
-      <p>Ceres ist früh, aber Kern und Planung stehen: Rezepte und Menüs erfassen, skalieren und pro Lieferant bestellen — live und getestet. Wenn Sie zu den ersten Küchen gehören wollen, richten wir Ceres gemeinsam auf Ihre Rezepte und Lieferanten ein und zeigen Ihnen die Rechnung an Ihren eigenen Mengen.</p>
+      <p>Ceres ist früh, aber die Küchenwoche steht: Rezepte und Menüs erfassen, die Woche planen und prüfen, skalieren, pro Lieferant bestellen und die Lieferung mit Vesta prüfen — live und getestet. Wenn Sie zu den ersten Küchen gehören wollen, richten wir Ceres gemeinsam auf Ihre Rezepte und Lieferanten ein und zeigen Ihnen die Rechnung an Ihren eigenen Mengen.</p>
       <p>Ceres ist in früher Phase — werden Sie eine unserer ersten Pilotküchen und prägen Sie mit, wie das Werkzeug wächst.</p>
       <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Pilotküche werden <span class="arr" aria-hidden="true">→</span></a></div>
       <p class="contact-line">Direkt: <a href="mailto:contact@triarc.ch">contact@triarc.ch</a></p>

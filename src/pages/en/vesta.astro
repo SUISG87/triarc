@@ -26,7 +26,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Enquiry&bod
           <a class="btn" href={mailto}>Request a quote <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="#nachweis">See the record</a>
         </div>
-        <p class="status-tag">Status: <b>Live</b> · formerly Zenith</p>
+        <p class="status-tag">Status: <b>Live</b></p>
       </div>
     </section>
 
@@ -91,7 +91,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Enquiry&bod
       <div class="cap-grid">
         <div class="cap"><span class="num">01</span><h3>Temperature checks</h3><p>Per fridge, freezer and fresh unit with its own target range, automatic deviation detection and a guided corrective action.</p></div>
         <div class="cap"><span class="num">02</span><h3>Cleaning &amp; shift tasks</h3><p>Scheduled tasks with multiple time windows, confirmation per employee and automatic carry-forward as soon as something is overdue.</p></div>
-        <div class="cap"><span class="num">03</span><h3>Goods-in &amp; traceability</h3><p>Delivery check with temperature, condition, supplier and an accept-or-reject decision — including corrective action on defects.</p></div>
+        <div class="cap"><span class="num">03</span><h3>Goods-in &amp; traceability</h3><p>Delivery check with temperature, condition, supplier and an accept-or-reject decision — including corrective action on defects. Supplier and product are suggested from the catalogue as you type.</p></div>
         <div class="cap"><span class="num">04</span><h3>Inspections</h3><p>Daily self-monitoring walk-throughs with pass/fail rating and directly linked corrective actions.</p></div>
         <div class="cap"><span class="num">05</span><h3>Staff training</h3><p>Documented hygiene training with confirmation per person — the training record writes itself.</p></div>
         <div class="cap"><span class="num">06</span><h3>Fryer control</h3><p>Daily oil-quality check per fryer — the measured TPM value against the limit, oil temperature and any change or filtering logged, with automatic pass/fail rating just like a temperature reading.</p></div>
@@ -100,13 +100,14 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Enquiry&bod
         <div class="cap"><span class="num">09</span><h3>Chemicals register</h3><p>A register of every cleaning and sanitising product with dosage, safety notes (safety data sheet) and where to reorder — on hand for training, inspection and restocking.</p></div>
         <div class="cap"><span class="num">10</span><h3>Machines &amp; servicing</h3><p>Equipment register with a service history per machine — when it was last serviced, by whom and when it's next due, plus the service company's contact.</p></div>
         <div class="cap"><span class="num">11</span><h3>Orders</h3><p>Supplier and product catalogue; orders are grouped per supplier and opened as a ready-to-send email in your own mail app.</p></div>
-        <div class="cap"><span class="num">12</span><h3>Stock count</h3><p>Monthly stock count per location — count, close, stock value compared with last month and CSV export.</p></div>
-        <div class="cap"><span class="num">13</span><h3>Breakage</h3><p>Log broken glass, china and cutlery — with quantity and value in CHF, so the loss becomes visible.</p></div>
-        <div class="cap"><span class="num">14</span><h3>Documents</h3><p>A central store for the hygiene concept, lab analyses, certificates, cleaning plans and safety data sheets — filed by management, available to the team any time.</p></div>
-        <div class="cap"><span class="num">15</span><h3>Messages &amp; pinboard</h3><p>A team pinboard for everyone; important notices can be pinned for a day to one or all locations and show right above the tasks.</p></div>
-        <div class="cap"><span class="num">16</span><h3>Overview across locations</h3><p>All locations at a glance, plus a “to do now” list ranked by urgency — and a monthly history per location with temperature and fryer charts.</p></div>
-        <div class="cap"><span class="num">17</span><h3>Personal login</h3><p>Everyone signs in with their own email and their own PIN, checked on the server. Management functions require the manager’s personal PIN. No shared codes; every entry carries a name.</p></div>
-        <div class="cap"><span class="num">18</span><h3>Automatic temperature logging</h3><p>Optional wireless probes capture temperatures around the clock and report deviations on their own — no manual reading.</p><span class="soon">In development</span></div>
+        <div class="cap"><span class="num">12</span><h3>Delivery check in two taps</h3><p>Orders from Ceres appear in Vesta. When the delivery arrives, each line is confirmed as delivered or missing with one tap — or “all delivered”. Short, over and substitute are recorded, chilled goods measured on the spot. The result goes back to Ceres.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Stock count</h3><p>Monthly stock count per location — count, close, stock value compared with last month and CSV export.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Breakage</h3><p>Log broken glass, china and cutlery — with quantity and value in CHF, so the loss becomes visible.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Documents</h3><p>A central store for the hygiene concept, lab analyses, certificates, cleaning plans and safety data sheets — filed by management, available to the team any time.</p></div>
+        <div class="cap"><span class="num">16</span><h3>Messages &amp; pinboard</h3><p>A team pinboard for everyone; important notices can be pinned for a day to one or all locations and show right above the tasks.</p></div>
+        <div class="cap"><span class="num">17</span><h3>Overview across locations</h3><p>All locations at a glance, plus a “to do now” list ranked by urgency — and a monthly history per location with temperature and fryer charts. Expected deliveries show right in the list.</p></div>
+        <div class="cap"><span class="num">18</span><h3>Personal sign-in</h3><p>Sign-in via Triarc ID — one personal login for every Triarc instrument, checked on the server. Each person confirms the start of their shift with their own PIN, and on a personal phone only the signed-in person can sign off. No shared codes; every entry carries a name.</p></div>
+        <div class="cap"><span class="num">19</span><h3>Automatic temperature logging</h3><p>Optional wireless probes capture temperatures around the clock and report deviations on their own — no manual reading.</p><span class="soon">In development</span></div>
       </div>
     </section>
 
@@ -126,8 +127,8 @@ const mailto = "mailto:contact@triarc.ch?subject=Vesta%20%E2%80%93%20Enquiry&bod
       <p class="body">Vesta is one of four Triarc instruments. They share a design language and are built to interlock — capture data once, use it many times. Step by step, the instruments connect into one continuous operating layer:</p>
       <div class="wiring">
         <div class="wire"><span class="pair"><b>Vesta</b> → Nova</span><span class="desc">Completed tasks evidence attendance and support scheduling in Nova.</span><span class="tag">Planned</span></div>
-        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Orders and the supplier catalogue grow together with procurement from Ceres.</span><span class="tag">Planned</span></div>
-        <div class="wire"><span class="pair">Aurora · Nova · Ceres</span><span class="desc">Shared design language and one login idea across all four instruments.</span><span class="tag">Architecture</span></div>
+        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Orders from Ceres appear as a copy in Vesta, the delivery is checked here — and the result goes back to Ceres.</span><span class="tag">Connected</span></div>
+        <div class="wire"><span class="pair">Aurora · Nova · Ceres</span><span class="desc">One login for all four instruments: Triarc ID — one sign-in, one design language.</span><span class="tag">Live</span></div>
       </div>
     </section>
 

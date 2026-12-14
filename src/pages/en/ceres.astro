@@ -89,16 +89,20 @@ const mailto = "mailto:contact@triarc.ch?subject=Ceres%20%E2%80%93%20Enquiry&bod
       <div class="cap-grid">
         <div class="cap"><span class="num">01</span><h3>Pax scaling</h3><p>Recipes are scaled from the stored to the planned number of covers — via the recipe yield, not rules of thumb. Live and tested.</p></div>
         <div class="cap"><span class="num">02</span><h3>Order aggregation &amp; pack rounding</h3><p>Ingredient demand is summed across all recipes and only then rounded up once to the pack size. Live and tested.</p></div>
-        <div class="cap"><span class="num">03</span><h3>Grouping per supplier &amp; CHF costs</h3><p>The finished order is grouped by supplier and costed in CHF — checkable line by line. Live.</p></div>
-        <div class="cap"><span class="num">04</span><h3>Combined order per delivery window</h3><p>Several days’ orders are combined into one order per delivery window and can be adjusted line by line: packs +/−, “on hand” removes a line, every change with a reason. Export as CSV, print or email.</p></div>
-        <div class="cap"><span class="num">05</span><h3>Data model</h3><p>Ingredients, suppliers, recipes and menus are set up as a connected data model — the basis for every calculation. Live.</p></div>
-        <div class="cap"><span class="num">06</span><h3>Menus from the recipe collection</h3><p>Compose new menus from your captured recipes — with live search; one recipe can be reused across many menus. Live.</p></div>
-        <div class="cap"><span class="num">07</span><h3>Seasonal menu suggestions</h3><p>Ceres suggests menus by season — seasonal ingredients first, so planning doesn't start from a blank page. Suggestions by trend, cost and variety are in progress.</p><span class="soon">Season live · further criteria planned</span></div>
-        <div class="cap"><span class="num">08</span><h3>Recipe inspiration from the web</h3><p>Connection to curated cooking sites, so fresh recipe ideas flow straight into your collection and menu planning.</p><span class="soon">Planned</span></div>
-        <div class="cap"><span class="num">09</span><h3>Self-service entry &amp; starter library</h3><p>You maintain ingredients, recipes, menus and suppliers yourself through the interface — self-service entry (CRUD) is live. A prepared starter library as a starting point is in progress.</p><span class="soon">Starter library in progress</span></div>
-        <div class="cap"><span class="num">10</span><h3>Production &amp; prep sheets</h3><p>The menu plan turns into print-ready production and prep sheets, each recipe scaled to covers, with method included. No more handwritten handover.</p></div>
-        <div class="cap"><span class="num">11</span><h3>Vesta sync for orders</h3><p>Orders from Ceres flow into Vesta's procurement — one supplier and order flow instead of two.</p><span class="soon">Planned (phase 3)</span></div>
-        <div class="cap"><span class="num">12</span><h3>Guest menu cards</h3><p>From the menu plan come print-ready, multilingual cards and notices for guests.</p><span class="soon">Planned (phase 5)</span></div>
+        <div class="cap"><span class="num">03</span><h3>Grouping per supplier &amp; CHF costs</h3><p>The finished order is grouped by supplier, with the supplier’s article number and the cost in CHF — checkable line by line. Live.</p></div>
+        <div class="cap"><span class="num">04</span><h3>Combined order per delivery window</h3><p>Several days’ orders are combined into one order per delivery window and can be adjusted line by line: packs +/−, “on hand” removes a line, every change with a reason. Each line shows which dishes and days it is for. Export as CSV, print or email.</p></div>
+        <div class="cap"><span class="num">05</span><h3>The week in four steps</h3><p>Plan, check, order, cook — the whole kitchen week on one line. Check shows gaps and the figures per day, Cook the production sheet for every day from Monday to Sunday.</p></div>
+        <div class="cap"><span class="num">06</span><h3>A week suggested in one click</h3><p>Ceres suggests the week: seasonal menus first, and with variety — no dish twice in a row, long-unserved dishes first, meat and veggie paired to fit. The kitchen swaps and approves.</p><span class="soon">Season &amp; variety live · cost as a criterion planned</span></div>
+        <div class="cap"><span class="num">07</span><h3>Menus from the recipe collection</h3><p>Compose new menus from your captured recipes — with a search that forgives typos; one recipe can be reused across many menus, add-ons hang right on the menu. Live.</p></div>
+        <div class="cap"><span class="num">08</span><h3>Food cost per service</h3><p>Enter a selling price per plan — Ceres works out the food cost as a percentage and sets it against a target before anything is ordered.</p></div>
+        <div class="cap"><span class="num">09</span><h3>Allergens</h3><p>Allergens are recorded once per article and combined automatically for every recipe and menu. As long as an article is unchecked, the menu stays marked as unchecked too.</p></div>
+        <div class="cap"><span class="num">10</span><h3>Stock on hand</h3><p>What is already in the cold room, freezer and dry store is logged and planned in as a menu on purpose — nothing is ordered for it.</p></div>
+        <div class="cap"><span class="num">11</span><h3>Several outlets</h3><p>Every plan belongs to an outlet; the week can be read per outlet, while ordering is combined per supplier.</p></div>
+        <div class="cap"><span class="num">12</span><h3>Production &amp; prep sheets</h3><p>The menu plan turns into print-ready production and prep sheets, each recipe scaled to covers, with method included. No more handwritten handover.</p></div>
+        <div class="cap"><span class="num">13</span><h3>Delivery check with Vesta</h3><p>Once the order is set, a copy goes to Vesta for each supplier. There the delivery is checked line by line — in order, short, missing or substituted shows up straight back in Ceres.</p></div>
+        <div class="cap"><span class="num">14</span><h3>Maintained by you</h3><p>You maintain ingredients, suppliers, recipes, menus and the team yourself through the interface — one connected data model behind every calculation. A recipe can be varied without losing the original.</p></div>
+        <div class="cap"><span class="num">15</span><h3>Recipe inspiration from the web</h3><p>Connection to curated cooking sites, so fresh recipe ideas flow straight into your collection and menu planning.</p><span class="soon">Planned</span></div>
+        <div class="cap"><span class="num">16</span><h3>Guest menu cards</h3><p>From the menu plan come print-ready, multilingual cards and notices for guests.</p><span class="soon">Planned</span></div>
       </div>
     </section>
 
@@ -115,11 +119,11 @@ const mailto = "mailto:contact@triarc.ch?subject=Ceres%20%E2%80%93%20Enquiry&bod
 
     <section class="block integration reveal">
       <p class="section-kicker">Part of Triarc</p>
-      <p class="body">Ceres is one of four Triarc instruments. They share a design language and are meant to interlock — capture data once, use it many times. Much of this is roadmap, not the present; here's an honest account of what comes when:</p>
+      <p class="body">Ceres is one of four Triarc instruments. They share a design language and are meant to interlock — capture data once, use it many times. Some of it is already connected, some is roadmap; here's an honest account of what is live and what comes next:</p>
       <div class="wiring">
-        <div class="wire"><span class="pair"><b>Ceres</b> → Vesta</span><span class="desc">Orders from Ceres flow into Vesta's procurement — a shared supplier and order flow.</span><span class="tag">Planned (phase 3)</span></div>
-        <div class="wire"><span class="pair">Aurora · Vesta · Nova</span><span class="desc">Shared design language and one login idea across all four instruments.</span><span class="tag">Architecture</span></div>
-        <div class="wire"><span class="pair"><b>Ceres</b> → Guest</span><span class="desc">Guest menu cards from the menu plan as a later expansion — print-ready for notice and table.</span><span class="tag">Planned (phase 5)</span></div>
+        <div class="wire"><span class="pair"><b>Ceres</b> → Vesta</span><span class="desc">Once the order is set, a copy goes to Vesta; the checked delivery comes back — one order and delivery flow instead of two.</span><span class="tag">Connected</span></div>
+        <div class="wire"><span class="pair">Aurora · Vesta · Nova</span><span class="desc">One login for all four instruments: Triarc ID — one sign-in, one design language.</span><span class="tag">Live</span></div>
+        <div class="wire"><span class="pair"><b>Ceres</b> → Guest</span><span class="desc">Guest menu cards from the menu plan as a later expansion — print-ready for notice and table.</span><span class="tag">Planned</span></div>
       </div>
     </section>
 
@@ -163,7 +167,7 @@ const mailto = "mailto:contact@triarc.ch?subject=Ceres%20%E2%80%93%20Enquiry&bod
 
     <section class="cta-band reveal">
       <h2>Order what you really need.</h2>
-      <p>Ceres is early, but the core and planning are in place: capture recipes and menus, scale, and order per supplier — live and tested. If you want to be among the first kitchens, we set Ceres up together around your recipes and suppliers and show you the calculation on your own quantities.</p>
+      <p>Ceres is early, but the kitchen week is in place: capture recipes and menus, plan and check the week, scale, order per supplier and check the delivery with Vesta — live and tested. If you want to be among the first kitchens, we set Ceres up together around your recipes and suppliers and show you the calculation on your own quantities.</p>
       <p>Ceres is in an early phase — become one of our first pilot kitchens and help shape how the tool grows.</p>
       <div class="btn-row" style="justify-content:center"><a class="btn" href={mailto}>Become a pilot kitchen <span class="arr" aria-hidden="true">→</span></a></div>
       <p class="contact-line">Direct: <a href="mailto:contact@triarc.ch">contact@triarc.ch</a></p>

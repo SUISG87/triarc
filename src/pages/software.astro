@@ -15,7 +15,7 @@ const instruments = [
   { accent: 'var(--nova)', roman: 'III', product: 'nova', href: '/nova', name: 'Nova', eyebrow: 'Dienstplanung', role: 'Der Plan, der die Woche übersteht.', status: 'Flex live · Pro geplant',
     body: 'Schichten, Bewerbungen, Stempeln und das tägliche Organisieren eines Gastro-Teams. Nova Flex für wechselndes Personal läuft, Nova Pro für das feste Team ist in Planung. Für alle, die nie Dienstplaner werden wollten.' },
   { accent: 'var(--ceres)', roman: 'IV', product: 'ceres', href: '/ceres', name: 'Ceres', eyebrow: 'Menü & Einkauf', role: 'Die Rechnung vom Plan zur Bestellung.', status: 'Frühe Phase',
-    body: 'Menüs, Rezepte und die Mathematik dazwischen. Pax eintragen — Ceres skaliert jedes Gericht und rechnet die Bestellung pro Lieferant. Nichts zu viel vorbereitet, nichts zu viel bestellt.' },
+    body: 'Menüs, Rezepte und die Mathematik dazwischen. Ceres schlägt die Woche vor, skaliert jedes Gericht auf die Couverts und rechnet Warenkosten und die Bestellung pro Lieferant. Nichts zu viel vorbereitet, nichts zu viel bestellt.' },
   // The Atelier stands in the same row as the four, but keeps the house gold
   // and a plus instead of a numeral: it is made to order, not a fifth product.
   { accent: 'var(--gold)', roman: '+', href: '#atelier', name: 'Atelier', eyebrow: 'Individuell gebaut', role: 'Passt keines der vier? Dann bauen wir es.', status: 'Auf Anfrage', link: 'Zum Atelier',
@@ -110,8 +110,8 @@ const instruments = [
       <div class="wiring" style="margin-top:24px">
         <div class="wire"><span class="pair"><b>Aurora</b> → Nova</span><span class="desc">Gearbeitete Stunden und Trinkgeld fliessen aus der Kasse in die Lohnvorbereitung.</span><span class="tag">Geplant</span></div>
         <div class="wire"><span class="pair"><b>Vesta</b> → Nova</span><span class="desc">Erledigte Aufgaben belegen Anwesenheit und stützen die Schichtplanung.</span><span class="tag">Geplant</span></div>
-        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Bestellungen und Lieferantenkatalog wachsen mit der Beschaffung zusammen.</span><span class="tag">Geplant</span></div>
-        <div class="wire"><span class="pair">Alle vier</span><span class="desc">Gemeinsame Designsprache und ein Login-Gedanke über alle Instrumente hinweg.</span><span class="tag">Architektur</span></div>
+        <div class="wire"><span class="pair">Ceres → <b>Vesta</b></span><span class="desc">Bestellungen aus Ceres werden in Vesta bei der Lieferung geprüft — das Ergebnis geht zurück an Ceres.</span><span class="tag">Verbunden</span></div>
+        <div class="wire"><span class="pair">Alle vier</span><span class="desc">Ein Login für alle vier Instrumente: Triarc ID — eine Anmeldung, dieselbe Designsprache.</span><span class="tag">Live</span></div>
       </div>
     </section>
 
